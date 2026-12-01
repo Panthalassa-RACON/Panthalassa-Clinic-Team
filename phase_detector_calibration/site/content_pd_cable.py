@@ -335,7 +335,13 @@ PD_STATUS = item(
           [["Cable C, 1 Nov (C about 12 cm, not re-measured)", "15.2 + 12 &minus; 16.6 = 10.6", "0.57", "0.51", "3.00", "2.49"],
            ["Cable E + adapter, 15 Nov (hdr, ifs)", "15.2 + 9 &minus; 16.6 = 7.6", "0.38", "0.36", "2.78&ndash;2.80", "2.43"],
            ["B and D only, 18 Nov (eq)", "15.2 &minus; 16.6 = &minus;1.4", "0", "0.07", "2.28&ndash;2.31", "2.22"],
-           ["B and D + 10 dB pad at each mixer port, 18&ndash;19 Nov (pad10, first 600&ndash;1240 MHz only)", "&minus;1.4 (pads equal)", "0", "0.07", "1.63&ndash;1.65", "1.58"]]),
+           ["B and D + 10 dB pad at each mixer port, 18&ndash;19 Nov (pad10, first 600&ndash;1240 MHz only)", "&minus;1.4 (pads equal)", "0", "0.07", "1.63&ndash;1.65", "1.58"],
+           ["10 dB pads, E + adapter added to the RF arm, 19 Nov (pad10d; cosine fit, less than half a cycle in band, unreliable)", "15.2 + 9 &minus; 16.6 = 7.6", "&ndash;", "0.36", "0.47", "0.11"],
+           ["<b>10 dB pads, port 1: B + F &rarr; RF, port 2: H &rarr; LO, 19&ndash;20 Nov (pad10hf, pad10hfp2; cosine fit, 720&ndash;1600 MHz)</b>", "<b>15.2 + 16.5 &minus; 7.0 = 24.7</b> (+ the B&ndash;F joint, not measured)", "&ndash;", "1.18", "1.013, 1.012", "&minus;0.17"]]),
+    p("Cable lengths measured by Sorin (18&ndash;19 Nov): B 15.2 cm, D 16.6 cm, E 8 cm (9 cm with its adapter), F 16.5 cm, G 15.5 cm, H 7.0 cm; C about 12 cm (not re-measured); every cable Pluto &rarr; amplifiers &rarr; splitter 7 cm. "
+      "Current arms (pad10hf, pad10hfp2): port 1 &rarr; B &rarr; F &rarr; 10 dB pad &rarr; mixer RF; port 2 &rarr; H &rarr; 10 dB pad &rarr; mixer LO. "
+      "Expected ramp centres for 24.7 cm, ideal detector V = A cos(2&pi;f&tau;): zero crossings at (2k+1)/(4&tau;). With velocity factor 0.70 (&tau; 1.18 ns) they fall at 637, 1062 and 1487 MHz; "
+      "measured: crossing at 1208 MHz between the trough at about 920 MHz and the peak at about 1455 MHz (&tau; 1.013 ns, as if the velocity factor were 0.81)."),
     ul(["The 1.4 cm between B and D is 0.07 ns: over 600&ndash;1600 MHz it turns the phase by only 24&deg;, so it cannot make the ~360 MHz pattern. The error from the expectation is 2.2&ndash;2.5 ns in every run.",
         "The fitted delay still tracks the arm difference: C &rarr; E &rarr; eq changes it by +0.22 and +0.50 ns where the lengths predict +0.14 and +0.43 ns. A straight line through the three runs gives 2.37 ns at zero difference plus 0.058 ns/cm "
         "(velocity factor 0.57, residuals &le;0.03 ns): a fixed ~2.4 ns path plus the arm difference, or a slower cable than assumed, or C longer than 12 cm.",
