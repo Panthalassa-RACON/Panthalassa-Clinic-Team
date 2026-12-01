@@ -1,7 +1,7 @@
 """Sofia's comparator Test B (board alone), 18-23 Nov 2026, on the Comparator tab.
 
-The text is read at every build from envelope_detector/COMPARATOR-TEST-B-SOFIA.md and rendered
-with the same small Markdown renderer as Emmy's section. Plots come from envelope_detector/data/.
+The text is read at every build from comparator/COMPARATOR-TEST-B-SOFIA.md and rendered
+with the same small Markdown renderer as Emmy's section. Plots come from comparator/data/.
 To update this section, edit that file, not this one.
 """
 import shutil
@@ -11,7 +11,7 @@ import content_comp_emmy as EMMY
 from content import item, fig, p
 
 HERE = Path(__file__).resolve().parent
-ED = HERE.parent.parent / "envelope_detector"
+ED = HERE.parent.parent / "comparator"
 
 PLOTS = [
     ("cmp_testB_overlay_20261123.png", "All Test B sweeps on 23 Nov: average output and toggling strength against IN+ &minus; IN&minus; "
@@ -53,9 +53,9 @@ def section():
         return p("COMPARATOR-TEST-B-SOFIA.md not found.")
     banner = ('<div class="note"><b>Comparator Test B by Sofia, 18&ndash;23 Nov 2026</b> (board alone, DC staircase on IN+, '
               "threshold on IN&minus;; bench work by Sofia, scripts and write-up with Claude). Source: "
-              "<code>envelope_detector/COMPARATOR-TEST-B-SOFIA.md</code>; time-stamped log "
-              "<code>COMPARATOR-BENCH-NOTES-SOFIA.md</code>; data <code>envelope_detector/data/cmp_*</code>; "
-              "photos <code>envelope_detector/photos_cmp_sofia/</code>.</div>")
+              "<code>comparator/COMPARATOR-TEST-B-SOFIA.md</code>; time-stamped log "
+              "<code>COMPARATOR-BENCH-NOTES-SOFIA.md</code>; data <code>comparator/data/cmp_*</code>; "
+              "photos <code>comparator/photos_cmp_sofia/</code>.</div>")
     plots = "".join(fig(n, c) for n, c in _copy_plots())
     body = banner + "<h3>Plots</h3>" + plots + EMMY.md(f.read_text(encoding="utf-8"), skip_title=True)
     return item("cmp-sofia", "Sofia&rsquo;s Test B, 18&ndash;23 Nov 2026: setup, checks, every sweep, incidents", body)

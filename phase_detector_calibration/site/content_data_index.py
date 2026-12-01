@@ -133,6 +133,13 @@ def tabs():
     T["tab-env"] = _tab(dataset("dx-env", "Envelope detector bench data (26 Oct and 1 Nov): sweeps, band edges, ripple and pulses", "envelope_detector/data",
                                 "ADL5511 envelope detector on the bench: level sweeps at 1.0, 1.1 and 1.2 GHz, 10 us and 100 us pulses at 1.10 GHz, ripple captures, and band edges. "
                                 "The 1.00 GHz sweep marked INTERMITTENT-RF is not to be used. Procedure and results: <code>envelope_detector/ED-TEST-PROCEDURE.md</code>, <code>ED-TEST-RESULTS.md</code>."))
+    T["tab-comp"] = ("<h3>All comparator data files</h3>"
+                     + p("Every file in <code>comparator/data/</code>, with the scripts that made it and every plot not already shown above. "
+                         "The comparator files were in <code>envelope_detector/</code> until 1 Dec 2026.")
+                     + dataset("dx-comp", "Comparator bench data (Sofia&rsquo;s Test B, 19&ndash;24 Nov): sweeps, logs, snapshots, calibration", "comparator/data",
+                               "ADCMP604 on the EVAL-ADCMP604BKSZ board alone: IN+ stepped through the threshold by a CGR-201 (through <code>cgr_guard.py</code>), "
+                               "IN&minus; held by a second CGR-201, outputs read on the Siglent. Write-up: <code>comparator/COMPARATOR-TEST-B-SOFIA.md</code>. "
+                               "Emmy&rsquo;s raw data (2&ndash;9 Nov) is not on GitHub; her plots are in <code>comparator/plots_cmp/</code>."))
     T["tab-vco"] = _tab(
         dataset("dx-vco-acc", "VCO absolute accuracy (4 Oct)", "measurements/vco",
                 "Frequency of the VCO at each tuning voltage against the value expected, raw and corrected for the spectrum analyzer reading."),

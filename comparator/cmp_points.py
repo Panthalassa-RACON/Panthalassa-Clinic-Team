@@ -5,6 +5,7 @@ Results appended to data/cmp_points_20261123.csv. IN+ is returned to code 2750 a
 import csv, os, sys, time
 from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "envelope_detector"))  # ed_sweep.CGR201
 import cgr_guard, cmp_sweep
 from ed_sweep import CGR201
 

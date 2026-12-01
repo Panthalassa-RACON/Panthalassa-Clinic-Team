@@ -26,6 +26,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "envelope_detector"))  # ed_sweep.CGR201
 import cgr_guard  # noqa: E402
 
 SERIAL_INP = "C2BJ0VL"

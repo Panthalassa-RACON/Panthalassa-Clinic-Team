@@ -2,8 +2,9 @@
 
 Source: branch `comparator-tests` on GitHub (8 commits by Emmy, 9 Nov 2026; last f20146f at 07:13 UTC),
 merged into main on 23 Nov 2026. The text is read at every build straight from
-envelope_detector/COMPARATOR-TEST-RESULTS.md and COMPARATOR-TEST-PROCEDURE.md and rendered as is
-(no wording changed), and her four plots are copied from envelope_detector/plots_cmp/.
+comparator/COMPARATOR-TEST-RESULTS.md and COMPARATOR-TEST-PROCEDURE.md and rendered as is
+(no wording changed), and her four plots are copied from comparator/plots_cmp/.
+(Until 1 Dec 2026 these files were in envelope_detector/.)
 To update this section, edit those files, not this one.
 """
 import html
@@ -17,7 +18,7 @@ from content import item, fig, p
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-ED = REPO / "envelope_detector"
+ED = REPO / "comparator"
 
 BRANCH = "comparator-tests"
 LAST_COMMIT = "f20146f, 9 Nov 2026 07:13 UTC (8 Nov 11:13 pm Pacific)"
@@ -209,7 +210,7 @@ def section():
     banner = ('<div class="note emmy"><b>Comparator tests by Emmy, ' + WORK_DATES + '.</b> '
               "Copied unchanged from her GitHub branch <code>" + BRANCH + "</code> (last commit " + LAST_COMMIT + "), merged into main on 23 Nov 2026. "
               "Everything in this section, from here down to the end of &ldquo;Emmy&rsquo;s test procedure&rdquo;, is her own text and plots. "
-              "Source files: <code>envelope_detector/COMPARATOR-TEST-RESULTS.md</code>, <code>COMPARATOR-TEST-PROCEDURE.md</code>, <code>cmp_cgr.py</code>, "
+              "Source files: <code>comparator/COMPARATOR-TEST-RESULTS.md</code>, <code>COMPARATOR-TEST-PROCEDURE.md</code>, <code>cmp_cgr.py</code>, "
               "<code>cmp_scope.py</code>, <code>plot_cmp.py</code>, <code>plots_cmp/</code>. "
               "<b>Update 24 Nov:</b> the IN+ input she suspected was faulty was later shown not to be (see the note under her warning). "
               "Her raw data (<code>data/cmp_trip_*</code>, <code>data/cmp_scope_*</code>) stayed on the loaner Mac and is not on GitHub.</div>")

@@ -15,6 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "envelope_detector"))  # ed_sweep.CGR201
 import cgr_guard  # noqa: E402
 from ed_sweep import CGR201  # noqa: E402  (termios serial, RTS/CTS)
 

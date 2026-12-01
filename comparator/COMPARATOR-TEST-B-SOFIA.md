@@ -297,7 +297,7 @@ shaped.
 
 ## Files
 
-| What | Where (envelope_detector/) |
+| What | Where (comparator/) |
 |---|---|
 | Detailed time-stamped log | `COMPARATOR-BENCH-NOTES-SOFIA.md` |
 | Plug-in procedure, limits | `COMPARATOR-PLUGIN-PROCEDURE.md` |
