@@ -1,0 +1,136 @@
+A. idle, RF off, threshold +20 mV (code 2799)
+  [A_idle] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.053 OUT- 1.386 diff   -333 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+  [A_idle] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.053 OUT- 1.386 diff   -333 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+  [A_idle] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.053 OUT- 1.386 diff   -333 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+  [A_idle] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.053 OUT- 1.386 diff   -333 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+B1. CW 1.1 GHz: find the pulse top (IN- code where the output flips)
+  [cw_top] in_m_code=2922 thr_mv=264.2 rf=cw carrier=1100000000.0  OUT+ 1.214 OUT- 1.230 diff    -16 mV cm 1.222  low 0.12 mid 0.79 high 0.09  rms 148.5 mV  edges 314  MIXED  exp 0
+   top ~ code 2921.5 = 263 mV above baseline
+B2. 1 kHz pulses, threshold stepped up to past the pulse top: [2792, 2794, 2799, 2809, 2829, 2870, 2892, 2902, 2912, 2916, 2918, 2919, 2920, 2921, 2922, 2923, 2924, 2925, 2927]
+  [B_thr] in_m_code=2792 thr_mv=6.0 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.246 OUT- 1.201 diff    +44 mV cm 1.223  low 0.49 mid 0.00 high 0.51  rms 370.3 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2792 thr_mv=6.0 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.245 OUT- 1.201 diff    +44 mV cm 1.223  low 0.49 mid 0.00 high 0.50  rms 369.6 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2794 thr_mv=9.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.245 OUT- 1.202 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2794 thr_mv=9.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2799 thr_mv=19.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +41 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2799 thr_mv=19.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.243 OUT- 1.204 diff    +39 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2809 thr_mv=39.7 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.204 diff    +38 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2809 thr_mv=39.7 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.205 diff    +37 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2829 thr_mv=79.4 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.205 diff    +37 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2829 thr_mv=79.4 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.205 diff    +37 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2870 thr_mv=160.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.241 OUT- 1.205 diff    +36 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2870 thr_mv=160.9 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.241 OUT- 1.205 diff    +36 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2892 thr_mv=204.6 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.241 OUT- 1.205 diff    +35 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2892 thr_mv=204.6 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.205 diff    +36 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2902 thr_mv=224.4 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.204 diff    +38 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2902 thr_mv=224.4 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.203 diff    +39 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2912 thr_mv=244.3 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2912 thr_mv=244.3 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.203 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2916 thr_mv=252.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2916 thr_mv=252.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +42 mV cm 1.223  low 0.49 mid 0.00 high 0.50  rms 371.2 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2918 thr_mv=256.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.202 diff    +42 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2918 thr_mv=256.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.245 OUT- 1.202 diff    +43 mV cm 1.223  low 0.49 mid 0.00 high 0.51  rms 371.1 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2919 thr_mv=258.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.204 diff    +37 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 366.9 mV  edges  52  MIXED  exp 52
+  [B_thr] in_m_code=2919 thr_mv=258.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.243 OUT- 1.203 diff    +41 mV cm 1.223  low 0.50 mid 0.00 high 0.50  rms 370.5 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2920 thr_mv=260.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.231 OUT- 1.215 diff    +16 mV cm 1.223  low 0.50 mid 0.02 high 0.48  rms 350.9 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2920 thr_mv=260.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.229 OUT- 1.217 diff    +11 mV cm 1.223  low 0.50 mid 0.02 high 0.48  rms 348.7 mV  edges  53  MIXED  exp 52
+  [B_thr] in_m_code=2921 thr_mv=262.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.189 OUT- 1.256 diff    -67 mV cm 1.222  low 0.51 mid 0.22 high 0.27  rms 285.4 mV  edges  75  MIXED  exp 52
+  [B_thr] in_m_code=2921 thr_mv=262.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.194 OUT- 1.250 diff    -56 mV cm 1.222  low 0.51 mid 0.19 high 0.30  rms 294.5 mV  edges  72  MIXED  exp 52
+  [B_thr] in_m_code=2922 thr_mv=264.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.127 OUT- 1.316 diff   -188 mV cm 1.221  low 0.59 mid 0.38 high 0.03  rms 180.8 mV  edges 168  MIXED  exp 52
+  [B_thr] in_m_code=2922 thr_mv=264.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.130 OUT- 1.314 diff   -184 mV cm 1.222  low 0.58 mid 0.38 high 0.04  rms 183.6 mV  edges 168  MIXED  exp 52
+  [B_thr] in_m_code=2923 thr_mv=266.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.079 OUT- 1.364 diff   -285 mV cm 1.221  low 0.86 mid 0.14 high 0.00  rms  84.2 mV  edges   2  MIXED  exp 52
+  [B_thr] in_m_code=2923 thr_mv=266.2 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.081 OUT- 1.362 diff   -282 mV cm 1.222  low 0.85 mid 0.15 high 0.00  rms  90.0 mV  edges   4  MIXED  exp 52
+  [B_thr] in_m_code=2924 thr_mv=268.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.058 OUT- 1.384 diff   -325 mV cm 1.221  low 0.99 mid 0.01 high 0.00  rms  26.4 mV  edges   0  MIXED  exp 52
+  [B_thr] in_m_code=2924 thr_mv=268.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.058 OUT- 1.383 diff   -326 mV cm 1.221  low 0.99 mid 0.01 high 0.00  rms  27.1 mV  edges   0  MIXED  exp 52
+  [B_thr] in_m_code=2925 thr_mv=270.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -333 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   8.7 mV  edges   0  LOW  exp 52
+  [B_thr] in_m_code=2925 thr_mv=270.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -333 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   4.1 mV  edges   0  LOW  exp 52
+  [B_thr] in_m_code=2927 thr_mv=274.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -333 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+  [B_thr] in_m_code=2927 thr_mv=274.1 top_mv=263.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.053 OUT- 1.387 diff   -334 mV cm 1.220  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW  exp 52
+  [B_after] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -333 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.7 mV  edges   0  LOW  exp 0
+  [B_after] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW  exp 0
+  [B_after] in_m_code=2799 thr_mv=19.9 rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.387 diff   -333 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW  exp 0
+C. rate 100 Hz, threshold +20mV (code 2799)
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=100 carrier=1100000000.0  OUT+ 1.217 OUT- 1.231 diff    -14 mV cm 1.224  low 0.57 mid 0.00 high 0.43  rms 368.1 mV  edges   6  MIXED  exp 5
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=100 carrier=1100000000.0  OUT+ 1.216 OUT- 1.231 diff    -15 mV cm 1.224  low 0.57 mid 0.00 high 0.43  rms 368.1 mV  edges   6  MIXED  exp 5
+C. rate 1000 Hz, threshold +20mV (code 2799)
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.243 OUT- 1.205 diff    +38 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.6 mV  edges  53  MIXED  exp 52
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.206 diff    +37 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.5 mV  edges  53  MIXED  exp 52
+C. rate 10000 Hz, threshold +20mV (code 2799)
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=10000 carrier=1100000000.0  OUT+ 1.248 OUT- 1.200 diff    +48 mV cm 1.224  low 0.49 mid 0.00 high 0.51  rms 365.7 mV  edges  65  MIXED  exp 66
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=10000 carrier=1100000000.0  OUT+ 1.246 OUT- 1.201 diff    +45 mV cm 1.224  low 0.49 mid 0.00 high 0.51  rms 365.9 mV  edges  65  MIXED  exp 66
+C. rate 100000 Hz, threshold +20mV (code 2799)
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=100000 carrier=1100000000.0  OUT+ 1.284 OUT- 1.166 diff   +118 mV cm 1.225  low 0.38 mid 0.02 high 0.60  rms 344.8 mV  edges  82  MIXED  exp 82
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=100000 carrier=1100000000.0  OUT+ 1.283 OUT- 1.166 diff   +117 mV cm 1.225  low 0.38 mid 0.02 high 0.60  rms 344.9 mV  edges  82  MIXED  exp 82
+C. rate 1000000 Hz, threshold +20mV (code 2799)
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=1000000 carrier=1100000000.0  OUT+ 1.432 OUT- 1.021 diff   +411 mV cm 1.227  low 0.00 mid 0.00 high 1.00  rms   2.8 mV  edges   0  HIGH  exp 205
+  [C_rate] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=pulsed rate=1000000 carrier=1100000000.0  OUT+ 1.432 OUT- 1.021 diff   +411 mV cm 1.226  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH  exp 205
+  [C_after] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.388 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW  exp 0
+  [C_after] in_m_code=2799 thr_mv=19.9 thr_label=+20mV rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.388 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW  exp 0
+C. rate 100 Hz, threshold top-12mV (code 2916)
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=100 carrier=1100000000.0  OUT+ 1.223 OUT- 1.223 diff     -0 mV cm 1.223  low 0.55 mid 0.00 high 0.45  rms 370.1 mV  edges   5  MIXED  exp 5
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=100 carrier=1100000000.0  OUT+ 1.223 OUT- 1.224 diff     -1 mV cm 1.223  low 0.55 mid 0.00 high 0.45  rms 369.9 mV  edges   5  MIXED  exp 5
+C. rate 1000 Hz, threshold top-12mV (code 2916)
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.206 diff    +36 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.5 mV  edges  53  MIXED  exp 52
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.242 OUT- 1.206 diff    +36 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  52  MIXED  exp 52
+C. rate 10000 Hz, threshold top-12mV (code 2916)
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=10000 carrier=1100000000.0  OUT+ 1.248 OUT- 1.199 diff    +49 mV cm 1.223  low 0.48 mid 0.00 high 0.51  rms 365.2 mV  edges  66  MIXED  exp 66
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=10000 carrier=1100000000.0  OUT+ 1.247 OUT- 1.201 diff    +45 mV cm 1.224  low 0.49 mid 0.00 high 0.51  rms 366.6 mV  edges  66  MIXED  exp 66
+C. rate 100000 Hz, threshold top-12mV (code 2916)
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=100000 carrier=1100000000.0  OUT+ 1.281 OUT- 1.168 diff   +113 mV cm 1.225  low 0.39 mid 0.02 high 0.59  rms 345.9 mV  edges  82  MIXED  exp 82
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=100000 carrier=1100000000.0  OUT+ 1.281 OUT- 1.169 diff   +112 mV cm 1.225  low 0.38 mid 0.03 high 0.59  rms 345.4 mV  edges  82  MIXED  exp 82
+C. rate 1000000 Hz, threshold top-12mV (code 2916)
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=1000000 carrier=1100000000.0  OUT+ 1.431 OUT- 1.021 diff   +410 mV cm 1.226  low 0.00 mid 0.00 high 1.00  rms   2.8 mV  edges   0  HIGH  exp 205
+  [C_rate] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=pulsed rate=1000000 carrier=1100000000.0  OUT+ 1.432 OUT- 1.021 diff   +411 mV cm 1.226  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH  exp 205
+  [C_after] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.388 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW  exp 0
+  [C_after] in_m_code=2916 thr_mv=252.2 thr_label=top-12mV rf=off carrier=1100000000.0  OUT+ 1.054 OUT- 1.388 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW  exp 0
+D. carrier 0.900 GHz
+  [cw_top] in_m_code=2933 thr_mv=286.0 rf=cw carrier=900000000.0  OUT+ 1.414 OUT- 1.038 diff   +376 mV cm 1.226  low 0.00 mid 0.02 high 0.98  rms  56.0 mV  edges   0  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=285.0 rf=pulsed rate=1000 carrier=900000000.0  OUT+ 1.054 OUT- 1.388 diff   -334 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=285.0 rf=pulsed rate=1000 carrier=900000000.0  OUT+ 1.055 OUT- 1.388 diff   -333 mV cm 1.221  low 1.00 mid 0.00 high 0.00  rms   6.6 mV  edges   0  LOW  exp 52
+D. carrier 1.000 GHz
+  [cw_top] in_m_code=2929 thr_mv=278.1 rf=cw carrier=1000000000.0  OUT+ 1.338 OUT- 1.110 diff   +228 mV cm 1.224  low 0.00 mid 0.38 high 0.62  rms 131.0 mV  edges  26  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=277.1 rf=pulsed rate=1000 carrier=1000000000.0  OUT+ 1.243 OUT- 1.205 diff    +38 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.5 mV  edges  53  MIXED  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=277.1 rf=pulsed rate=1000 carrier=1000000000.0  OUT+ 1.243 OUT- 1.206 diff    +37 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+D. carrier 1.050 GHz
+  [cw_top] in_m_code=2925 thr_mv=270.1 rf=cw carrier=1050000000.0  OUT+ 1.232 OUT- 1.212 diff    +20 mV cm 1.222  low 0.08 mid 0.80 high 0.12  rms 148.5 mV  edges 347  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=269.1 rf=pulsed rate=1000 carrier=1050000000.0  OUT+ 1.243 OUT- 1.205 diff    +38 mV cm 1.224  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  53  MIXED  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=269.1 rf=pulsed rate=1000 carrier=1050000000.0  OUT+ 1.245 OUT- 1.205 diff    +41 mV cm 1.225  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  53  MIXED  exp 52
+D. carrier 1.100 GHz
+  [cw_top] in_m_code=2921 thr_mv=262.2 rf=cw carrier=1100000000.0  OUT+ 1.276 OUT- 1.173 diff   +103 mV cm 1.225  low 0.02 mid 0.70 high 0.28  rms 147.2 mV  edges 178  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=261.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.244 OUT- 1.207 diff    +36 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=261.2 rf=pulsed rate=1000 carrier=1100000000.0  OUT+ 1.243 OUT- 1.208 diff    +35 mV cm 1.225  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+D. carrier 1.150 GHz
+  [cw_top] in_m_code=2920 thr_mv=260.2 rf=cw carrier=1150000000.0  OUT+ 1.414 OUT- 1.040 diff   +373 mV cm 1.227  low 0.00 mid 0.03 high 0.97  rms  56.1 mV  edges   0  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=259.2 rf=pulsed rate=1000 carrier=1150000000.0  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.222  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=259.2 rf=pulsed rate=1000 carrier=1150000000.0  OUT+ 1.055 OUT- 1.389 diff   -334 mV cm 1.222  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+D. carrier 1.200 GHz
+  [cw_top] in_m_code=2926 thr_mv=272.1 rf=cw carrier=1200000000.0  OUT+ 1.337 OUT- 1.114 diff   +222 mV cm 1.226  low 0.00 mid 0.38 high 0.62  rms 132.2 mV  edges  18  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=271.1 rf=pulsed rate=1000 carrier=1200000000.0  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=271.1 rf=pulsed rate=1000 carrier=1200000000.0  OUT+ 1.057 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+D. carrier 1.500 GHz
+  [cw_top] in_m_code=2908 thr_mv=236.4 rf=cw carrier=1500000000.0  OUT+ 1.202 OUT- 1.245 diff    -43 mV cm 1.223  low 0.18 mid 0.76 high 0.06  rms 150.0 mV  edges 305  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=235.4 rf=pulsed rate=1000 carrier=1500000000.0  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.222  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=235.4 rf=pulsed rate=1000 carrier=1500000000.0  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   6.3 mV  edges   0  LOW  exp 52
+D. carrier 2.000 GHz
+  [cw_top] in_m_code=2908 thr_mv=236.4 rf=cw carrier=2000000000.0  OUT+ 1.340 OUT- 1.112 diff   +228 mV cm 1.226  low 0.00 mid 0.38 high 0.62  rms 132.3 mV  edges  22  MIXED  exp 0
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=235.4 rf=pulsed rate=1000 carrier=2000000000.0  OUT+ 1.245 OUT- 1.206 diff    +39 mV cm 1.225  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  53  MIXED  exp 52
+  [D_carrier] in_m_code=2799 thr_mv=19.9 top_mv=235.4 rf=pulsed rate=1000 carrier=2000000000.0  OUT+ 1.244 OUT- 1.206 diff    +38 mV cm 1.225  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [D_after] in_m_code=2799 thr_mv=19.9 rf=off carrier=2000000000.0  OUT+ 1.056 OUT- 1.389 diff   -334 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+  [D_after] in_m_code=2799 thr_mv=19.9 rf=off carrier=2000000000.0  OUT+ 1.056 OUT- 1.389 diff   -334 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+SAFE: RF off, MOD off, IN- back to code 2834. SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 02000000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+Traceback (most recent call last):
+  File "/Users/sgfx/Desktop/HMC/Clinic/envelope detector/cmp_ed.py", line 305, in <module>
+    _main2()
+  File "/Users/sgfx/Desktop/HMC/Clinic/envelope detector/cmp_ed.py", line 298, in _main2
+    cmd_run(a)
+  File "/Users/sgfx/Desktop/HMC/Clinic/envelope detector/cmp_ed.py", line 287, in cmd_run
+    R.close()
+  File "/Users/sgfx/Desktop/HMC/Clinic/envelope detector/cmp_ed.py", line 223, in close
+    write_csv(self.out, self.rows)
+  File "/Users/sgfx/Desktop/HMC/Clinic/envelope detector/cmp_cgr.py", line 120, in write_csv
+    w.writerows(rows)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/csv.py", line 167, in writerows
+    return self.writer.writerows(map(self._dict_to_list, rowdicts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/csv.py", line 159, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+ValueError: dict contains fields not in fieldnames: 'top_mv', 'rate'

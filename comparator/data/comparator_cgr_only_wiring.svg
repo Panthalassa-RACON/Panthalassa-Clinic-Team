@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1420" width="1620" height="1420" font-family="Helvetica, Arial, sans-serif" fill="#0b0b0b">
+<rect width="1620" height="1420" fill="#fcfcfb"/>
+<text x="30" y="36" font-size="21" fill="#0b0b0b" text-anchor="start" font-weight="bold">Comparator alone, CGR-only: two CGR-201s and one supply, no scope</text>
+<text x="30" y="60" font-size="13" fill="#52514e" text-anchor="start">Signal into J2 (IN+FB), threshold into J4 (IN−FB) as the professor did; J1 and J3 stay empty. C2BKNPC sets the threshold AND reads both outputs.</text>
+<text x="30" y="80" font-size="13" fill="#52514e" text-anchor="start">Grey tube = coax shield (ground). Each BNC-to-grabber lead ends in a red (centre) and a black (shield) grabber. Board drawn as seen from its label side (photo comp_top).</text>
+<rect x="600" y="300" width="440" height="400" rx="10" fill="#dfe9df" stroke="#8a8985" stroke-width="1.8"/>
+<text x="750" y="490" font-size="15" fill="#0b0b0b" text-anchor="middle" font-weight="bold">EVAL-ADCMP604BKSZ</text>
+<rect x="728" y="504" width="44" height="30" rx="3" fill="#333"/>
+<text x="750" y="524" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">chip</text>
+<rect x="586" y="376" width="28" height="28" rx="4" fill="#d9b24a" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="600" cy="390" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="600" y="368" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="bold">J7 OUT+</text>
+<rect x="586" y="616" width="28" height="28" rx="4" fill="#d9b24a" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="600" cy="630" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="600" y="664" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="bold">J8 OUT−</text>
+<rect x="836" y="286" width="28" height="28" rx="4" fill="#d9b24a" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="850" cy="300" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="850" y="336" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="bold">J2 IN+FB</text>
+<rect x="846" y="686" width="28" height="28" rx="4" fill="#d9b24a" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="860" cy="700" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="860" y="678" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="bold">J4 IN−FB</text>
+<rect x="876" y="416" width="28" height="28" rx="4" fill="#eeeeee" stroke="#0b0b0b" stroke-width="1.4" stroke-dasharray="3 2"/>
+<circle cx="890" cy="430" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="890" y="408" font-size="12.5" fill="#52514e" text-anchor="middle" font-weight="bold">J1 IN+</text>
+<rect x="876" y="576" width="28" height="28" rx="4" fill="#eeeeee" stroke="#0b0b0b" stroke-width="1.4" stroke-dasharray="3 2"/>
+<circle cx="890" cy="590" r="4" fill="#fff" stroke="#0b0b0b"/>
+<text x="890" y="624" font-size="12.5" fill="#52514e" text-anchor="middle" font-weight="bold">J3 IN−</text>
+<text x="890" y="462" font-size="11" fill="#52514e" text-anchor="middle">empty</text>
+<text x="890" y="552" font-size="11" fill="#52514e" text-anchor="middle">empty</text>
+<circle cx="1006" cy="370" r="11" fill="#d43c3c" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="988" y="374" font-size="11.5" fill="#0b0b0b" text-anchor="end" font-weight="bold">VCC</text>
+<circle cx="1006" cy="440" r="11" fill="#444" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="988" y="444" font-size="11.5" fill="#0b0b0b" text-anchor="end" font-weight="bold">AGND</text>
+<circle cx="1006" cy="520" r="11" fill="#7b4fc4" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="988" y="524" font-size="11.5" fill="#0b0b0b" text-anchor="end" font-weight="bold">CGND/VEE</text>
+<circle cx="1006" cy="600" r="11" fill="#444" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="988" y="604" font-size="11.5" fill="#0b0b0b" text-anchor="end" font-weight="bold">AGND</text>
+<polyline points="1017,440 1028,440 1028,520" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="988" y="486" font-size="10.5" fill="#52514e" text-anchor="end">TP15–TP13 link (keep)</text>
+<rect x="1130" y="380" width="250" height="120" rx="8" fill="#f4f3ef" stroke="#8a8985" stroke-width="1.6"/>
+<text x="1255" y="406" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="bold">E3630A, +6 V output</text>
+<text x="1255" y="426" font-size="12" fill="#52514e" text-anchor="middle">set to 3.30 V at TP11</text>
+<text x="1255" y="446" font-size="12" fill="#52514e" text-anchor="middle">meter ≈ 0.01–0.02 A (12 mA)</text>
+<text x="1255" y="470" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="bold">+ → VCC,  COM → CGND/VEE</text>
+<text x="1255" y="488" font-size="11" fill="#52514e" text-anchor="middle">nothing else on board pins</text>
+<polyline points="1017,370 1100,370 1100,410 1130,410" fill="none" stroke="#d43c3c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1106" y="404" font-size="14" fill="#d43c3c" text-anchor="start" font-weight="bold">+</text>
+<polyline points="1017,520 1100,520 1100,475 1130,475" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1104" y="493" font-size="11" fill="#111111" text-anchor="start" font-weight="bold">COM</text>
+<rect x="1290" y="110" width="290" height="110" rx="8" fill="#f4f3ef" stroke="#8a8985" stroke-width="1.6"/>
+<text x="1435" y="136" font-size="14" fill="#2a78d6" text-anchor="middle" font-weight="bold">CGR-201  C2BJ0VL</text>
+<text x="1435" y="156" font-size="11.5" fill="#52514e" text-anchor="middle">Output = IN+ (staircase / pulses)</text>
+<text x="1435" y="174" font-size="11" fill="#52514e" text-anchor="middle">USB to the Mac</text>
+<circle cx="1340" cy="220" r="9" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="1340" cy="220" r="3" fill="#fff" stroke="#0b0b0b"/>
+<text x="1340" y="204" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Output</text>
+<circle cx="1450" cy="220" r="9" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="1450" cy="220" r="3" fill="#fff" stroke="#0b0b0b"/>
+<text x="1450" y="204" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Input A</text>
+<circle cx="1530" cy="220" r="9" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="1530" cy="220" r="3" fill="#fff" stroke="#0b0b0b"/>
+<text x="1530" y="204" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Input B</text>
+<polyline points="850,286 850,240 990,240" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="850,286 850,240 990,240" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="850,286 850,240 990,240" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="920" y="228" font-size="11" fill="#52514e" text-anchor="middle">J2 cable</text>
+<polyline points="990,240 1004,240 1014,227.0 1030,227.0" fill="none" stroke="#2a78d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="990,240 1004,240 1014,253.0 1030,253.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1030" y="222.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="1030" y="248.0" width="16" height="10" rx="3" fill="#222"/>
+<rect x="1331" y="231" width="18" height="18" rx="3" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="1353" y="244" font-size="11" fill="#7b4fc4" text-anchor="start" font-weight="bold">T</text>
+<polyline points="1340,220 1340,231" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1340,220 1340,231" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1340,220 1340,231" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1331,240 1250,240" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1331,240 1250,240" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1331,240 1250,240" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1250,240 1236,240 1226,227.0 1210,227.0" fill="none" stroke="#2a78d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1250,240 1236,240 1226,253.0 1210,253.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1194" y="222.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="1194" y="248.0" width="16" height="10" rx="3" fill="#222"/>
+<rect x="1098.0" y="219.0" width="44" height="16" fill="#fff" stroke="#0b0b0b" stroke-width="1.8"/>
+<text x="1120.0" y="213.0" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="bold">100 Ω</text>
+<polyline points="1046,227.0 1098.0,227.0" fill="none" stroke="#2a78d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1142.0,227.0 1194,227.0" fill="none" stroke="#2a78d6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1046,253.0 1194,253.0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1052" cy="227.0" r="4.5" fill="#2a78d6"/>
+<text x="1050" y="201.0" font-size="10.5" fill="#2a78d6" text-anchor="start" font-weight="bold">DMM point IN+</text>
+<rect x="975" y="178" width="300" height="112" rx="10" fill="none" stroke="#2a78d6" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="985" y="308" font-size="12" fill="#2a78d6" text-anchor="start" font-weight="bold">IN+ group: blacks joined, nothing else</text>
+<polyline points="1349,240 1450,240 1450,220" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="10 5"/>
+<polyline points="1349,240 1450,240 1450,220" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1349,240 1450,240 1450,220" fill="none" stroke="#7b4fc4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="1354" y="266" font-size="10.5" fill="#7b4fc4" text-anchor="start" font-weight="bold">optional: IN+ monitor (tee)</text>
+<rect x="1290" y="920" width="290" height="150" rx="8" fill="#f4f3ef" stroke="#8a8985" stroke-width="1.6"/>
+<text x="1450" y="970" font-size="14" fill="#eb6834" text-anchor="middle" font-weight="bold">CGR-201  C2BKNPC</text>
+<text x="1450" y="990" font-size="11.5" fill="#52514e" text-anchor="middle">Output = IN− threshold 1.20 V</text>
+<text x="1450" y="1008" font-size="11.5" fill="#1f9d6b" text-anchor="middle" font-weight="bold">Input A = OUT+,  Input B = OUT−</text>
+<text x="1450" y="1026" font-size="11" fill="#52514e" text-anchor="middle">USB to the Mac</text>
+<circle cx="1430" cy="920" r="9" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<circle cx="1430" cy="920" r="3" fill="#fff" stroke="#0b0b0b"/>
+<text x="1430" y="946" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="bold">Output</text>
+<circle cx="1290" cy="1020" r="8" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="1304" y="1024" font-size="11" fill="#1f9d6b" text-anchor="start" font-weight="bold">Input A</text>
+<circle cx="1290" cy="1045" r="8" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="1304" y="1049" font-size="11" fill="#1f9d6b" text-anchor="start" font-weight="bold">Input B</text>
+<polyline points="860,714 860,850 990,850" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="860,714 860,850 990,850" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="860,714 860,850 990,850" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="930" y="876" font-size="11" fill="#52514e" text-anchor="middle">J4 cable</text>
+<polyline points="990,850 1004,850 1014,837.0 1030,837.0" fill="none" stroke="#eb6834" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="990,850 1004,850 1014,863.0 1030,863.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1030" y="832.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="1030" y="858.0" width="16" height="10" rx="3" fill="#222"/>
+<rect x="1421" y="841" width="18" height="18" rx="3" fill="#c9c9c9" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="1443" y="854" font-size="11" fill="#7b4fc4" text-anchor="start" font-weight="bold">T</text>
+<polyline points="1430,920 1430,859" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1430,920 1430,859" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1430,920 1430,859" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1421,850 1250,850" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1421,850 1250,850" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1421,850 1250,850" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1250,850 1236,850 1226,837.0 1210,837.0" fill="none" stroke="#eb6834" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1250,850 1236,850 1226,863.0 1210,863.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1194" y="832.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="1194" y="858.0" width="16" height="10" rx="3" fill="#222"/>
+<rect x="1098.0" y="829.0" width="44" height="16" fill="#fff" stroke="#b23a1e" stroke-width="1.8"/>
+<text x="1120.0" y="823.0" font-size="12.5" fill="#b23a1e" text-anchor="middle" font-weight="bold">100 Ω</text>
+<polyline points="1046,837.0 1098.0,837.0" fill="none" stroke="#eb6834" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1142.0,837.0 1194,837.0" fill="none" stroke="#eb6834" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1046,863.0 1194,863.0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1052" cy="837.0" r="4.5" fill="#eb6834"/>
+<text x="1050" y="811.0" font-size="10.5" fill="#eb6834" text-anchor="start" font-weight="bold">DMM point IN−</text>
+<text x="1120.0" y="902" font-size="11" fill="#b23a1e" text-anchor="middle" font-weight="bold">was 1 kΩ + 100 nF: replace with 100 Ω (see notes)</text>
+<rect x="975" y="788" width="300" height="130" rx="10" fill="none" stroke="#eb6834" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="985" y="936" font-size="12" fill="#eb6834" text-anchor="start" font-weight="bold">IN− group: blacks joined, nothing else</text>
+<polyline points="1439,850 1600,850 1600,290 1530,290 1530,220" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="10 5"/>
+<polyline points="1439,850 1600,850 1600,290 1530,290 1530,220" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1439,850 1600,850 1600,290 1530,290 1530,220" fill="none" stroke="#7b4fc4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="1592" y="600" font-size="10.5" fill="#7b4fc4" text-anchor="end" font-weight="bold">optional: IN− monitor</text>
+<text x="1592" y="616" font-size="10.5" fill="#7b4fc4" text-anchor="end">(to C2BJ0VL Input B)</text>
+<polyline points="586,390 440,390" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="586,390 440,390" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="586,390 440,390" fill="none" stroke="#1f9d6b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="586,630 440,630" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="586,630 440,630" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="586,630 440,630" fill="none" stroke="#1f9d6b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="520" y="376" font-size="11" fill="#52514e" text-anchor="middle">J7 cable</text>
+<text x="520" y="658" font-size="11" fill="#52514e" text-anchor="middle">J8 cable</text>
+<polyline points="440,390 426,390 416,403.0 400,403.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="440,390 426,390 416,377.0 400,377.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="384" y="398.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="384" y="372.0" width="16" height="10" rx="3" fill="#222"/>
+<polyline points="440,630 426,630 416,617.0 400,617.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="440,630 426,630 416,643.0 400,643.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="384" y="612.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="384" y="638.0" width="16" height="10" rx="3" fill="#222"/>
+<polyline points="384,403.0 300,403.0 300,488.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="384,617.0 300,617.0 300,532.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="292" y="488.0" width="16" height="44" fill="#fff" stroke="#0b0b0b" stroke-width="1.8"/>
+<text x="314" y="514.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">100 Ω</text>
+<text x="314" y="530.0" font-size="11" fill="#0b0b0b" text-anchor="start">across OUT+/OUT− (keep)</text>
+<circle cx="300" cy="403.0" r="4.5" fill="#1f9d6b"/>
+<circle cx="300" cy="617.0" r="4.5" fill="#1f9d6b"/>
+<polyline points="1290,1020 40,1020 40,390 90,390" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1290,1020 40,1020 40,390 90,390" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1290,1020 40,1020 40,390 90,390" fill="none" stroke="#1f9d6b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1290,1045 70,1045 70,630 90,630" fill="none" stroke="#8e8e8e" stroke-width="11" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1290,1045 70,1045 70,630 90,630" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="1290,1045 70,1045 70,630 90,630" fill="none" stroke="#1f9d6b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polyline points="90,390 104,390 114,403.0 130,403.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90,390 104,390 114,377.0 130,377.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="130" y="398.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="130" y="372.0" width="16" height="10" rx="3" fill="#222"/>
+<polyline points="90,630 104,630 114,617.0 130,617.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="90,630 104,630 114,643.0 130,643.0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="130" y="612.0" width="16" height="10" rx="3" fill="#d43c3c"/>
+<rect x="130" y="638.0" width="16" height="10" rx="3" fill="#222"/>
+<rect x="198" y="395.0" width="44" height="16" fill="#fff" stroke="#b23a1e" stroke-width="1.8"/>
+<text x="220" y="389.0" font-size="12.5" fill="#b23a1e" text-anchor="middle" font-weight="bold">1 kΩ NEW</text>
+<rect x="198" y="609.0" width="44" height="16" fill="#fff" stroke="#b23a1e" stroke-width="1.8"/>
+<text x="220" y="603.0" font-size="12.5" fill="#b23a1e" text-anchor="middle" font-weight="bold">1 kΩ NEW</text>
+<polyline points="146,403.0 198,403.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="242,403.0 300,403.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="146,617.0 198,617.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="242,617.0 300,617.0" fill="none" stroke="#1f9d6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="146,377.0 384,377.0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="146,643.0 384,643.0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 395 377.0 L 395 343.0 L 470 343.0 L 470 677.0 L 395 677.0 L 395 643.0" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="476" y="514.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">short link:</text>
+<text x="476" y="529.0" font-size="11" fill="#0b0b0b" text-anchor="start">J7 + J8 blacks</text>
+<text x="476" y="544.0" font-size="11" fill="#52514e" text-anchor="start">(as now)</text>
+<rect x="20" y="310" width="560" height="400" rx="10" fill="none" stroke="#1f9d6b" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="90" y="730" font-size="12" fill="#1f9d6b" text-anchor="start" font-weight="bold">Output group: J7/J8 blacks linked; CGR lead blacks on the J7/J8 blacks.</text>
+<text x="90" y="746" font-size="11.5" fill="#1f9d6b" text-anchor="start">1 kΩ legs as short as possible on the J7/J8 red grabbers; the CGR end may be long.</text>
+<text x="110" y="338" font-size="10.5" fill="#1f9d6b" text-anchor="start" font-weight="bold">DMM: OUT+ here</text>
+<text x="110" y="692" font-size="10.5" fill="#1f9d6b" text-anchor="start" font-weight="bold">DMM: OUT− here</text>
+<rect x="30" y="1070" width="1560" height="320" rx="10" fill="#fff" stroke="#8a8985" stroke-width="1.4"/>
+<text x="46" y="1096" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="bold">Changes from Test B, in order</text>
+<text x="48" y="1124" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">1.</text>
+<text x="72" y="1124" font-size="12.5" fill="#0b0b0b" text-anchor="start">Scope off the board: all four probes and their ground clips removed. Nothing replaces them.</text>
+<text x="48" y="1148" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">2.</text>
+<text x="72" y="1148" font-size="12.5" fill="#0b0b0b" text-anchor="start">IN+: the C2BJ0VL lead and its 100 Ω stay; only the board cable moves from J1 to J2 (IN+FB).</text>
+<text x="48" y="1172" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">3.</text>
+<text x="72" y="1172" font-size="12.5" fill="#0b0b0b" text-anchor="start">IN−: the board cable moves from J3 to J4 (IN−FB). Swap the 1 kΩ + 100 nF for one 100 Ω, like IN+.</text>
+<text x="48" y="1196" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">4.</text>
+<text x="72" y="1196" font-size="12.5" fill="#0b0b0b" text-anchor="start">Outputs: the 100 Ω across stays. Add a 1 kΩ from each red grabber to a BNC lead into C2BKNPC Input A / B.</text>
+<text x="48" y="1220" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="bold">5.</text>
+<text x="72" y="1220" font-size="12.5" fill="#52514e" text-anchor="start">Optional (2 BNC tees): IN+ and IN− monitors into C2BJ0VL Inputs A / B. Without them the script trusts</text>
+<text x="48" y="1244" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="bold"></text>
+<text x="72" y="1244" font-size="12.5" fill="#52514e" text-anchor="start">the calibration and the DMM readings at start and end.</text>
+<text x="48" y="1268" font-size="12.5" fill="#b23a1e" text-anchor="start" font-weight="bold">6.</text>
+<text x="72" y="1268" font-size="12.5" fill="#b23a1e" text-anchor="start" font-weight="bold">Routing: J2 and J4 cables leave to the RIGHT, away from J7/J8. Don't bundle input and output cables.</text>
+<text x="48" y="1292" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">7.</text>
+<text x="72" y="1292" font-size="12.5" fill="#0b0b0b" text-anchor="start">Order: CGR USB first (warm up 15–20 min) → supply on → IN− 1.20 V, IN+ 1.10 V checked on the DMM</text>
+<text x="48" y="1316" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold"></text>
+<text x="72" y="1316" font-size="12.5" fill="#0b0b0b" text-anchor="start">at the Output BNCs → connect J4, then J2 → reset once (IN+ 0.90 V, then 1.10 V) → DMM at the dots.</text>
+<text x="48" y="1340" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="bold">8.</text>
+<text x="72" y="1340" font-size="12.5" fill="#0b0b0b" text-anchor="start">Expected before starting: IN+ ≈ 1.10, IN− ≈ 1.20 V; OUT+ ≈ 1.11, OUT− ≈ 1.50 V (output LOW). DMM off after.</text>
+<text x="48" y="1364" font-size="12.5" fill="#d43c3c" text-anchor="start" font-weight="bold"></text>
+<text x="72" y="1364" font-size="12.5" fill="#d43c3c" text-anchor="start" font-weight="bold">Never a ground clip on a board pin, never a wire between groups (they meet through the board).</text>
+<text x="1590" y="1406" font-size="11" fill="#52514e" text-anchor="end">Draft, 30 Nov 2026</text>
+</svg>

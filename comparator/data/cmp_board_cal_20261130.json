@@ -1,0 +1,31 @@
+{
+ "_note": "Board-level map for C2BJ0VL (IN+ on J1) with C2BKNPC (IN- on J3) at code 2834, CGRs warm (>1 h). DMM direct J2 centre (red) to J4 centre (black), and J2 to J4 shell. 30 Nov 2026 after the pulse test. For plotting/analysis only; the guard keeps using cgr_dc_cal.json.",
+ "points": [
+  {
+   "code": 2750,
+   "in_plus_v": 1.108,
+   "diff_mv": -118.0
+  },
+  {
+   "code": 2814,
+   "in_plus_v": 1.226,
+   "diff_mv": -2.0
+  },
+  {
+   "code": 2868,
+   "in_plus_v": 1.326,
+   "diff_mv": 97.0
+  }
+ ],
+ "in_m_v_step1": 1.231,
+ "diff_mv_per_code": 1.8217,
+ "diff_mv_at_code0": -118.19,
+ "code0": 2750,
+ "in_plus_mv_per_code": 1.8473,
+ "fit_residuals_mv": [
+  0.19,
+  -0.41,
+  0.22
+ ],
+ "switch_point": "code 2814: output 60 % LOW / 39 % between; DMM IN+ - IN- = -2 mV"
+}

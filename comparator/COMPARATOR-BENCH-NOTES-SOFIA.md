@@ -374,3 +374,232 @@ Reset afterwards (IN+ 0.90 → 1.10 V).
   = 6 µA through the differential input resistance (typical 750 kΩ → 1.6 µA), so
   about 2–4 µA is what a healthy input gives here. Emmy measured 40 µA in the same test
   on 2 Nov. **No sign of a faulty IN+ now**; today's incidents did not add leakage.
+
+## 24 Nov 2026, morning
+
+- 10:23: CGR-201s plugged in; 10:24 set (C2BKNPC 1.20 V, C2BJ0VL 1.10 V). DMM at the Output
+  BNCs right after: 1.175 V and 1.077 V (warming up, 30–40 mV low).
+- 10:29:59–10:30:28 (30 s watch at −86 mV): quiet until 10:30:18 with the IN+ noise
+  changing between about 1.9 and 3.6 mV rms every few seconds (IN+ has no filter; likely
+  from the CGR-201); at **10:30:18 the latched 69 MHz oscillation started by itself**
+  (outputs ~850 mV pk-pk, IN+ 40 mV rms, IN− 69 mV rms).
+- 10:31: reset (IN+ 0.90 → 1.10 V): quiet for 30 s of watching (OUT+ 1.105 V, OUT− 1.499 V,
+  2.9–3.1 mV rms), IN+ − IN− −85 to −88 mV. IN− still rising (1.207 V), warm-up not done.
+- 10:40–10:45 baseline sweep (`data/cmp_sweep_20261124_104048.csv`): quiet until −44 mV,
+  oscillating (69.5 MHz, ~630 mV rms) from −38 mV going up and **never stopped**: through
+  +115 mV and back to −95 mV; no clean HIGH. Same as 23 Nov 20:26. Reset afterwards.
+- 10:51–10:55 sweep (`cmp_sweep_20261124_105143.csv`): oscillating from −43 mV, clean HIGH from
+  +115 mV (but OUT+ only 1.40 V), oscillating again from +57 mV going down, and the last two
+  steps (−91, −95 mV) read "HIGH" with odd levels (OUT+ 1.31, OUT− 1.01 V). At 10:55 the
+  outputs sat at OUT+ 0.58 V, OUT− 1.00 V (common mode ~0.8 V, spec 1.125–1.375): something
+  pulled the outputs down (the user was checking connectors). By 10:59 normal again
+  (1.117 / 1.502 V), cause not identified.
+- 10:59–11:04 sweep (`cmp_sweep_20261124_105955.csv`): oscillating from −41 mV, clean HIGH
+  at normal levels (1.492 / 1.115 V) from +118 mV, oscillating again from +66 mV going down
+  and to the end (−96 mV). 131 of 147 steps oscillating.
+
+## 30 Nov 2026: CGR-only setup (no scope), comparator alone
+
+Drawing `comparator_cgr_only_wiring.svg` (drawn for J2/J4; built on **J1/J3** instead). Script `cmp_cgr.py`.
+- Inputs **fully coaxial**: BNC-to-SMA cables from each CGR-201 Output straight to J1 (C2BJ0VL, IN+)
+  and J3 (C2BKNPC, IN−). No series resistors, no 1 kΩ + 100 nF, no grabbers on the inputs.
+  The BNC-to-SMA cables are somewhat bent (best available). J2, J4 empty.
+- Outputs: 100 Ω across the J7/J8 red grabbers (as before); a new 1 kΩ from each red grabber to a
+  lead into C2BKNPC Input A (OUT+) and Input B (OUT−). No scope, no probes.
+- Levels set: C2BKNPC code 2834 (1.201 V by cal.), C2BJ0VL code 2750 (1.100 V). DMM at the board:
+  **J3 1.207 V, J1 1.096 V** (IN+ − IN− = −111 mV).
+- First read-only check (C2BKNPC inputs): **OUT+ 1.043 V, OUT− 1.377 V, VOD −334 mV, common mode
+  1.210 V, quiet LOW (2.9 mV rms)**. Inside the datasheet DC spec (VOD 245–445 mV, CM 1.125–1.375 V)
+  but lower than every scope reading (1.107 / 1.503 V, VOD 395 mV, CM 1.305 V). DMM check of the
+  output levels requested to tell which instrument is right.
+- DMM at the outputs (board on, CGR leads attached, output LOW): **J7 OUT+ 1.036 V, J8 OUT− 1.414 V,
+  across the 100 Ω −0.379 V** → common mode 1.225 V, VOD 379 mV (in spec). C2BKNPC Input A reads
+  +7 mV vs the DMM; Input B reads 37 mV (2.6 %) low, so the CGR's VOD reads ~45 mV small. Fine for
+  telling LOW / HIGH / in between; absolute levels from the DMM.
+- Against the scope (19–24 Nov, two different scopes: 1.107 / 1.503 V, CM 1.305 V, VOD 395 mV) the
+  DMM shows the common mode **80 mV lower** and VOD 16 mV lower. Not explained yet: either the scope
+  read high, or something in today's setup (CGR leads on the outputs) shifts the levels.
+- CGR leads unclipped from the 1 kΩ tops, DMM again: **J7 1.035 V, J8 1.413 V** (1 mV from before).
+  The CGR read-out does not load or shift the outputs. Remaining candidates for the 80 mV lower
+  common mode vs the scope: the scope read high (its offsets at −1.25 V, ×10 probes), or a real
+  change (input network removed, supply, temperature, chip). No DMM reading of the outputs exists
+  from 19–24 Nov to decide.
+- TP11 (VCC) 3.307 V.
+
+### 30 Nov, 14:47–15:24: three CGR-only staircases (`cmp_cgr.py sweep`)
+
+`data/cmp_cgr_sweep_20261130_144747.csv`, `_145953.csv`, `_151158.csv` (logs `cmp_cgr_sweep_run1..3_20261130.log`),
+plot `data/cmp_cgr_sweeps_20261130.png`. IN+ − IN− from the DMM at the start (−111 mV at code 2750) plus
+1.868 mV per code; good to a few mV (warm-up drift).
+
+| Sweep | In between (of 147) | Up: leaves LOW / clean HIGH | Down: leaves HIGH / clean LOW |
+|---|---|---|---|
+| 14:47 | 10 | +7 / +16 mV | +12 / +3 mV |
+| 14:59 | 12 | +3 / +14 mV | +12 / +1 mV |
+| 15:11 | 12 | +3 / +14 mV | +12 / +1 mV |
+
+- **Transition about +1 to +16 mV, about 12 mV wide**, the same up and down, repeating to 2–4 mV.
+  Scope-era sweeps (19–24 Nov): 40–160 mV wide and latching up to 100 mV away.
+- Everywhere else a quiet LOW (−333 mV on the CGR, 2.5 mV rms) or quiet HIGH (+411 mV), full levels
+  right up to the band edges: no sign of the latched oscillation, which used to pull both averaged
+  outputs to ~1.30 V. Every sweep started and ended in a quiet LOW.
+- Caveat: the CGR-201 (≲5 MHz) cannot show what happens inside the band (slow noise chatter vs fast
+  oscillation). Changes since Test B, all at once: scope probes and grounds removed, inputs fully
+  coaxial with no series parts, outputs read through 1 kΩ. Which change matters is not separated.
+
+### 30 Nov, 15:24–15:28: CGR pulse test (`cmp_cgr.py pulse`)
+
+`data/cmp_cgr_pulse_20261130_152422.csv/.npz/.png`, log `cmp_cgr_pulse_run1_20261130.log`. IN+ switched
+every 10 ms by offset-only DC commands (guarded) between an idle level and a top level; C2BKNPC took
+26 ms windows (156 kS/s). IN+ − IN− approximate (DMM + code steps). Idle −111 or −21 mV; tops +9, +14,
++25, +40, +70, +139 mV (12 cases).
+- **Tops ≥ +25 mV (both idles): one clean switch per input step** (2–3 edges per 26 ms window, as
+  expected for a 20 ms period), full levels, no extra edges at this resolution (6.4 µs/sample).
+- **Top +14 mV:** with idle −21 mV clean (2 edges/window); with idle −111 mV the HIGH part chattered
+  (15–83 edges/window). **Top +9 mV (inside the band):** mostly LOW with ms-scale random toggling
+  during the top, as when held there statically.
+- **After every case, IN+ back at idle: quiet LOW in all 36 windows.** No latching after pulses.
+- The toggling inside the band is slow (ms scale, visible to the CGR): consistent with input noise
+  (CGR outputs, 2–3 mV rms) moving the input across a ~0.3 mV gain region, not with the old 44–94 MHz
+  self-oscillation. Fast content (> ~5 MHz) is still invisible here.
+- Limits: ms pulses with the CGR's own edges (speed unknown), 50 % duty, not ns radar pulses.
+
+### 30 Nov, after the pulse test: board-level recalibration (CGRs on > 1 h)
+
+- Step 1 (IN+ code 2750, IN− code 2834): DMM **J4 (IN−) 1.231 V, J2 (IN+) 1.108 V** → IN+ − IN− ≈ −123 mV
+  (by subtraction). Before the sweeps (J3 1.207, J1 1.096 V) it was −111 mV: IN− rose 24 mV and IN+
+  12 mV since then (warm-up), so the sweeps' x axis may be off by up to ~12 mV. Direct J2–J4 reading
+  first came out 1.111 V (black lead on J4's shell, i.e. IN+ to ground); to be repeated on J4's centre pin.
+- Step 1 direct, DMM red J2 centre / black J4 centre: **IN+ − IN− = −118 mV** (subtraction gave −123 mV).
+- Step 2 (IN+ code 2814): DMM **J2 1.226 V; J2–J4 direct −2 mV**.
+- Step 3 (IN+ code 2868): DMM **J2 1.326 V; J2–J4 direct +97 mV**. IN+ back to code 2750 afterwards.
+- Board map (`data/cmp_board_cal_20261130.json`): IN+ − IN− = −118 mV at code 2750, **1.822 mV per code**
+  (fit residuals ≤ 1 mV). **Switching point ≈ −2 mV (offset within ±5 mV spec)**. The "+8 mV" of the
+  first three sweeps came from the CGRs' warm-up drift between the start DMM readings and the sweeps.
+
+### 30 Nov, 15:48–16:28: reruns with the board map (CGRs warm)
+
+- Staircases `cmp_cgr_sweep_20261130_154807/160011/161216.csv` (plot `cmp_cgr_sweeps_recal_20261130.png`):
+  identical, in between on 11 of 147 steps each, **−3 to +6 mV** (≈ 9 mV band, centre ≈ +1–2 mV).
+- Pulse test `cmp_cgr_pulse_20261130_162422.*` (idles −118 / −20 mV; tops +6, +9, +15, +26, +40, +100 mV):
+  **tops ≥ +9 mV: one clean switch per step (2–3 edges per 26 ms window) from both idles**; top +6 mV
+  (band edge) chatters (19–131 edges from −118 mV idle, 3–7 from −20 mV). **After every case: quiet LOW**
+  (36 of 36 windows), no latching.
+
+## 30 Nov 2026: Test C prep (ED → comparator), drawing `comparator_ed_wiring.svg`
+
+- RF source: BG7TBL WB-SG1 on `/dev/cu.usbserial-AB0LI7R9` (FTDI, 9600 baud), driver `wbsg1.py`. Found with
+  CH1 1 kHz on, CH2 915.1 MHz **on**, MOD off. CH2 switched **off** before the baseline (reply "CH2 OUT OFF EOK").
+- ED powered (E3630A, meter 0.03 A), VENV → J1 by a **long SMA cable** (not the ≤ 10 cm / barrel in the drawing),
+  RF off. Comparator: **quiet LOW, OUT+ 1.046 / OUT− 1.379 V (CGR), 2.6 mV rms**, same as with the CGR on IN+.
+- VENV → J1 swapped for a short SMA cable.
+  Check after the swap: quiet LOW, OUT+ 1.056 / OUT− 1.389 V (CGR), 2.9 mV rms; common mode 10 mV higher than before the swap.
+- Note (user): the short VENV–J1 SMA cable was unusually hard to screw on; possible poor seating / thread damage. Suspect it first if anything odd appears.
+- WB-SG1: CH1 out, MOD and CH2 out all switched OFF before cabling. RF cable goes to **CH2 (SMA)** → ED RFIN; CH1 (BNC, 3.3 Vpp square) stays unconnected.
+- First RF through the chain: WB-SG1 CH2 1.1 GHz CW (~0 dBm, no pads) for ~10 s. Comparator LOW (−332 mV) → **quiet HIGH (+411 mV, 2.9 mV rms)** → back to quiet LOW when RF off. CH2 now OFF at 1.1 GHz.
+
+### 30 Nov, ~17:36: Test C preliminary checks (no DMM), `cmp_ed.py`
+
+- Instruments: both CGR-201s identify; WB-SG1 CH1 OFF, CH2 1.1 GHz OFF, MOD OFF. Idle (RF off, IN− code 2834):
+  quiet LOW, −333 mV, 2.9 mV rms.
+- **Baseline by the comparator** (`data/cmp_ed_baseline_20261130_173639.csv`, RF off, IN− stepped down 1 code
+  ≈ 2 mV at a time): LOW down to code 2792, in between 2791–2788, clean HIGH from 2787; the same going back up
+  (LOW from 2792). Switching at **IN− code ≈ 2789**. With J4 = 1.231 V at code 2834 (DMM, 30 Nov) that is
+  IN− ≈ 1.142 V, so **VENV baseline ≈ 1.140 V** (offset −2 mV), matching the ED's EREF (1.138–1.141 V,
+  26 Oct). Transition ≈ 4 codes ≈ 8 mV, as in the CGR-only sweeps. **Threshold +20 mV ≈ code 2799.** IN−
+  returned to 2834.
+- **Modulation check** (1 kHz rate, MOD on, CH2 on, ~0 dBm, IN− at code 2834 ≈ +90 mV above baseline):
+  3 windows, each **exactly 52 edges** (expected 52), **50 % HIGH / 50 % LOW, 0 % in between**, full levels.
+  RF off → quiet LOW. The WB-SG1 MOD is a real on/off keying. Its state read just after the rate change
+  showed "PLL UNLOCK" (LOCK again later): wait ~1 s after any frequency change before RF on.
+
+### 30 Nov, ~17:45: Test C main run (`cmp_ed.py run`), log `data/cmp_ed_run1_20261130.log`
+
+CSV/npz save failed at the end (column mismatch bug, now fixed); values rebuilt from the log into
+`data/cmp_ed_run_20261130_from_log.csv`. Raw windows of this run are lost. Ended safe: RF off, MOD off, IN− code 2834.
+- **A. Idle, RF off, threshold +20 mV (code 2799): quiet LOW**, 4/4 windows.
+- **B. Pulse top (CW 1.1 GHz): VENV ≈ +263 mV above baseline** (WB-SG1 ≈ 0 dBm). 1 kHz pulses with the
+  threshold stepped from +6 mV to +274 mV: **exactly 52–53 edges per window (expected 52), 50/50, 0 % in
+  between, for every threshold from +6 to +258 mV**. Near the top: +260 slight (2 % between), +262 extra edges
+  (72–75), +264 chatter (168), +266 mostly missed (2–4), ≥ +268 nothing. Clean → missed within ≈ 8 mV of the top.
+  RF off afterwards: quiet LOW.
+- **C. Pulse rate** (threshold +20 mV and top − 12 mV): 100 Hz 5–6 edges (exp. 5), 1 kHz 52–53 (52),
+  10 kHz 65–66 (66), 100 kHz 82 (82) but **60 % HIGH / 40 % LOW** at both thresholds; **1 MHz: output stuck
+  HIGH, 0 edges** at both. Unverified cause: the generator's MOD at high rates (manual: 1 or 2 MHz max) vs the
+  chain; equal duty error at both thresholds points to the generator. RF off: quiet LOW.
+- **D. Carrier** (CW pulse top; then 1 kHz pulses at +20 mV): tops 0.9 GHz +285, 1.0 +277, 1.05 +269, 1.1 +261,
+  1.15 +259, 1.2 +271, 1.5 +235, 2.0 +235 mV. Pulses clean (52–53 edges) at 1.0, 1.05, 1.1, 2.0 GHz; **no pulses at
+  all (output LOW) at 0.9, 1.15, 1.2, 1.5 GHz** although CW at those carriers drove the output HIGH. Most
+  likely the generator's MOD/PLL after a frequency change (the script set CH1 then MOD on 1.5 s later); not verified.
+- No latching anywhere: every RF-off check was a quiet LOW.
+
+### 30 Nov ~19:10: Test C rerun with generator lock checks (`cmp_ed.py rerun`)
+Log `data/cmp_ed_rerun1_20261130.log`, CSV `data/cmp_ed_rerun_20261130_191155.csv`. Threshold +20 mV (IN- code 2799).
+Each step polls `$A*` for PLL LOCK / MOD ON, then waits 2 s more. CH1 rate set once (1 kHz), not re-sent per carrier.
+- PLL LOCK and MOD ON were reported within 0.1-0.2 s every time.
+- 1 kHz pulses now clean at **all** carriers: 1.1, 0.9, 1.15, 1.2, 1.5 GHz -> 52-53 edges (52 expected), 50/50, every window.
+  The earlier "no pulses" at 0.9/1.15/1.2/1.5 GHz was the test sequence / generator, not the ED or comparator.
+  Exact cause unverified (lock was never the issue; the old run re-sent the CH1 rate after each carrier change).
+- Rates at 1.1 GHz: 100 kHz 60/40 at both 10 MS/s and 40 MS/s (edges 82/82, 20/20) -> real, not a sampling artefact.
+  200 kHz 70/25 (+5 % mid), edges 40/41. 500 kHz and 1 MHz: steady HIGH, no edges.
+- Pattern: the output stays HIGH about 1 us longer than the 50 % RF-on time (100 kHz: 6.1 vs 5 us; 200 kHz: 3.5 vs 2.5 us).
+  At 500 kHz the 1 us RF-off gap is filled completely, so the output never goes LOW. Earlier run: same 60/40 at
+  threshold +20 mV and top-12 mV, which argues against a slow ED tail. **Source unverified** (generator modulator
+  turn-off, ED, or comparator; needs a scope on VENV or the RF to separate).
+- Every RF-off check after each step: quiet LOW. Ended safe: RF off, MOD off, IN- code 2834.
+
+## 30 Nov ~19:50: Pluto versions of the Test C scripts, with output limits
+
+The Pluto replaces the WB-SG1 for the ED → comparator tests. It was **not connected to the circuit** for any of this.
+
+- **`pluto_guard.py`** drives the Pluto through SoapySDR, using the same signal as `ed_sweep.py`'s PlutoTone: a 100 kHz tone at amplitude 0.7 times an on/off gate. Test A's level calibration therefore still applies (0 dB ≈ 0 dBm at 1.1 GHz).
+  - **Limits, checked before any sample is sent:**
+    - Worst case at the ED = +11 dBm + 20·log(amp) + level + `EXT_GAIN_DB`. The cap is +10 dBm; the ED's absolute maximum is +19 dBm.
+    - Worst-case VENV must stay ≤ 3.5 V (comparator VCC 3.3 V + 0.2 V).
+    - Carrier 70 MHz–6 GHz.
+    - Amplitude 0 < amp ≤ 1.
+  - **With a direct cable and amp 0.7, every level up to 0 dB is allowed** (worst case +7.9 dBm, VENV ≤ 1.95 V).
+  - **Adding an amplifier or a pad:** enter its gain in `EXT_GAIN_DB` and the limits tighten automatically. With a 20 dB amplifier, the highest allowed level is −17.9 dB.
+  - **Turn-on order:** gain to minimum, then samples, then gain raised to the level.
+  - **Turn-off order:** gain to minimum first, then the gate set to zero. Every gain change is read back.
+  - **Automatic off:** every RF-on has a deadline (`--max-on`), and the RF also goes off on exit, on Ctrl-C, on SIGTERM and on SIGHUP.
+  - **Emergency off:** `pluto_guard.py off`.
+- **`cmp_ed_pluto.py`**: the same tests as `cmp_ed.py`:
+  - `precheck`, `baseline`, `modcheck`;
+  - `run` (sections A–D);
+  - `rerun` (carriers and the fast rate sweep);
+  - **new:** `lag` (fixed RF-on time with a shrinking RF-off gap, sampled at 40 MS/s, for the ~1 µs stretch).
+  - **Before any RF**, the comparator outputs must look powered (common mode 1.05–1.45 V, |VOD| > 200 mV) and LOW; otherwise the script refuses.
+  - **`--dry`** runs the whole sequence with a fake Pluto and a fake CGR and saves nothing.
+- **Checked on the real Pluto at −60 dB, nothing connected:**
+  - start at minimum; gain read back on every change;
+  - +0.5 dB and 7 GHz are refused;
+  - retuning works;
+  - the 3 s deadline turns the RF off;
+  - SIGTERM and SIGINT leave −89 dB.
+  - **SIGKILL leaves the gain at its last value (−60 dB).** The sample stream stops with the process, so only LO leakage remains. Run `pluto_guard.py off` after any hard kill.
+- **Pulse timing:** at the default 4 MS/s, pulse edges and widths are whole 0.25 µs samples (1 MHz = 2 samples on, 2 off). Sample underruns can only drop RF, never add power. Check that the edge counts match the expected values.
+- **Only one program can hold the Pluto at a time.** A second libiio USB context gives "Permission denied".
+- **Not yet run:** any test with the Pluto wired to the ED and comparator.
+
+### 30 Nov ~19:54: Pluto wired to ED RFIN (direct SMA from TX); precheck and baseline, no RF
+- **Precheck:** OUT+ 1.071 V, OUT− 1.401 V, −330 mV, common mode 1.236 V, 3.1 mV rms, LOW. The common mode is 13 mV above the last WB-SG1 off check and still in spec.
+- **Baseline** (`data/cmp_ed_pluto_baseline_20261130_195415.csv`, log `cmp_ed_pluto_baseline1_20261130.log`):
+  - The output leaves LOW at code 2787 and is clean HIGH from code 2782.
+  - The midpoint is code **2784.5**, against 2789 with the WB-SG1 (17:36), so about 9 mV lower.
+  - The in-between band is 5 codes, about 10 mV, the same width as before.
+  - The cause of the shift is not known. It could be C2BKNPC drift (the read-out common mode also moved) or a real VENV change with the Pluto attached. Telling them apart needs a DMM.
+  - **Use `--base 2784` for the Pluto runs** (+20 mV = code 2794).
+- **~20:00 modcheck** (first RF from the Pluto; `data/cmp_ed_pluto_modcheck_20261130_200041.csv`):
+  - Settings: 1.1 GHz, level 0 dB (≈ 0 dBm), 1 kHz at 50 %, threshold code 2794 (+20 mV).
+  - All 3 windows: 52/53/52 edges against 52 expected, 50/50 HIGH/LOW, no in-between samples. This is identical to the WB-SG1 rerun.
+  - Back to quiet LOW with the RF off. Pluto at −89 dB afterwards.
+- **~20:02 lag test** (`data/cmp_ed_pluto_lag_20261130_200154.csv/.npz`, plot `…_raw.png`, log `cmp_ed_pluto_lag1_20261130.log`):
+  - **Settings:** 1.1 GHz, 0 dB, threshold code 2794, sampled at 40 MS/s. RF on 5 µs and 2.5 µs; off gaps 5 → 0.5 µs.
+  - **The Pluto's timing is exact:** the measured periods match the set values to 25 ns.
+  - **HIGH lasts 0.25–0.65 µs longer than the RF-on time (median ~0.45 µs).** With the WB-SG1 it was 1.05–1.08 µs, so about 0.6 µs of the old stretch came from the WB-SG1 side (most likely its modulator turning off slowly). This is not verified directly.
+  - **Short gaps:**
+    - 1 µs off: the output now dips partly LOW. With the WB-SG1, a 1 µs gap was completely filled.
+    - 0.5 µs off: dips only to about 0 mV and never reaches LOW.
+  - **New: 1–3 short spikes (~0.1–0.2 µs) at every edge**, rising and falling. They were not seen with the WB-SG1. One guess is ringing on the Pluto's pulse edges (from its digital filters) crossing the low +20 mV threshold several times; another is the comparator chattering while VENV crosses slowly. Neither is verified.
+  - **The automatic summary is unreliable for this test.** Because of the spikes, the HIGH-fraction stretch printed by `lag` is off, and so is the ±200 mV hysteresis count at a 1 µs gap. The numbers above come from the hysteresis analysis of the raw captures plus the plot.

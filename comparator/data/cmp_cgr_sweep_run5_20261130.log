@@ -1,0 +1,151 @@
+147 steps, IN+ setting 1.100 -> 1.320 -> 1.100 V (codes 2750..2868..2750), 1 x 26 ms windows per step
+start: OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  0 up   set 1.0995  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  1 up   set 1.1070  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  2 up   set 1.1145  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+  3 up   set 1.1220  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+  4 up   set 1.1294  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  5 up   set 1.1369  OUT+ 1.044 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  6 up   set 1.1444  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+  7 up   set 1.1518  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  8 up   set 1.1537  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+  9 up   set 1.1556  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 10 up   set 1.1574  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 11 up   set 1.1593  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 12 up   set 1.1612  OUT+ 1.043 OUT- 1.378 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 13 up   set 1.1630  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 14 up   set 1.1649  OUT+ 1.044 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 15 up   set 1.1668  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 16 up   set 1.1687  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 17 up   set 1.1705  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 18 up   set 1.1724  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 19 up   set 1.1743  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 20 up   set 1.1761  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 21 up   set 1.1780  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 22 up   set 1.1799  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 23 up   set 1.1817  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 24 up   set 1.1836  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 25 up   set 1.1855  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 26 up   set 1.1873  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 27 up   set 1.1892  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 28 up   set 1.1911  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 29 up   set 1.1929  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 30 up   set 1.1948  OUT+ 1.043 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 31 up   set 1.1967  OUT+ 1.044 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 32 up   set 1.1985  OUT+ 1.044 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 33 up   set 1.2004  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 34 up   set 1.2023  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+ 35 up   set 1.2041  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 36 up   set 1.2060  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 37 up   set 1.2079  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 38 up   set 1.2097  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 39 up   set 1.2116  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+ 40 up   set 1.2135  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   4.5 mV  edges   0  LOW
+ 41 up   set 1.2153  OUT+ 1.048 OUT- 1.373 diff   -325 mV cm 1.210  low 0.99 mid 0.01 high 0.00  rms  22.5 mV  edges   0  LOW
+ 42 up   set 1.2172  OUT+ 1.046 OUT- 1.374 diff   -329 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms  15.3 mV  edges   0  LOW
+ 43 up   set 1.2191  OUT+ 1.060 OUT- 1.361 diff   -301 mV cm 1.210  low 0.94 mid 0.06 high 0.00  rms  56.5 mV  edges   0  MIXED
+ 44 up   set 1.2210  OUT+ 1.142 OUT- 1.280 diff   -138 mV cm 1.211  low 0.44 mid 0.52 high 0.03  rms 155.4 mV  edges 248  MIXED
+ 45 up   set 1.2228  OUT+ 1.295 OUT- 1.129 diff   +166 mV cm 1.212  low 0.03 mid 0.47 high 0.50  rms 170.7 mV  edges 228  MIXED
+ 46 up   set 1.2247  OUT+ 1.375 OUT- 1.052 diff   +322 mV cm 1.214  low 0.00 mid 0.12 high 0.88  rms 107.4 mV  edges  14  MIXED
+ 47 up   set 1.2266  OUT+ 1.394 OUT- 1.034 diff   +360 mV cm 1.214  low 0.00 mid 0.05 high 0.95  rms  74.4 mV  edges   0  MIXED
+ 48 up   set 1.2284  OUT+ 1.416 OUT- 1.013 diff   +404 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms  20.6 mV  edges   0  HIGH
+ 49 up   set 1.2303  OUT+ 1.419 OUT- 1.010 diff   +409 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   6.6 mV  edges   0  HIGH
+ 50 up   set 1.2322  OUT+ 1.419 OUT- 1.010 diff   +409 mV cm 1.215  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 51 up   set 1.2340  OUT+ 1.419 OUT- 1.010 diff   +409 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 52 up   set 1.2359  OUT+ 1.419 OUT- 1.010 diff   +409 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 53 up   set 1.2378  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 54 up   set 1.2396  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.215  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 55 up   set 1.2415  OUT+ 1.419 OUT- 1.008 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 56 up   set 1.2434  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 57 up   set 1.2452  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 58 up   set 1.2471  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 59 up   set 1.2490  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 60 up   set 1.2508  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 61 up   set 1.2527  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 62 up   set 1.2546  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 63 up   set 1.2564  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 64 up   set 1.2583  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 65 up   set 1.2602  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 66 up   set 1.2677  OUT+ 1.419 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 67 up   set 1.2751  OUT+ 1.419 OUT- 1.008 diff   +411 mV cm 1.213  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 68 up   set 1.2826  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 69 up   set 1.2901  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 70 up   set 1.2975  OUT+ 1.419 OUT- 1.008 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 71 up   set 1.3050  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 72 up   set 1.3125  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 73 up   set 1.3200  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.215  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 74 down set 1.3125  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 75 down set 1.3050  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 76 down set 1.2975  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 77 down set 1.2901  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 78 down set 1.2826  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 79 down set 1.2751  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 80 down set 1.2677  OUT+ 1.419 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 81 down set 1.2602  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 82 down set 1.2583  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 83 down set 1.2564  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 84 down set 1.2546  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 85 down set 1.2527  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 86 down set 1.2508  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 87 down set 1.2490  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 88 down set 1.2471  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 89 down set 1.2452  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 90 down set 1.2434  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+ 91 down set 1.2415  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 92 down set 1.2396  OUT+ 1.420 OUT- 1.008 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 93 down set 1.2378  OUT+ 1.419 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 94 down set 1.2359  OUT+ 1.419 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+ 95 down set 1.2340  OUT+ 1.420 OUT- 1.010 diff   +410 mV cm 1.215  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 96 down set 1.2322  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+ 97 down set 1.2303  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.215  low 0.00 mid 0.00 high 1.00  rms   3.3 mV  edges   0  HIGH
+ 98 down set 1.2284  OUT+ 1.417 OUT- 1.011 diff   +406 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms  13.6 mV  edges   0  HIGH
+ 99 down set 1.2266  OUT+ 1.406 OUT- 1.023 diff   +383 mV cm 1.214  low 0.00 mid 0.02 high 0.98  rms  54.1 mV  edges   0  MIXED
+100 down set 1.2247  OUT+ 1.356 OUT- 1.070 diff   +286 mV cm 1.213  low 0.00 mid 0.20 high 0.80  rms 127.0 mV  edges  22  MIXED
+101 down set 1.2228  OUT+ 1.240 OUT- 1.183 diff    +57 mV cm 1.211  low 0.10 mid 0.64 high 0.26  rms 183.3 mV  edges 518  MIXED
+102 down set 1.2210  OUT+ 1.133 OUT- 1.288 diff   -154 mV cm 1.210  low 0.49 mid 0.48 high 0.03  rms 149.9 mV  edges 230  MIXED
+103 down set 1.2191  OUT+ 1.106 OUT- 1.315 diff   -209 mV cm 1.211  low 0.66 mid 0.33 high 0.01  rms 126.7 mV  edges  80  MIXED
+104 down set 1.2172  OUT+ 1.054 OUT- 1.367 diff   -313 mV cm 1.210  low 0.97 mid 0.03 high 0.00  rms  40.7 mV  edges   0  MIXED
+105 down set 1.2153  OUT+ 1.044 OUT- 1.375 diff   -331 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   8.5 mV  edges   0  LOW
+106 down set 1.2135  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.4 mV  edges   0  LOW
+107 down set 1.2116  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+108 down set 1.2097  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+109 down set 1.2079  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+110 down set 1.2060  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+111 down set 1.2041  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+112 down set 1.2023  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+113 down set 1.2004  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+114 down set 1.1985  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+115 down set 1.1967  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+116 down set 1.1948  OUT+ 1.043 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+117 down set 1.1929  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+118 down set 1.1911  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+119 down set 1.1892  OUT+ 1.043 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+120 down set 1.1873  OUT+ 1.043 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+121 down set 1.1855  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+122 down set 1.1836  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+123 down set 1.1817  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+124 down set 1.1799  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+125 down set 1.1780  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+126 down set 1.1761  OUT+ 1.043 OUT- 1.376 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+127 down set 1.1743  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+128 down set 1.1724  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+129 down set 1.1705  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+130 down set 1.1687  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+131 down set 1.1668  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+132 down set 1.1649  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+133 down set 1.1630  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+134 down set 1.1612  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+135 down set 1.1593  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+136 down set 1.1574  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+137 down set 1.1556  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+138 down set 1.1537  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+139 down set 1.1518  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+140 down set 1.1444  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+141 down set 1.1369  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+142 down set 1.1294  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+143 down set 1.1220  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+144 down set 1.1145  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+145 down set 1.1070  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.209  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+146 down set 1.0995  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+IN+ back to 1.100 V (start level)
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_cgr_sweep_20261130_160011.csv

@@ -1,0 +1,66 @@
+  [R_idle] rf=off in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+  [R_idle] rf=off in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.390 diff   -332 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+
+Carrier 1.100 GHz
+  lock after set: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_cw] rf=cw carrier=1100000000.0 lock=True in_m_code=2799 thr_mv=19.9  OUT+ 1.435 OUT- 1.024 diff   +411 mV cm 1.229  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH  exp 0
+  MOD on: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_pulsed] rf=pulsed rate=1000 carrier=1100000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.248 OUT- 1.205 diff    +43 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  52  MIXED  exp 52
+  [R_pulsed] rf=pulsed rate=1000 carrier=1100000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.248 OUT- 1.205 diff    +43 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  52  MIXED  exp 52
+  [R_off] rf=off carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.058 OUT- 1.390 diff   -332 mV cm 1.224  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+
+Carrier 0.900 GHz
+  lock after set: True (0.2 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 00900000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_cw] rf=cw carrier=900000000.0 lock=True in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.023 diff   +412 mV cm 1.228  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH  exp 0
+  MOD on: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 00900000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_pulsed] rf=pulsed rate=1000 carrier=900000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.248 OUT- 1.204 diff    +44 mV cm 1.226  low 0.49 mid 0.00 high 0.51  rms 371.1 mV  edges  52  MIXED  exp 52
+  [R_pulsed] rf=pulsed rate=1000 carrier=900000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.247 OUT- 1.205 diff    +42 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.3 mV  edges  52  MIXED  exp 52
+  [R_off] rf=off carrier=900000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+
+Carrier 1.150 GHz
+  lock after set: True (0.2 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01150000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_cw] rf=cw carrier=1150000000.0 lock=True in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.023 diff   +411 mV cm 1.229  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH  exp 0
+  MOD on: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01150000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_pulsed] rf=pulsed rate=1000 carrier=1150000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.245 OUT- 1.207 diff    +38 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [R_pulsed] rf=pulsed rate=1000 carrier=1150000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.243 OUT- 1.207 diff    +37 mV cm 1.225  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [R_off] rf=off carrier=1150000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+
+Carrier 1.200 GHz
+  lock after set: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01200000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_cw] rf=cw carrier=1200000000.0 lock=True in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.023 diff   +411 mV cm 1.228  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH  exp 0
+  MOD on: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01200000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_pulsed] rf=pulsed rate=1000 carrier=1200000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.244 OUT- 1.207 diff    +37 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [R_pulsed] rf=pulsed rate=1000 carrier=1200000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.244 OUT- 1.207 diff    +36 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  52  MIXED  exp 52
+  [R_off] rf=off carrier=1200000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.390 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+
+Carrier 1.500 GHz
+  lock after set: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01500000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_cw] rf=cw carrier=1500000000.0 lock=True in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.023 diff   +410 mV cm 1.228  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH  exp 0
+  MOD on: True (0.1 s)  SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01500000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_pulsed] rf=pulsed rate=1000 carrier=1500000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.246 OUT- 1.206 diff    +40 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.4 mV  edges  53  MIXED  exp 52
+  [R_pulsed] rf=pulsed rate=1000 carrier=1500000000.0 lock=True attempt=1 in_m_code=2799 thr_mv=19.9  OUT+ 1.246 OUT- 1.205 diff    +42 mV cm 1.226  low 0.50 mid 0.00 high 0.50  rms 371.2 mV  edges  53  MIXED  exp 52
+  [R_off] rf=off carrier=1500000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+
+Rate sweep at 1.1 GHz
+  rate 100000 Hz, tb 2: lock True  SYS STATE:CH1 0000100000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_rate] rf=pulsed rate=100000.0 carrier=1100000000.0 lock=True tb=2 in_m_code=2799 thr_mv=19.9  OUT+ 1.285 OUT- 1.168 diff   +116 mV cm 1.226  low 0.38 mid 0.02 high 0.60  rms 345.0 mV  edges  82  MIXED  exp 82
+  [R_rate] rf=pulsed rate=100000.0 carrier=1100000000.0 lock=True tb=2 in_m_code=2799 thr_mv=19.9  OUT+ 1.285 OUT- 1.167 diff   +118 mV cm 1.226  low 0.38 mid 0.02 high 0.60  rms 345.2 mV  edges  82  MIXED  exp 82
+  [R_off] rf=off rate=100000.0 carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.389 diff   -332 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+  rate 100000 Hz, tb 0: lock True  SYS STATE:CH1 0000100000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_rate] rf=pulsed rate=100000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.289 OUT- 1.164 diff   +124 mV cm 1.226  low 0.37 mid 0.02 high 0.61  rms 343.9 mV  edges  20  MIXED  exp 20
+  [R_rate] rf=pulsed rate=100000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.289 OUT- 1.164 diff   +124 mV cm 1.227  low 0.37 mid 0.02 high 0.61  rms 344.1 mV  edges  20  MIXED  exp 20
+  [R_off] rf=off rate=100000.0 carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.056 OUT- 1.389 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW  exp 0
+  rate 200000 Hz, tb 0: lock True  SYS STATE:CH1 0000200000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_rate] rf=pulsed rate=200000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.327 OUT- 1.127 diff   +200 mV cm 1.227  low 0.25 mid 0.04 high 0.70  rms 307.6 mV  edges  40  MIXED  exp 41
+  [R_rate] rf=pulsed rate=200000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.328 OUT- 1.127 diff   +200 mV cm 1.227  low 0.25 mid 0.05 high 0.70  rms 307.7 mV  edges  40  MIXED  exp 41
+  [R_off] rf=off rate=200000.0 carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.056 OUT- 1.390 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+  rate 500000 Hz, tb 0: lock True  SYS STATE:CH1 0000500000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_rate] rf=pulsed rate=500000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.023 diff   +411 mV cm 1.229  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH  exp 102
+  [R_rate] rf=pulsed rate=500000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.434 OUT- 1.022 diff   +411 mV cm 1.228  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH  exp 102
+  [R_off] rf=off rate=500000.0 carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.390 diff   -333 mV cm 1.223  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+  rate 1000000 Hz, tb 0: lock True  SYS STATE:CH1 0001000000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD ON,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+  [R_rate] rf=pulsed rate=1000000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.435 OUT- 1.024 diff   +411 mV cm 1.229  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH  exp 205
+  [R_rate] rf=pulsed rate=1000000.0 carrier=1100000000.0 lock=True tb=0 in_m_code=2799 thr_mv=19.9  OUT+ 1.435 OUT- 1.023 diff   +412 mV cm 1.229  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH  exp 205
+  [R_off] rf=off rate=1000000.0 carrier=1100000000.0 in_m_code=2799 thr_mv=19.9  OUT+ 1.057 OUT- 1.390 diff   -332 mV cm 1.224  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW  exp 0
+SAFE: RF off, MOD off, IN- back to code 2834. SYS STATE:CH1 0000001000Hz,OUT OFF,CH2 01100000000Hz,OUT OFF,MOD OFF,PLL LOCK,REF INT,BAUARD 0000009600 BPS,AOK
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_ed_rerun_20261130_191155.csv

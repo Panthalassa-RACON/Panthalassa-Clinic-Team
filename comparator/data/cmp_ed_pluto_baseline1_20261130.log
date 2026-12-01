@@ -1,0 +1,62 @@
+Pluto at minimum, no samples. fs 4 MS/s, amp 0.7, level 0.0 dB, highest allowed +0.0 dB, external gain +0.0 dB
+  comparator, RF off: OUT+ 1.070 OUT- 1.400 diff   -330 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2834  OUT+ 1.070 OUT- 1.401 diff   -330 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2833  OUT+ 1.070 OUT- 1.401 diff   -331 mV cm 1.236  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2832  OUT+ 1.070 OUT- 1.400 diff   -330 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.2 mV  edges   0  LOW
+down IN- code 2831  OUT+ 1.070 OUT- 1.400 diff   -330 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2830  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2829  OUT+ 1.067 OUT- 1.397 diff   -330 mV cm 1.232  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2828  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2827  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2826  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2825  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2824  OUT+ 1.068 OUT- 1.397 diff   -329 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2823  OUT+ 1.068 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2822  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2821  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2820  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2819  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2818  OUT+ 1.067 OUT- 1.397 diff   -330 mV cm 1.232  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2817  OUT+ 1.067 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2816  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2815  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2814  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2813  OUT+ 1.067 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2812  OUT+ 1.067 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2811  OUT+ 1.067 OUT- 1.398 diff   -332 mV cm 1.232  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2810  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2809  OUT+ 1.067 OUT- 1.399 diff   -332 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2808  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2807  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2806  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2805  OUT+ 1.067 OUT- 1.398 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2804  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2803  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2802  OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+down IN- code 2801  OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2800  OUT+ 1.069 OUT- 1.399 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2799  OUT+ 1.069 OUT- 1.399 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2798  OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2797  OUT+ 1.068 OUT- 1.398 diff   -330 mV cm 1.233  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2796  OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2795  OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.2 mV  edges   0  LOW
+down IN- code 2794  OUT+ 1.068 OUT- 1.400 diff   -332 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2793  OUT+ 1.068 OUT- 1.400 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2792  OUT+ 1.068 OUT- 1.399 diff   -330 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2791  OUT+ 1.068 OUT- 1.400 diff   -332 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2790  OUT+ 1.069 OUT- 1.401 diff   -332 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+down IN- code 2789  OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.235  low 1.00 mid 0.00 high 0.00  rms   4.1 mV  edges   0  LOW
+down IN- code 2788  OUT+ 1.074 OUT- 1.395 diff   -321 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms  20.3 mV  edges   0  LOW
+down IN- code 2787  OUT+ 1.094 OUT- 1.373 diff   -279 mV cm 1.234  low 0.89 mid 0.11 high 0.00  rms  61.8 mV  edges   0  MIXED
+down IN- code 2786  OUT+ 1.143 OUT- 1.325 diff   -183 mV cm 1.234  low 0.50 mid 0.49 high 0.00  rms 102.7 mV  edges   8  MIXED
+down IN- code 2785  OUT+ 1.271 OUT- 1.199 diff    +73 mV cm 1.235  low 0.02 mid 0.81 high 0.17  rms 128.8 mV  edges 120  MIXED
+down IN- code 2784  OUT+ 1.377 OUT- 1.095 diff   +282 mV cm 1.236  low 0.00 mid 0.21 high 0.79  rms  98.1 mV  edges   0  MIXED
+down IN- code 2783  OUT+ 1.424 OUT- 1.052 diff   +372 mV cm 1.238  low 0.00 mid 0.01 high 0.99  rms  49.2 mV  edges   0  MIXED
+down IN- code 2782  OUT+ 1.444 OUT- 1.034 diff   +409 mV cm 1.239  low 0.00 mid 0.00 high 1.00  rms   8.2 mV  edges   0  HIGH
+down IN- code 2781  OUT+ 1.445 OUT- 1.033 diff   +412 mV cm 1.239  low 0.00 mid 0.00 high 1.00  rms   3.7 mV  edges   0  HIGH
+down IN- code 2780  OUT+ 1.445 OUT- 1.033 diff   +412 mV cm 1.239  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+RESULT: leaves LOW at code 2787, clean HIGH from code 2782.
+Baseline (VENV, no RF, Pluto at minimum) ~ IN- code 2784.5; use --base 2784; +20 mV ~ code 2795
+SAFE: Pluto at minimum, no samples.
+SAFE: IN- back to code 2834.
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_ed_pluto_baseline_20261130_195415.csv

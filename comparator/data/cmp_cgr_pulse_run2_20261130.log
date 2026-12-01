@@ -1,0 +1,124 @@
+12 cases (idle -> top, IN+ settings), half period 10.0 ms, 4 windows while pulsing + 3 after; start level 1.100 V
+  idle 1.100 V (code 2750)  top 1.227 V (code 2818)
+  idle 1.100 V (code 2750)  top 1.230 V (code 2820)
+  idle 1.100 V (code 2750)  top 1.236 V (code 2823)
+  idle 1.100 V (code 2750)  top 1.247 V (code 2829)
+  idle 1.100 V (code 2750)  top 1.262 V (code 2837)
+  idle 1.100 V (code 2750)  top 1.324 V (code 2870)
+  idle 1.200 V (code 2804)  top 1.227 V (code 2818)
+  idle 1.200 V (code 2804)  top 1.230 V (code 2820)
+  idle 1.200 V (code 2804)  top 1.236 V (code 2823)
+  idle 1.200 V (code 2804)  top 1.247 V (code 2829)
+  idle 1.200 V (code 2804)  top 1.262 V (code 2837)
+  idle 1.200 V (code 2804)  top 1.324 V (code 2870)
+start: OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 0 static_top   IN+ 1.227  OUT+ 1.411 OUT- 1.017 diff   +394 mV cm 1.214  low 0.00 mid 0.01 high 0.99  rms  39.4 mV  edges   0  HIGH
+case 0 static_idle  IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 0 pulsing w0    1.100<->1.227  OUT+ 1.122 OUT- 1.299 diff   -177 mV cm 1.210  low 0.69 mid 0.16 high 0.15  rms 245.1 mV  edges 107  MIXED
+case 0 pulsing w1    1.100<->1.227  OUT+ 1.170 OUT- 1.250 diff    -80 mV cm 1.210  low 0.50 mid 0.25 high 0.25  rms 275.0 mV  edges 131  MIXED
+case 0 pulsing w2    1.100<->1.227  OUT+ 1.173 OUT- 1.248 diff    -75 mV cm 1.210  low 0.58 mid 0.10 high 0.32  rms 311.9 mV  edges  19  MIXED
+case 0 pulsing w3    1.100<->1.227  OUT+ 1.178 OUT- 1.243 diff    -65 mV cm 1.211  low 0.51 mid 0.19 high 0.30  rms 292.9 mV  edges  67  MIXED
+case 0 after   w0    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 0 after   w1    IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 0 after   w2    IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -334 mV cm 1.209  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 1 static_top   IN+ 1.230  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 1 static_idle  IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 1 pulsing w0    1.100<->1.230  OUT+ 1.222 OUT- 1.202 diff    +20 mV cm 1.212  low 0.52 mid 0.00 high 0.48  rms 366.3 mV  edges   3  MIXED
+case 1 pulsing w1    1.100<->1.230  OUT+ 1.271 OUT- 1.153 diff   +118 mV cm 1.212  low 0.38 mid 0.00 high 0.61  rms 357.5 mV  edges   2  MIXED
+case 1 pulsing w2    1.100<->1.230  OUT+ 1.216 OUT- 1.206 diff    +10 mV cm 1.211  low 0.53 mid 0.00 high 0.47  rms 363.5 mV  edges   3  MIXED
+case 1 pulsing w3    1.100<->1.230  OUT+ 1.267 OUT- 1.157 diff   +110 mV cm 1.212  low 0.40 mid 0.00 high 0.60  rms 361.9 mV  edges   2  MIXED
+case 1 after   w0    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 1 after   w1    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 1 after   w2    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 2 static_top   IN+ 1.236  OUT+ 1.419 OUT- 1.008 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   2.9 mV  edges   0  HIGH
+case 2 static_idle  IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 2 pulsing w0    1.100<->1.236  OUT+ 1.289 OUT- 1.135 diff   +153 mV cm 1.212  low 0.35 mid 0.00 high 0.65  rms 353.9 mV  edges   3  MIXED
+case 2 pulsing w1    1.100<->1.236  OUT+ 1.228 OUT- 1.195 diff    +33 mV cm 1.212  low 0.51 mid 0.00 high 0.49  rms 371.7 mV  edges   3  MIXED
+case 2 pulsing w2    1.100<->1.236  OUT+ 1.241 OUT- 1.182 diff    +59 mV cm 1.211  low 0.47 mid 0.00 high 0.53  rms 371.4 mV  edges   3  MIXED
+case 2 pulsing w3    1.100<->1.236  OUT+ 1.269 OUT- 1.154 diff   +115 mV cm 1.212  low 0.40 mid 0.00 high 0.60  rms 363.9 mV  edges   3  MIXED
+case 2 after   w0    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 2 after   w1    IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 2 after   w2    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 3 static_top   IN+ 1.247  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 3 static_idle  IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 3 pulsing w0    1.100<->1.247  OUT+ 1.281 OUT- 1.143 diff   +138 mV cm 1.212  low 0.37 mid 0.00 high 0.63  rms 358.3 mV  edges   2  MIXED
+case 3 pulsing w1    1.100<->1.247  OUT+ 1.211 OUT- 1.212 diff     -1 mV cm 1.211  low 0.55 mid 0.00 high 0.45  rms 369.7 mV  edges   2  MIXED
+case 3 pulsing w2    1.100<->1.247  OUT+ 1.312 OUT- 1.113 diff   +199 mV cm 1.212  low 0.28 mid 0.00 high 0.72  rms 335.5 mV  edges   2  MIXED
+case 3 pulsing w3    1.100<->1.247  OUT+ 1.197 OUT- 1.226 diff    -28 mV cm 1.211  low 0.59 mid 0.00 high 0.41  rms 366.0 mV  edges   2  MIXED
+case 3 after   w0    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 3 after   w1    IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 3 after   w2    IN+ 1.100  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 4 static_top   IN+ 1.262  OUT+ 1.419 OUT- 1.008 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 4 static_idle  IN+ 1.100  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 4 pulsing w0    1.100<->1.262  OUT+ 1.208 OUT- 1.216 diff     -8 mV cm 1.212  low 0.56 mid 0.00 high 0.44  rms 368.9 mV  edges   3  MIXED
+case 4 pulsing w1    1.100<->1.262  OUT+ 1.282 OUT- 1.142 diff   +140 mV cm 1.212  low 0.36 mid 0.00 high 0.64  rms 357.8 mV  edges   2  MIXED
+case 4 pulsing w2    1.100<->1.262  OUT+ 1.164 OUT- 1.258 diff    -94 mV cm 1.211  low 0.68 mid 0.00 high 0.32  rms 347.5 mV  edges   3  MIXED
+case 4 pulsing w3    1.100<->1.262  OUT+ 1.281 OUT- 1.145 diff   +136 mV cm 1.213  low 0.37 mid 0.00 high 0.63  rms 358.6 mV  edges   3  MIXED
+case 4 after   w0    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 4 after   w1    IN+ 1.100  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 4 after   w2    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 5 static_top   IN+ 1.324  OUT+ 1.420 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.1 mV  edges   0  HIGH
+case 5 static_idle  IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 5 pulsing w0    1.100<->1.324  OUT+ 1.192 OUT- 1.231 diff    -39 mV cm 1.212  low 0.60 mid 0.00 high 0.40  rms 363.9 mV  edges   2  MIXED
+case 5 pulsing w1    1.100<->1.324  OUT+ 1.274 OUT- 1.150 diff   +124 mV cm 1.212  low 0.38 mid 0.00 high 0.62  rms 361.9 mV  edges   2  MIXED
+case 5 pulsing w2    1.100<->1.324  OUT+ 1.174 OUT- 1.248 diff    -74 mV cm 1.211  low 0.65 mid 0.00 high 0.35  rms 354.4 mV  edges   2  MIXED
+case 5 pulsing w3    1.100<->1.324  OUT+ 1.239 OUT- 1.185 diff    +54 mV cm 1.212  low 0.48 mid 0.00 high 0.52  rms 371.4 mV  edges   2  MIXED
+case 5 after   w0    IN+ 1.100  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 5 after   w1    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 5 after   w2    IN+ 1.100  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 6 static_top   IN+ 1.227  OUT+ 1.404 OUT- 1.024 diff   +380 mV cm 1.214  low 0.00 mid 0.02 high 0.98  rms  54.5 mV  edges   0  MIXED
+case 6 static_idle  IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 6 pulsing w0    1.200<->1.227  OUT+ 1.229 OUT- 1.194 diff    +35 mV cm 1.212  low 0.47 mid 0.03 high 0.50  rms 352.9 mV  edges   3  MIXED
+case 6 pulsing w1    1.200<->1.227  OUT+ 1.275 OUT- 1.150 diff   +124 mV cm 1.212  low 0.35 mid 0.03 high 0.63  rms 336.7 mV  edges   3  MIXED
+case 6 pulsing w2    1.200<->1.227  OUT+ 1.198 OUT- 1.225 diff    -27 mV cm 1.212  low 0.56 mid 0.02 high 0.42  rms 346.5 mV  edges   7  MIXED
+case 6 pulsing w3    1.200<->1.227  OUT+ 1.249 OUT- 1.176 diff    +74 mV cm 1.212  low 0.40 mid 0.04 high 0.55  rms 340.2 mV  edges   7  MIXED
+case 6 after   w0    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 6 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 6 after   w2    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 7 static_top   IN+ 1.230  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   4.8 mV  edges   0  HIGH
+case 7 static_idle  IN+ 1.200  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 7 pulsing w0    1.200<->1.230  OUT+ 1.195 OUT- 1.228 diff    -33 mV cm 1.212  low 0.60 mid 0.00 high 0.40  rms 364.2 mV  edges   3  MIXED
+case 7 pulsing w1    1.200<->1.230  OUT+ 1.262 OUT- 1.162 diff   +100 mV cm 1.212  low 0.42 mid 0.00 high 0.58  rms 366.4 mV  edges   3  MIXED
+case 7 pulsing w2    1.200<->1.230  OUT+ 1.174 OUT- 1.249 diff    -75 mV cm 1.211  low 0.65 mid 0.00 high 0.35  rms 353.1 mV  edges   3  MIXED
+case 7 pulsing w3    1.200<->1.230  OUT+ 1.206 OUT- 1.216 diff    -10 mV cm 1.211  low 0.57 mid 0.00 high 0.43  rms 368.3 mV  edges   3  MIXED
+case 7 after   w0    IN+ 1.200  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 7 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 7 after   w2    IN+ 1.200  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 8 static_top   IN+ 1.236  OUT+ 1.419 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 8 static_idle  IN+ 1.200  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 8 pulsing w0    1.200<->1.236  OUT+ 1.200 OUT- 1.224 diff    -24 mV cm 1.212  low 0.58 mid 0.00 high 0.42  rms 366.3 mV  edges   3  MIXED
+case 8 pulsing w1    1.200<->1.236  OUT+ 1.229 OUT- 1.194 diff    +35 mV cm 1.212  low 0.51 mid 0.00 high 0.49  rms 371.8 mV  edges   3  MIXED
+case 8 pulsing w2    1.200<->1.236  OUT+ 1.199 OUT- 1.225 diff    -26 mV cm 1.212  low 0.59 mid 0.00 high 0.41  rms 365.9 mV  edges   3  MIXED
+case 8 pulsing w3    1.200<->1.236  OUT+ 1.247 OUT- 1.177 diff    +70 mV cm 1.212  low 0.46 mid 0.00 high 0.54  rms 370.6 mV  edges   3  MIXED
+case 8 after   w0    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 8 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 8 after   w2    IN+ 1.200  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 9 static_top   IN+ 1.247  OUT+ 1.420 OUT- 1.009 diff   +411 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 9 static_idle  IN+ 1.200  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 9 pulsing w0    1.200<->1.247  OUT+ 1.124 OUT- 1.296 diff   -173 mV cm 1.210  low 0.78 mid 0.00 high 0.22  rms 306.0 mV  edges   2  MIXED
+case 9 pulsing w1    1.200<->1.247  OUT+ 1.300 OUT- 1.123 diff   +177 mV cm 1.212  low 0.31 mid 0.00 high 0.69  rms 345.1 mV  edges   2  MIXED
+case 9 pulsing w2    1.200<->1.247  OUT+ 1.253 OUT- 1.170 diff    +84 mV cm 1.212  low 0.44 mid 0.00 high 0.56  rms 369.1 mV  edges   3  MIXED
+case 9 pulsing w3    1.200<->1.247  OUT+ 1.286 OUT- 1.139 diff   +147 mV cm 1.212  low 0.35 mid 0.00 high 0.65  rms 355.6 mV  edges   2  MIXED
+case 9 after   w0    IN+ 1.200  OUT+ 1.043 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 9 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.376 diff   -332 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 9 after   w2    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 10 static_top   IN+ 1.262  OUT+ 1.419 OUT- 1.009 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 10 static_idle  IN+ 1.200  OUT+ 1.043 OUT- 1.377 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 10 pulsing w0    1.200<->1.262  OUT+ 1.232 OUT- 1.190 diff    +42 mV cm 1.211  low 0.50 mid 0.00 high 0.50  rms 371.8 mV  edges   2  MIXED
+case 10 pulsing w1    1.200<->1.262  OUT+ 1.259 OUT- 1.164 diff    +95 mV cm 1.212  low 0.42 mid 0.00 high 0.58  rms 367.6 mV  edges   2  MIXED
+case 10 pulsing w2    1.200<->1.262  OUT+ 1.188 OUT- 1.236 diff    -48 mV cm 1.212  low 0.62 mid 0.00 high 0.38  rms 361.7 mV  edges   2  MIXED
+case 10 pulsing w3    1.200<->1.262  OUT+ 1.273 OUT- 1.150 diff   +123 mV cm 1.212  low 0.39 mid 0.00 high 0.61  rms 362.2 mV  edges   2  MIXED
+case 10 after   w0    IN+ 1.200  OUT+ 1.043 OUT- 1.376 diff   -334 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.8 mV  edges   0  LOW
+case 10 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 10 after   w2    IN+ 1.200  OUT+ 1.043 OUT- 1.376 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+case 11 static_top   IN+ 1.324  OUT+ 1.419 OUT- 1.008 diff   +410 mV cm 1.214  low 0.00 mid 0.00 high 1.00  rms   3.0 mV  edges   0  HIGH
+case 11 static_idle  IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 11 pulsing w0    1.200<->1.324  OUT+ 1.221 OUT- 1.202 diff    +19 mV cm 1.212  low 0.53 mid 0.00 high 0.47  rms 371.1 mV  edges   3  MIXED
+case 11 pulsing w1    1.200<->1.324  OUT+ 1.285 OUT- 1.140 diff   +145 mV cm 1.212  low 0.36 mid 0.00 high 0.64  rms 356.4 mV  edges   3  MIXED
+case 11 pulsing w2    1.200<->1.324  OUT+ 1.177 OUT- 1.245 diff    -68 mV cm 1.211  low 0.64 mid 0.00 high 0.36  rms 356.4 mV  edges   3  MIXED
+case 11 pulsing w3    1.200<->1.324  OUT+ 1.260 OUT- 1.164 diff    +97 mV cm 1.212  low 0.42 mid 0.00 high 0.58  rms 367.0 mV  edges   3  MIXED
+case 11 after   w0    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 11 after   w1    IN+ 1.200  OUT+ 1.044 OUT- 1.378 diff   -334 mV cm 1.211  low 1.00 mid 0.00 high 0.00  rms   2.9 mV  edges   0  LOW
+case 11 after   w2    IN+ 1.200  OUT+ 1.044 OUT- 1.377 diff   -333 mV cm 1.210  low 1.00 mid 0.00 high 0.00  rms   3.0 mV  edges   0  LOW
+IN+ back to 1.100 V (first idle level)
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_cgr_pulse_20261130_162422.csv

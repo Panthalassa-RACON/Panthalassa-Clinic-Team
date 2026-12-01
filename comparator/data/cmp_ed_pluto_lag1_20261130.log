@@ -1,0 +1,54 @@
+Pluto at minimum, no samples. fs 4 MS/s, amp 0.7, level 0.0 dB, highest allowed +0.0 dB, external gain +0.0 dB
+  comparator, RF off: OUT+ 1.068 OUT- 1.399 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+  [lag] rf=pulsed rate=99999.99999999999 carrier=1100000000.0 on_us=5.0 off_us=5.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.267 OUT- 1.200 diff    +67 mV cm 1.234  low 0.44 mid 0.05 high 0.51  rms 346.5 mV  edges  22  MIXED  exp 20
+  [lag] rf=pulsed rate=99999.99999999999 carrier=1100000000.0 on_us=5.0 off_us=5.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.273 OUT- 1.194 diff    +79 mV cm 1.233  low 0.42 mid 0.05 high 0.53  rms 346.1 mV  edges  20  MIXED  exp 20
+    on 5.00 us, off 5.00 us: HIGH 52 %  -> stretch +0.24 us
+  [lag] rf=pulsed rate=124999.99999999999 carrier=1100000000.0 on_us=5.0 off_us=3.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.319 OUT- 1.147 diff   +172 mV cm 1.233  low 0.28 mid 0.06 high 0.66  rms 320.2 mV  edges  26  MIXED  exp 26
+  [lag] rf=pulsed rate=124999.99999999999 carrier=1100000000.0 on_us=5.0 off_us=3.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.316 OUT- 1.150 diff   +166 mV cm 1.233  low 0.29 mid 0.06 high 0.65  rms 322.3 mV  edges  26  MIXED  exp 26
+    on 5.00 us, off 3.00 us: HIGH 65 %  -> stretch +0.21 us
+  [lag] rf=pulsed rate=142857.14285714284 carrier=1100000000.0 on_us=5.0 off_us=2.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.357 OUT- 1.111 diff   +247 mV cm 1.234  low 0.18 mid 0.06 high 0.75  rms 277.4 mV  edges  30  MIXED  exp 29
+  [lag] rf=pulsed rate=142857.14285714284 carrier=1100000000.0 on_us=5.0 off_us=2.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.353 OUT- 1.115 diff   +238 mV cm 1.234  low 0.19 mid 0.07 high 0.74  rms 281.9 mV  edges  30  MIXED  exp 29
+    on 5.00 us, off 2.00 us: HIGH 75 %  -> stretch +0.24 us
+  [lag] rf=pulsed rate=153846.15384615384 carrier=1100000000.0 on_us=5.0 off_us=1.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.381 OUT- 1.086 diff   +295 mV cm 1.234  low 0.11 mid 0.07 high 0.82  rms 233.5 mV  edges  32  MIXED  exp 32
+  [lag] rf=pulsed rate=153846.15384615384 carrier=1100000000.0 on_us=5.0 off_us=1.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.379 OUT- 1.091 diff   +288 mV cm 1.235  low 0.12 mid 0.07 high 0.81  rms 239.7 mV  edges  32  MIXED  exp 32
+    on 5.00 us, off 1.50 us: HIGH 81 %  -> stretch +0.29 us
+  [lag] rf=pulsed rate=160000.0 carrier=1100000000.0 on_us=5.0 off_us=1.25 in_m_code=2794 thr_mv=19.9  OUT+ 1.385 OUT- 1.084 diff   +301 mV cm 1.234  low 0.10 mid 0.07 high 0.82  rms 229.9 mV  edges  32  MIXED  exp 33
+  [lag] rf=pulsed rate=160000.0 carrier=1100000000.0 on_us=5.0 off_us=1.25 in_m_code=2794 thr_mv=19.9  OUT+ 1.381 OUT- 1.081 diff   +299 mV cm 1.231  low 0.11 mid 0.07 high 0.82  rms 232.9 mV  edges  32  MIXED  exp 33
+    on 5.00 us, off 1.25 us: HIGH 82 %  -> stretch +0.14 us
+  [lag] rf=pulsed rate=166666.66666666666 carrier=1100000000.0 on_us=5.0 off_us=1.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.413 OUT- 1.055 diff   +358 mV cm 1.234  low 0.00 mid 0.10 high 0.90  rms 131.4 mV  edges   6  MIXED  exp 34
+  [lag] rf=pulsed rate=166666.66666666666 carrier=1100000000.0 on_us=5.0 off_us=1.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.415 OUT- 1.054 diff   +361 mV cm 1.234  low 0.00 mid 0.10 high 0.90  rms 127.3 mV  edges   4  MIXED  exp 34
+    on 5.00 us, off 1.00 us: HIGH 90 %  -> stretch +0.40 us
+  [lag] rf=pulsed rate=173913.04347826084 carrier=1100000000.0 on_us=5.0 off_us=0.75 in_m_code=2794 thr_mv=19.9  OUT+ 1.404 OUT- 1.067 diff   +337 mV cm 1.235  low 0.07 mid 0.04 high 0.89  rms 194.3 mV  edges  36  MIXED  exp 36
+  [lag] rf=pulsed rate=173913.04347826084 carrier=1100000000.0 on_us=5.0 off_us=0.75 in_m_code=2794 thr_mv=19.9  OUT+ 1.403 OUT- 1.067 diff   +336 mV cm 1.235  low 0.07 mid 0.04 high 0.89  rms 193.6 mV  edges  36  MIXED  exp 36
+    on 5.00 us, off 0.75 us: HIGH 89 %  -> stretch +0.09 us
+  [lag] rf=pulsed rate=181818.1818181818 carrier=1100000000.0 on_us=5.0 off_us=0.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.434 OUT- 1.038 diff   +396 mV cm 1.236  low 0.00 mid 0.03 high 0.97  rms  56.4 mV  edges   0  MIXED  exp 37
+  [lag] rf=pulsed rate=181818.1818181818 carrier=1100000000.0 on_us=5.0 off_us=0.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.433 OUT- 1.037 diff   +396 mV cm 1.235  low 0.00 mid 0.03 high 0.97  rms  58.5 mV  edges   0  MIXED  exp 37
+    on 5.00 us, off 0.50 us: HIGH 97 %  -> stretch +0.34 us
+  [lag] rf=pulsed rate=133333.3333333333 carrier=1100000000.0 on_us=2.5 off_us=5.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.215 OUT- 1.250 diff    -35 mV cm 1.232  low 0.56 mid 0.07 high 0.37  rms 334.9 mV  edges  28  MIXED  exp 27
+  [lag] rf=pulsed rate=133333.3333333333 carrier=1100000000.0 on_us=2.5 off_us=5.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.207 OUT- 1.257 diff    -50 mV cm 1.232  low 0.58 mid 0.06 high 0.35  rms 332.1 mV  edges  28  MIXED  exp 27
+    on 2.50 us, off 5.00 us: HIGH 36 %  -> stretch +0.21 us
+  [lag] rf=pulsed rate=181818.18181818182 carrier=1100000000.0 on_us=2.5 off_us=3.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.261 OUT- 1.204 diff    +58 mV cm 1.232  low 0.42 mid 0.09 high 0.49  rms 336.5 mV  edges  38  MIXED  exp 37
+  [lag] rf=pulsed rate=181818.18181818182 carrier=1100000000.0 on_us=2.5 off_us=3.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.261 OUT- 1.204 diff    +57 mV cm 1.233  low 0.42 mid 0.09 high 0.49  rms 336.2 mV  edges  38  MIXED  exp 37
+    on 2.50 us, off 3.00 us: HIGH 49 %  -> stretch +0.19 us
+  [lag] rf=pulsed rate=222222.22222222222 carrier=1100000000.0 on_us=2.5 off_us=2.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.307 OUT- 1.159 diff   +148 mV cm 1.233  low 0.29 mid 0.10 high 0.61  rms 313.7 mV  edges  46  MIXED  exp 46
+  [lag] rf=pulsed rate=222222.22222222222 carrier=1100000000.0 on_us=2.5 off_us=2.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.308 OUT- 1.158 diff   +150 mV cm 1.233  low 0.29 mid 0.10 high 0.61  rms 313.2 mV  edges  46  MIXED  exp 46
+    on 2.50 us, off 2.00 us: HIGH 61 %  -> stretch +0.24 us
+  [lag] rf=pulsed rate=249999.99999999997 carrier=1100000000.0 on_us=2.5 off_us=1.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.347 OUT- 1.122 diff   +226 mV cm 1.234  low 0.17 mid 0.13 high 0.70  rms 268.7 mV  edges  52  MIXED  exp 51
+  [lag] rf=pulsed rate=249999.99999999997 carrier=1100000000.0 on_us=2.5 off_us=1.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.346 OUT- 1.123 diff   +223 mV cm 1.235  low 0.18 mid 0.12 high 0.70  rms 272.9 mV  edges  50  MIXED  exp 51
+    on 2.50 us, off 1.50 us: HIGH 70 %  -> stretch +0.32 us
+  [lag] rf=pulsed rate=266666.6666666666 carrier=1100000000.0 on_us=2.5 off_us=1.25 in_m_code=2794 thr_mv=19.9  OUT+ 1.347 OUT- 1.121 diff   +225 mV cm 1.234  low 0.18 mid 0.12 high 0.70  rms 275.1 mV  edges  54  MIXED  exp 55
+  [lag] rf=pulsed rate=266666.6666666666 carrier=1100000000.0 on_us=2.5 off_us=1.25 in_m_code=2794 thr_mv=19.9  OUT+ 1.341 OUT- 1.118 diff   +223 mV cm 1.229  low 0.18 mid 0.12 high 0.70  rms 278.5 mV  edges  56  MIXED  exp 55
+    on 2.50 us, off 1.25 us: HIGH 70 %  -> stretch +0.12 us
+  [lag] rf=pulsed rate=285714.2857142857 carrier=1100000000.0 on_us=2.5 off_us=1.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.395 OUT- 1.069 diff   +326 mV cm 1.232  low 0.00 mid 0.17 high 0.83  rms 156.6 mV  edges  12  MIXED  exp 59
+  [lag] rf=pulsed rate=285714.2857142857 carrier=1100000000.0 on_us=2.5 off_us=1.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.392 OUT- 1.070 diff   +322 mV cm 1.231  low 0.00 mid 0.17 high 0.83  rms 163.1 mV  edges  28  MIXED  exp 59
+    on 2.50 us, off 1.00 us: HIGH 83 %  -> stretch +0.40 us
+  [lag] rf=pulsed rate=307692.3076923077 carrier=1100000000.0 on_us=2.5 off_us=0.75 in_m_code=2794 thr_mv=19.9  OUT+ 1.374 OUT- 1.095 diff   +279 mV cm 1.235  low 0.13 mid 0.07 high 0.80  rms 244.9 mV  edges  64  MIXED  exp 63
+  [lag] rf=pulsed rate=307692.3076923077 carrier=1100000000.0 on_us=2.5 off_us=0.75 in_m_code=2794 thr_mv=19.9  OUT+ 1.375 OUT- 1.096 diff   +279 mV cm 1.236  low 0.13 mid 0.07 high 0.80  rms 245.4 mV  edges  63  MIXED  exp 63
+    on 2.50 us, off 0.75 us: HIGH 80 %  -> stretch +0.09 us
+  [lag] rf=pulsed rate=333333.3333333333 carrier=1100000000.0 on_us=2.5 off_us=0.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.429 OUT- 1.045 diff   +383 mV cm 1.237  low 0.00 mid 0.05 high 0.95  rms  76.0 mV  edges   0  MIXED  exp 68
+  [lag] rf=pulsed rate=333333.3333333333 carrier=1100000000.0 on_us=2.5 off_us=0.5 in_m_code=2794 thr_mv=19.9  OUT+ 1.429 OUT- 1.045 diff   +383 mV cm 1.237  low 0.00 mid 0.05 high 0.95  rms  75.3 mV  edges   0  MIXED  exp 68
+    on 2.50 us, off 0.50 us: HIGH 95 %  -> stretch +0.35 us
+  [lag_off] rf=off carrier=1100000000.0 in_m_code=2794 thr_mv=19.9  OUT+ 1.070 OUT- 1.403 diff   -333 mV cm 1.236  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW  exp 0
+SAFE: Pluto at minimum, no samples.
+SAFE: IN- back to code 2834.
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_ed_pluto_lag_20261130_200154.csv

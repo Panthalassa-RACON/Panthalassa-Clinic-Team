@@ -1,0 +1,9 @@
+Pluto at minimum, no samples. fs 4 MS/s, amp 0.7, level 0.0 dB, highest allowed +0.0 dB, external gain +0.0 dB
+  comparator, RF off: OUT+ 1.069 OUT- 1.400 diff   -331 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW
+  [modcheck] rf=pulsed rate=1000 carrier=1100000000.0 in_m_code=2794  OUT+ 1.255 OUT- 1.211 diff    +44 mV cm 1.233  low 0.50 mid 0.00 high 0.50  rms 371.0 mV  edges  52  MIXED  exp 52
+  [modcheck] rf=pulsed rate=1000 carrier=1100000000.0 in_m_code=2794  OUT+ 1.255 OUT- 1.211 diff    +44 mV cm 1.233  low 0.50 mid 0.00 high 0.50  rms 370.9 mV  edges  53  MIXED  exp 52
+  [modcheck] rf=pulsed rate=1000 carrier=1100000000.0 in_m_code=2794  OUT+ 1.255 OUT- 1.211 diff    +44 mV cm 1.233  low 0.50 mid 0.00 high 0.50  rms 370.8 mV  edges  52  MIXED  exp 52
+  [modcheck_off] rf=off carrier=1100000000.0 in_m_code=2794  OUT+ 1.069 OUT- 1.400 diff   -330 mV cm 1.234  low 1.00 mid 0.00 high 0.00  rms   3.1 mV  edges   0  LOW  exp 0
+SAFE: Pluto at minimum, no samples.
+SAFE: IN- back to code 2834.
+saved /Users/sgfx/Desktop/HMC/Clinic/envelope detector/data/cmp_ed_pluto_modcheck_20261130_200041.csv
