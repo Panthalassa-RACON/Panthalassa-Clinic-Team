@@ -22,7 +22,7 @@ from matplotlib.patches import FancyBboxPatch, Polygon
 sys.path.insert(0, ".")
 from specs import PARTS, damage_dbm_mw
 
-SRC = "../racon_draft_design01b_drawing.pdf"
+SRC = "racon_draft_design01b_drawing.pdf"
 OURS = "#1f5fbf"
 OTHER = "#8c8c8c"
 SUM_OK = "#1d6f42"      # cumulative box: every contribution datasheet-verified

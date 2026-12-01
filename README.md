@@ -5,32 +5,57 @@ analysed them, and the engineering notes website.
 
 ## The website
 
-- Source: `phase_detector_calibration/site/`
-- Built copy served by GitHub Pages: `docs/index.html` (plots in `docs/img/`)
-- One-file copy with every plot inside it: `JACON_notes_backup.html` (open it in a browser, no internet needed)
+- Source: `site/`. Built page served by GitHub Pages: `docs/index.html`, with exactly the images it uses in `docs/img/`.
+- GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
+- `docs/` is generated: never edit it by hand.
 
-GitHub Pages is turned on in the repository settings: Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
+### How the source is laid out
 
-### How to change the website
+| Path | What it is |
+|---|---|
+| `site/build_site.py` | Builds the page: schematic, look-up tables, the list of tabs (`TABS`), and the output step |
+| `site/content.py` | Shared helpers (`fig`, `table`, `item`, …) and the image rule below |
+| `site/tabs/` | One module per tab or group of tabs (table below) |
+| `site/parts/` | `style.css`, `app.js`, `plots.js`, `review.js`: look and page behaviour |
+| `site/images/` | Photos, drawings and screenshots that have no other home in the repository |
+| `site/images.json` | Older plots by their published name, pointing at the original file next to its data |
+| `site/stars.json` | Shared starred plots for the All plots tab |
 
-1. Edit the text in `phase_detector_calibration/site/`:
-   - `content.py`: part table, VCO, splitter, phase detector, test gear, tests to run, errors
-   - `content_parts.py`: LNA, RX mixer, IF amp, VCO, splitter and phase detector tabs
-   - `content_more.py`: LO buffer and image filter tabs
-   - `content_pluto.py`: Pluto tab (its tables are filled from `pluto_characterization/summary.json`)
-   - `content_env.py`: Envelope detector and Comparator tabs
-   - `build_site.py`: the schematic, the look up tables, and the list of tabs
-   - `parts/style.css`, `parts/app.js`: appearance and page behaviour
-2. Put new plots in `phase_detector_calibration/site/img/`.
-3. Rebuild: `cd phase_detector_calibration/site` then `python build_site.py`. Needs Python 3 with `numpy`.
-   This rewrites `index.html`, `docs/index.html`, `docs/img/` and `JACON_notes_backup.html`.
-4. Commit and push. GitHub Pages updates in about a minute.
+| Tab(s) | Module in `site/tabs/` | Text comes from |
+|---|---|---|
+| Part info, VCO, splitter, phase detector, gear, tests, errors | `content.py` (in `site/`) and `content_parts.py` | the module |
+| Limiter, LNA, RX mixer, IF amp | `content_parts.py` | the module |
+| LO buffer, image filter | `content_more.py` | the module |
+| Phase detector cable work | `content_pd_cable.py` | the module, `phase_detector_calibration/pd_x_uncertainty_table.json` |
+| Envelope detector, Comparator | `content_env.py`, with `content_comp_emmy.py` and `content_comp_sofia.py` | `comparator/COMPARATOR-TEST-*.md` (Markdown, rendered at build) |
+| PCB notes (draft) | `content_pcb.py` | `PCB-DESIGN-NOTES.md` and each `<folder>/PCB-NOTES.md` |
+| Pluto | `content_pluto.py`, `content_pluto_night.py`, `content_pluto_night2.py` | `pluto_characterization/summary.json`, `overnight_summary.json` |
+| Radar | `content_radar.py`, `content_radar_tests.py` | `radar_test/` CSVs and `test_log.md` |
+| Racon | `content_racon.py`, `setups_racon_view.py` | `radar_test/racon/data/` |
+| More data sets (end of several tabs) | `content_data_index.py` | found by folder; plots not shown elsewhere |
+| Code library, File locations | `content_code_index.py`, `content_files.py` | the repository itself |
+| Gold hand-written notes | `human_notes.py` | `docs/human_notes.html` |
+
+### Images: one rule
+
+- In a module, show an image with `fig(path, caption)`.
+  - `fig("comparator/data/my_plot.png", "...")`: a path from the repository root. **Preferred for plots**: the plot stays next to the data and script that made it.
+  - `fig("photo.jpg", "...")`: a bare name means `site/images/photo.jpg` (or an older plot listed in `site/images.json`).
+- Modules never copy images. The build copies exactly the images the page uses into `docs/img/` (emptied first) and **stops with a list if any is missing**.
+
+### Build
+
+```
+python3 site/build_site.py                      # writes docs/ only; needs Python 3 with numpy
+python3 site/build_site.py --backup ~/JACON     # also: one-file copy with every image inside, and FILE_LOCATIONS.html, in that folder
+```
+
+The build writes nothing outside `docs/` unless `--backup` names a folder (for example a Dropbox or USB folder on your own computer).
+Then commit and push; GitHub Pages updates in about a minute.
 
 With Claude Code: open this repository and ask for the change. The rule the site follows is on the page itself:
 one tab per part, and each part has Specs, Expected behavior, Test plan and Results. Numbers and how they were
-calculated, no filler.
-
-Every part tab follows `part_tab(title, subtitle, id, specs, expected, plan, results)` in `content_parts.py`.
+calculated, no filler. Every part tab follows `part_tab(title, subtitle, id, specs, expected, plan, results)` in `site/tabs/content_parts.py`.
 
 ## Review notes: marking text as validated or under question, and commenting
 
@@ -46,22 +71,25 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 
 | Folder | What is in it |
 |---|---|
-| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots, and the website source in `site/`. |
+| `site/` | Website source (see "The website" above). |
+| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots. |
 | `vco_rise_time/` | VCO step response with the Syscomp CGR-201 and the oscilloscope. Drivers `cgr201.py` and `sds.py`. Raw captures in `data/`. |
 | `lo_buffer_test/` | LO buffer amp ZX60-14012L-S+: gain, compression, output with no input. |
 | `envelope_detector/` | Envelope detector ADL5511 bench test: `ed_sweep.py` steps the Pluto and reads VENV on the CGR-201 scope, `plot_ed_sweep.py`, data in `data/`, part limits, procedure, results and wiring drawings. |
-| `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) and Sofia's Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. Uses the CGR-201 driver in `../envelope_detector/ed_sweep.py`. |
+| `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) Sofia's Test C (`COMPARATOR-TEST-C-SOFIA.md`, 30 Nov, envelope detector → comparator; scripts in `test_c_30nov/`) and Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. Uses the CGR-201 driver in `../envelope_detector/ed_sweep.py`. |
 | `pluto_characterization/` | ADALM-Pluto TX output measured straight into the spectrum analyzer: level against attenuation setting, frequency, tone scale; spectra; drift. `pluto_tx_calibration.csv` is the setting-to-dBm table. |
 | `sdr/` | `pluto_cw.py`: Pluto tone control with a hard power limit. `pluto_safe_tx.grc`: GNU Radio flowgraph with the same limit. |
 | `signal_hound/` | Python wrapper for the Signal Hound SM200B. |
-| `documentation/` | Block diagrams, component power ratings, datasheet excerpts. |
+| `documentation/` | Block diagrams, component power ratings, datasheet excerpts; the drawing `racon_draft_design01b_drawing.pdf`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
+| `PCB-DESIGN-NOTES.md` | Draft, to review: what the bench taught us for the PCB, block by block (details in each folder's `PCB-NOTES.md`). |
 | `measurements/` | Earlier hand measurements of the VCO. |
 | `simulations/` | LTspice and GNU Radio simulations. |
 | `animations/` | Racon Morse animation. |
 | `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
 | `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
 | `tools/` | `build_review.py`, which builds `review/` from the issues. |
-| `docs/` | Built website for GitHub Pages. Do not edit by hand; it is overwritten by `build_site.py`. |
+| `docs/` | Built website for GitHub Pages. Do not edit by hand; it is overwritten by `site/build_site.py`. |
+| `data/` | Early hand-recorded tests (Sept–Oct) and `plotPhaseDetectorTest.m`. |
 
 ## Instruments the scripts talk to
 
@@ -77,7 +105,7 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 
 - LTspice `.raw` waveform files (up to 235 MB each, over GitHub's file limit). Re-run the simulation to get them.
 - Signal Hound `sm_api.dll` and `sm_api.lib`. Install the Signal Hound SDK and copy them into `signal_hound/smdevice/`.
-- Dated older copies of the website (`site_backups/`).
+- One-file copies of the website: made only with `site/build_site.py --backup FOLDER`, into a folder you choose.
 
 ## Safety limits built into the scripts
 

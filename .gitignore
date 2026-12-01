@@ -12,9 +12,9 @@ documentation/racon_docs/*.pdf
 signal_hound/smdevice/*.dll
 signal_hound/smdevice/*.lib
 
-# older dated copies of the site; the current copy is JACON_notes_backup.html and docs/
+# one-file copies of the site from before 1 Dec 2026 (the build now writes these only with --backup FOLDER, outside the repo)
 site_backups/
-phase_detector_calibration/site/JACON_notes_standalone.html
+JACON_notes_standalone.html
 # verbatim bench messages stay on this computer
 radar_test/user_messages_log.md
 
