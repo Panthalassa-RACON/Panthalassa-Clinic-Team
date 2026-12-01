@@ -399,8 +399,9 @@ def write_pages(page):
     import shutil
     docs = HERE.parent.parent / "docs"
     (docs / "img").mkdir(parents=True, exist_ok=True)
-    for f in (HERE / "img").glob("*.png"):
-        shutil.copy2(f, docs / "img" / f.name)
+    for f in (HERE / "img").iterdir():
+        if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp"):    # every image the page links, not only PNGs
+            shutil.copy2(f, docs / "img" / f.name)
     page = local_datasheets(page, "datasheets/")
     s = '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' + page + "</html>\n"
     (docs / "index.html").write_text(s, encoding="utf-8")
