@@ -486,6 +486,18 @@ PD_DAY19 = item(
         "Without changing the cable: the measured stretch (&minus;36 to &minus;54 dBm, 1062&ndash;1431 MHz) holds a 200 MHz span centred at 1250 MHz (1150&ndash;1350 MHz, 88 and 81 MHz to spare), so the PLL would sit at 9400 &minus; 1250 = 8150 MHz (low-side; the Furuno&rsquo;s 9402.6 MHz lands at 1252.6 MHz). "
         "Bands from <code>JACON_component_specs.xlsx</code>: ZX05-14LH-S+ RF and LO 3.7&ndash;10 GHz, IF DC&ndash;4 GHz (high-side LO, 10.5&ndash;10.65 GHz, is out of band); ZX60-14012L-S+ 0.3 MHz&ndash;14 GHz; ZX10-2-1252-S+ 1.8&ndash;12.5 GHz; ZX60-5123LN+ 5.5&ndash;12.5 GHz; "
         "ZX60-P162LN+ 0.7&ndash;1.6 GHz; ZX60-P103LN+ 50&ndash;3000 MHz; ZFRSC-42-S+ DC&ndash;4.2 GHz; ZX05-30W-S+ RF and LO 0.3&ndash;4 GHz. Every one covers both an 8150 MHz and an 8300 MHz LO with their IF spans. "
-        "Candidates not in the workbook (VCO CVCO55BE-0800-1600, ADF5355, ADL5511, GALI-52+/ERA-33SM+, VHF-8400+, ZVE-143-S+) still need their datasheets checked."]),
+        "Candidates not in the workbook (VCO CVCO55BE-0800-1600, ADF5355, ADL5511, GALI-52+/ERA-33SM+, VHF-8400+, ZVE-143-S+) were checked on 30 Nov for the LO that applies; see the last bullet.",
+        "<b>Decision (Sorin, 30 Nov): keep this setup (pad10hfp2 arms, pads and amplifiers) and move the PLL; any 200 MHz span read to &plusmn;1 or &plusmn;2 MHz will do.</b> "
+        "<code>pd_if_window_for_lo.py</code> takes the worst total width in every 200 MHz window of pad10hfp2 (1 MHz grid; a reading with no unique frequency fails). "
+        "The planned IF 1.0&ndash;1.2 GHz (LO 8.3 GHz) fails: 1011&ndash;1061 MHz is too close to the trough at about 960 MHz, and some readings there have no unique frequency. "
+        "&plusmn;2 MHz at &minus;36 to &minus;54 dBm: windows starting 1062&ndash;1231 MHz (LO 8069&ndash;8238 MHz). &plusmn;1 MHz at &minus;36 to &minus;45 dBm: starting 1103&ndash;1154 MHz (LO 8146&ndash;8197 MHz); &minus;36 to &minus;54 dBm just misses &plusmn;1 MHz (worst 2.01 MHz total). "
+        "Below &minus;54 dBm no window meets &plusmn;2 MHz (&minus;63 dBm: worst 5.0 MHz). "
+        "<b>Proposed LO 8170 MHz &rarr; IF 1130&ndash;1330 MHz: worst total width 1.13 MHz at &minus;36 to &minus;45 dBm and 2.01 MHz at &minus;36 to &minus;54 dBm.</b>",
+        "Parts checked for LO 8170 MHz and IF 1130&ndash;1330 MHz. Datasheets in <code>datasheets/</code> and <code>documentation/datasheets/</code>: "
+        "CVCO55BE-0800-1600 800&ndash;1600 MHz (makes 1130&ndash;1330 MHz on TX); "
+        "VHF-8400+ cut-off 8400 MHz (3 dB), passband 9000&ndash;9500 MHz &le;3 dB, stop band &ge;20 dB DC&ndash;6000 MHz, nothing specified from 6000 to 8400 MHz. "
+        "With this LO the TX image moves from 7.1&ndash;7.3 GHz to 6.84&ndash;7.04 GHz and the LO from 8.3 to 8.17 GHz. Both move further below the cut-off, which helps, but neither has a specified rejection. "
+        "From the vendor pages (web, 30 Nov): ADF5355 54&ndash;13600 MHz (RFoutB 6.8&ndash;13.6 GHz); ADL5511 DC&ndash;6 GHz; GALI-52+ DC&ndash;2 GHz; ERA-33SM+ DC&ndash;3 GHz; ADG901 &minus;3 dB at 4.5 GHz. "
+        "Horn, limiter, ZX60-5123LN+, VHF-8400+ passband and ZVE-143-S+ see 9.3&ndash;9.5 GHz either way. The RX image (6.84&ndash;7.04 GHz) has no filter ahead of the RX mixer in the block diagram, the same as at 7.1&ndash;7.3 GHz."]),
 )
 
