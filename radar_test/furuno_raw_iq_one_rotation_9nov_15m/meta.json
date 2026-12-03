@@ -1,0 +1,109 @@
+{
+ "what": "One full turn of the Furuno 1722C/NT antenna, every raw sample unchanged, radar only",
+ "format": "complex64 interleaved float32 I,Q little-endian; I^2+Q^2 = mW at SM200B input",
+ "dtype": "complex64 (little-endian float32 I, float32 Q)",
+ "fs": 50000000.0,
+ "center_hz": 9408500000.0,
+ "bandwidth_hz": 41500000.0,
+ "ref_dbm": -10.0,
+ "samples": 134248634,
+ "seconds": 2.68497268,
+ "parts": [
+  "iq_part00.c64",
+  "iq_part01.c64",
+  "iq_part02.c64",
+  "iq_part03.c64",
+  "iq_part04.c64",
+  "iq_part05.c64",
+  "iq_part06.c64",
+  "iq_part07.c64",
+  "iq_part08.c64",
+  "iq_part09.c64",
+  "iq_part10.c64",
+  "iq_part11.c64"
+ ],
+ "part_samples": [
+  11187386,
+  11187386,
+  11187386,
+  11187386,
+  11187386,
+  11187387,
+  11187386,
+  11187386,
+  11187386,
+  11187386,
+  11187386,
+  11187387
+ ],
+ "sha256_parts": [
+  "3e0f082be9e438a4a4612157923565626f33a9699ef1f5948edd0d10012ce205",
+  "0246c4fb9f2fd12480b3fe385d57b7fc37f64a7d8fbe8aa14b874dfa2f2b3fc6",
+  "e06710b9a447fcb23f0b9f21dd695250a52c58ef8c0b430a905f7884094b1945",
+  "a5279c3c80da42c0adef8bb528447476cb995d1f630145da3748e7aed5256dc2",
+  "24f6f314f2698cc1c6819af28f1f2a681cd8fc6d13ae641827a6cb6944964143",
+  "23cfeb9b53af8f37442c0eff67efe6010019e02c6afa30a5785cb6b4418d04cf",
+  "0db63c47bb9c282184fef06fe2ae5b2dcd21f5c2574b7a44042e005c3a551391",
+  "66dd89060d91ee6f43684dbab7948b2e760735b9cbd5802cf3e89632c395ae9c",
+  "0f32b0b7c1619fe4a5cd88fc73e5775eb75c9865ec4fabd7f5c31eebec732d1f",
+  "2ba5e005b3e982488e7bb1b1adde9fcb80ab27c19a3c2799739643ed97196bf0",
+  "3a502910cac1c41e2c6e1961a7d32e46328911279d3fc8de166dc4f34cc2ee6e",
+  "5383aff9d52a78788d2b71a6e117f833a430dfcf7c212664d9ad02b9fe9f6e82"
+ ],
+ "sha256_all": "6de92044a9cdc16c03b6331e49bcf9033b52ed4cbaad30a447acfcc81122759a",
+ "rotation_s": 2.684972676988691,
+ "rpm": 22.346596117802026,
+ "main_beam_sample": 67124317,
+ "main_beam_s": 1.34248634,
+ "peak_dbm_at_sm200b": -27.240760803222656,
+ "median_dbm_per_sample": -73.50128173828125,
+ "start_utc": "2026-11-10T05:19:37.867279+00:00",
+ "source": {
+  "recording": "20261109_211913",
+  "file": "C:\\ThatFamily Dropbox\\Sorin Jayaweera\\allSaves\\mudd\\senior\\clinic\\racon_raw_9nov\\20261109_211913\\iq.c64",
+  "first_sample": 383401896,
+  "samples_lost_in_turn": 0,
+  "unbroken_from_start_s": 19.81,
+  "wall_start_local": "2026-11-09T21:19:30"
+ },
+ "chain": [
+  [
+   "Vivaldi R120\nfacing the sources",
+   0.0,
+   "antenna port is the reference point"
+  ],
+  [
+   "SMA cable",
+   -1.0,
+   "estimate, about 1 dB at 9.4 GHz; measure on the VNA"
+  ],
+  [
+   "Marki limiter",
+   -0.8,
+   "VNA, radar_test/vna/limiter_S_params.csv"
+  ],
+  [
+   "20 dB pad",
+   -20.0,
+   "nominal"
+  ],
+  [
+   "ZX60-5123LN+ LNA\n6 V",
+   23.0,
+   "test 27 on 25 Oct, about 23 dB (datasheet about 22)"
+  ],
+  [
+   "29 dB of pads",
+   -29.0,
+   "nominal; 29 recommended on 9 Nov (39 puts the signals near the SM200B floor and under the direct leak)"
+  ],
+  [
+   "SM200B\nI/Q, 9.4 GHz",
+   0.0,
+   "reads dBm at its input"
+  ]
+ ],
+ "chain_gain_db": -27.8,
+ "d_radar_m": 15.0,
+ "d_racon_m": 18.0
+}

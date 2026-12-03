@@ -296,6 +296,21 @@ RADAR = "".join([
          ul(["Rotation 2.5885 s (23.18 rpm), from 30 s of every pulse with no samples lost.",
              "Main beam &minus;22.2 dBm. Half a turn away (&minus;166&deg;) there is a second response 10.6 dB lower: the back of the antenna or a reflection off the room behind the Vivaldi. Other bumps at &plusmn;50&deg; and +120&deg; are reflections.",
              "The &minus;3 dB width here (16&deg;) is wider than the 5.2&deg; specification because of reflections and the short distance."])),
+    item("rad-one-turn", "One full turn of raw I/Q, radar only, for testing and simulation (9 Nov, 15 m)",
+         fig("radar_test/furuno_raw_iq_one_rotation_9nov_15m/furuno_one_rotation_power_mainbeam_pulse.png",
+             "One full turn of the Furuno, every raw sample: 1 ms peak power over the turn, every sample of the main-beam pass, and the strongest pulse's I and Q, with the wiring"),
+         ul(["<b>Every SM200B sample of one rotation, unchanged: 134,248,634 complex samples, 2.68497 s at 50 MS/s, noise between pulses kept.</b> "
+             "Centre 9408.5 MHz, 41.5 MHz bandwidth, reference level &minus;10 dBm. |I + jQ|&sup2; = mW at the SM200B input.",
+             "Wiring: Furuno 1722C/NT (long pulse, 24 nm) &rarr; 15 m of air &rarr; Vivaldi R120 &rarr; SMA cable (about &minus;1 dB) &rarr; Marki limiter (&minus;0.8 dB) &rarr; 20 dB &rarr; ZX60-5123LN+ at 6 V (about +23 dB) &rarr; 29 dB &rarr; SM200B. "
+             "dBm at the antenna port = dBm at the SM200B + 27.8 dB. Test 53 in the log.",
+             "Radar only: the racon was on, 18 m away, but did not reply at this spot. Checked in this turn: the 5&ndash;80 &micro;s after each of the 27 strongest pulses peaks at &minus;62.8 dBm, which is the peak of noise over that length.",
+             "Cut from recording <code>20261109_211913</code> (samples 383,401,896 to 517,650,530, 21:19:37.9 Pacific), inside its first 19.81 s with no samples lost. "
+             "The turn length comes from the autocorrelation of the 1 ms peak power over those 19.8 s, and the main beam (&minus;27.2 dBm at the SM200B, +0.6 dBm at the antenna port) sits at the centre.",
+             "This day differs from 25 Oct: rotation 2.685 s (22.35 rpm) against 2.5885 s, and carrier 9405.21 MHz (13 pulses within 3 dB of the strongest, sd 16 kHz) against 9402.6 MHz.",
+             "Noise median &minus;73.5 dBm per sample. At this reference level the noise spans only a few of the SM200B&rsquo;s output steps (the lines below &minus;78 dBm in the middle plot), so 0.31 % of samples are exactly 0, in runs of 1&ndash;3. They are rounded noise, not dropouts.",
+             "Files: <code>radar_test/furuno_raw_iq_one_rotation_9nov_15m/</code>, 12 parts <code>iq_part00.c64</code>&hellip;<code>iq_part11.c64</code> (little-endian complex64, joined in order; GitHub refuses files over 100 MB). "
+             "<code>meta.json</code> has the setup and the SHA-256 of every part and of the whole; <code>README.md</code> shows how to load it in Python, MATLAB and GNU Radio. "
+             "<code>radar_test/furuno_rotation.py</code>: <code>load(folder)</code> and this plot. <code>radar_test/furuno_rotation_export.py</code>: how the turn was cut. The full 8.2 GB recording stays on Sorin&rsquo;s computer."])),
     item("rad-plots-stats", "Pulse statistics", fig("radar_pulse_stats.png", "Histograms of pulse width, rise time, fall time and carrier frequency"),
          p("From 30 s at 50 MS/s: the 152 pulses within 3 dB of the strongest for the edge figures; 705 pulses above &minus;30 dBm for frequency.")),
     item("rad-plots-swept", "Swept spectra, 0 to 20 GHz", fig("radar_spectra_swept.png", "Max-hold swept spectra at several spans and resolution bandwidths"),
