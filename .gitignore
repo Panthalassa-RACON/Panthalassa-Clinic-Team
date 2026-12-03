@@ -31,3 +31,13 @@ chaos_scope/
 # raw SM200B IQ captures (about 150 MB per sweep): kept on this computer only
 phase_detector_calibration/amp_chain/
 phase_detector_calibration/amp_ramp/
+
+# raw data (root CLAUDE.md): <part>/raw_data/<YYYYMMDD>_<test_name>/ is described in git (README.md, SHA256SUMS),
+# the data itself stays on the bench computer and the backup drive. Add a small set on purpose with git add -f.
+**/raw_data/**
+!**/raw_data/**/
+!**/raw_data/**/README.md
+!**/raw_data/**/SHA256SUMS
+
+# per-computer notes for Claude (paths, serial ports, Python environments)
+CLAUDE.local.md

@@ -1,12 +1,59 @@
-# Repository audit, 1 Dec 2026
+# Repository status: open items, decisions, work in progress
+
+The one shared list for the whole repository (was `REPO-AUDIT-2026-12-01.md`, renamed 3 Dec 2026). Every person and every
+agent adds to this file instead of keeping a separate list: one line per finding, with a status and, when someone takes
+it, a name. The rules that follow from these decisions are in `CLAUDE.md`.
+
+**Status key:** ✅ done · ⏸️ left as is on purpose · 🚩 flagged, needs a decision · 🔜 agreed, not done yet · ℹ️ note only
+
+## In progress
+
+Add a line before changing a shared area (a folder used by others, a `site/tabs/` module, `instruments/`), and remove it when
+done: who, what, date.
+
+- (none)
+
+## Decisions, 3 Dec 2026 (Sofia and Sorin)
+
+These answer the questions Sorin's Claude listed on 3 Dec (measured at commit `f6c4a63`).
+
+| # | Question | Decision |
+|---|---|---|
+| D1 | Rename the audit and add a root `CLAUDE.md`? | ✅ Yes. Three files with different readers: `README.md` (people: what is where), `CLAUDE.md` (fixed rules every agent loads; `AGENTS.md` points other tools to it), `REPO-STATUS.md` (this file: changes daily). Plus a `CLAUDE.md` and a `README.md` in each part folder. |
+| D2 | Who does full site builds? | 🔜 Neither computer: a **GitHub Action** builds `site/` → `docs/` on every push (Sofia agreed). Needs first: the build reads only files in the repository and stops with a clear list if one is missing; plot dates from git, not file times; the Files tab from a committed inventory file instead of local disks. Until then: build with `python3 site/build_site.py` and commit `docs/` with the source change. **3 Dec (Sofia):** plot dates now come from git (last change to each file's content; a pure move keeps the earlier date), and the data index lists scripts in sorted order, so those two are the same on every computer. Still different between computers: file sizes (Windows checkouts have CRLF line ends), the Files tab (reads the clinic computer's disks), the look-up tables (built from data not committed yet on the clinic computer), and Code-tab entries for scripts that exist only there (`backup/`). For that reason the 3 Dec push replaced only the Comparator, Code, Gear and All plots parts of the page, not a full Mac build. The Action needs a checkout with history (`fetch-depth: 0`, `filter: blob:none`) for the dates. |
+| D3 | Rewrite history? | 🔜 **Yes, once**, at a time Sofia and Sorin agree, after the clinic computer has pushed everything; everyone re-clones afterwards. **Remove:** `chaos_scope/` (114 MB, not racon work, public repo), the old plot copies from the automatic commits (about 1.06 GB), the 21 old `JACON_notes_backup.html` versions (69 MB). **Keep:** the Furuno raw I/Q, `radar_test/furuno_raw_iq_one_rotation_9nov_15m/` (1.07 GB): needed for now. Expected size after: about 1.2 GB (from 2.43 GB). Sorin: save a copy of `chaos_scope/` elsewhere first if you want it. Then delete the merged branch `comparator-tests`. |
+| D4 | Reorganise `phase_detector_calibration/` (C1) and add READMEs everywhere? | 🔜 Yes. Sorin does `phase_detector_calibration/` (one subfolder per run or topic, each with a README), only while no run writes there, fixing every script path it breaks. Each person writes the READMEs for their own folders (minimum contents in `CLAUDE.md`). |
+| D5 | Where do raw data sets go? | ✅ `<part>/raw_data/<YYYYMMDD>_<test_name>/`, with `README.md` and `SHA256SUMS` in git and the data itself git-ignored (rule in `.gitignore`). Large one-off sets only when the team asks. Existing raw locations stay; their READMEs say where. |
+| D6 | Shared drivers (C2)? | ✅ Done 3 Dec (Sofia): `instruments/` (see C2 below). |
+| D7 | Format of write-ups per part? | ✅ Free per author: each person may present their part's results in their own format. Required everywhere: the folder README minimum, credit and word-for-word text for others, unverified explanations marked. Recommended: the README template, one results file per part (newest on top, failed attempts below), one bench log per part or person. |
+| D8 | Automatic pushes? | ✅ None. One commit per finished result (Sorin's `make_plots.py --watch` stops pushing). |
+| D9 | Name "Furino" | 🔜 Rename to "Furuno" everywhere: `data/Furino Characterization/` → `data/furuno_characterization/` (`git mv`, also removes the space), and the 7 lines that use the old name in `radar_test/plot_spike_exports.py`, `site/tabs/content_files.py`, `site/tabs/content_radar.py`, `site/tabs/content_radar_tests.py`. Sorin. |
+
+## Open items from Sorin's 3 Dec list
+
+| # | Item | Status, who |
+|---|---|---|
+| S1 | `make_plots.py` and four plot scripts still write to the old `phase_detector_calibration/site/` | 🔜 Sorin |
+| S2 | Clinic computer: 13 changed tracked files and about 30 untracked files not committed; loose files at its root (`backup/`, `backup_to_usb.ps1`, `FILE_LOCATIONS.html`, `racon_raw_md5*`) | 🔜 Sorin, before the history rewrite (D3) |
+| S3 | 12 tracked files named `GOOD_`, `BAD_`, `COMPARISON_` | 🔜 Sorin: rename by what they hold (rule in `CLAUDE.md`) |
+| S4 | Datasheets: 9 PDFs in both `datasheets/` and `documentation/datasheets/` | 🔜 keep `datasheets/` only (the build copies it to `docs/datasheets/`) |
+| S5 | Same file twice: `radar_test/raw_20261025_164428.npz` = `limiter_in_13ft_raw_20261025_164428.npz`; `noise/noise_summary.png` = `noise_cleanDC/noise_summary.png` (shown twice on the page); `radar_spectra_swept.png` = `spectra.png`; `phase_detector_calibration.csv` = `phase_detector_calibration_run1_0p05V_steps.csv` | 🔜 Sorin: keep one, point the page at it |
+| S6 | Wrong photos: `documentation/photos/ZX60-P103LNplus.jpeg` = `ZX60-P162LNplus.jpeg`; `ZX05-14LH-Splus.jpeg` = `ZX05-30W-Splus.jpeg` (one of each pair shows the wrong part) | 🔜 retake or find the right photos |
+| S7 | 11 empty tracked files (mostly `pluto_characterization/overnight_err*.txt`); 5 paths with spaces | 🔜 Sorin (Pluto folder: with his OK only, see C4) |
+| S8 | 58 scripts change `sys.path` to import from other folders | ✅ comparator and envelope detector now import only from `instruments/`; 🔜 the rest, folder by folder |
+| S9 | READMEs: 7 of 73 folders have one; `adf5355/`, `cad/`, `presentations/` missing from the root README | ✅ root README rows added; ✅ `comparator/`, `envelope_detector/`, `instruments/`, `keying_switch/` (Sofia, 3 Dec); 🔜 the others |
+| S10 | Site text in Python strings instead of Markdown next to the data (A6, C5) | 🔜 tab by tab, each with a before/after page comparison |
+
+---
+
+# Repository audit, 1 Dec 2026 (Sofia, with Claude)
 
 Scope: the whole `Panthalassa-Clinic-Team` repository, with the most attention on how the website is built and published.
 First written as a list of findings; updated the same day after the cleanup. Each finding has a status.
 
-**Status key:** ✅ done · ⏸️ left as is on purpose · 🚩 flagged, needs a decision · ℹ️ note only
-
 **Decisions (Sofia, 1 Dec):** leave C1 (`phase_detector_calibration/` loose files). Leave everything Pluto-related (C4, `pluto_guard.py`,
-`sdr/`) for now. Do not rewrite git history (B1). C2 is flagged below, not done.
+`sdr/`) for now. Do not rewrite git history (B1). C2 is flagged below, not done. **Updated 3 Dec:** B1, C1 and C2 changed, see D3, D4
+and D6 above.
 
 ## Summary of the cleanup
 
@@ -80,7 +127,7 @@ First written as a list of findings; updated the same day after the cleanup. Eac
 
 ## B. Repository size and history
 
-### B1. The repository is 1.5 GB — ⏸️ left (decision: no history rewrite)
+### B1. The repository is 1.5 GB (2.43 GB on 3 Dec) — 🔜 changed 3 Dec: one history rewrite, see D3
 - Causes, for the record: large files committed before they were ignored (`JACON_notes_backup.html` 89 MB, `chaos_scope/` GIFs
   41–49 MB, radar `envelope_10us.csv` 47 MB each, 22 MB IQ `.npz` files). They stay in history.
 - Going forward: the build no longer writes the 384 MB one-file backup into the repository folder.
@@ -89,9 +136,18 @@ First written as a list of findings; updated the same day after the cleanup. Eac
 
 ## C. Folder layout and code
 
-### C1. `phase_detector_calibration/` has 264 loose files — ⏸️ left (decision)
+### C1. `phase_detector_calibration/` has 264 loose files — 🔜 changed 3 Dec: Sorin reorganises it, see D4
 
-### C2. The same script in several places; bench work outside the repo — 🚩 FLAGGED, NOT DONE
+### C2. The same script in several places; bench work outside the repo — ✅ done 3 Dec (Sofia)
+- **3 Dec:** `instruments/` holds one copy of the CGR-201 driver (`cgr201_termios.py`, moved out of `envelope_detector/ed_sweep.py`),
+  `cgr_guard.py` (the newer Test C copy; the older `comparator/cgr_guard.py` is gone), `cgr_dc_cal.json` (was
+  `comparator/data/`) and `wbsg1.py`. The `ed_sweep.py` copy in `comparator/test_c_30nov/` is gone. The 30 Nov `cmp_cgr.py` is now
+  `test_c_30nov/cmp_cgr_only.py`. Test C scripts now find the calibration and write to `comparator/data/` (before, both pointed at a
+  `test_c_30nov/data/` folder that does not exist in the repository). Checked with `--dry-run`, `--limits` and `--help`: same codes,
+  same limits. The bench files that were only on Sofia's Mac (24 Nov sweeps, Test C plot and drawing scripts, the keying-switch
+  plan) are in the repository; bench work now happens inside it. `pluto_guard.py` stays where it is (C4).
+
+Original finding (1 Dec):
 - `cgr_guard.py` exists in `comparator/` and `comparator/test_c_30nov/` and the two **differ** (the Test C one is newer).
   `cmp_cgr.py` in those two folders are different programs with the same name. `ed_sweep.py` (CGR-201 driver) is in
   `envelope_detector/` and copied into `comparator/test_c_30nov/`. 20+ scripts edit `sys.path` to import from sibling folders.

@@ -1,6 +1,6 @@
 # Comparator Test C: envelope detector → comparator (Sofia, 30 Nov 2026)
 
-Board: EVAL-ADCMP604BKSZ (same chip as Test B). Detector: ADL5511. Time-stamped log: `COMPARATOR-BENCH-NOTES-SOFIA.md` (30 Nov entries). Scripts: `comparator/test_c_30nov/`.
+Board: EVAL-ADCMP604BKSZ (same chip as Test B). Detector: ADL5511. Time-stamped log: `COMPARATOR-BENCH-NOTES-SOFIA.md` (30 Nov entries). Scripts: `comparator/test_c_30nov/` (the CGR-only staircase and pulse script is `cmp_cgr_only.py`, called `cmp_cgr.py` in the 30 Nov log); shared CGR-201, WB-SG1 and guard code in `instruments/`.
 
 ## What changed since Test B
 

@@ -5,7 +5,7 @@ MAX_V) on the output, by that unit's own DMM calibration.
 
 How:
 - Every level goes through safe_code(), which needs a calibration for that unit's
-  serial number in data/cgr_dc_cal.json. No calibration -> refused. No overrides.
+  serial number in cgr_dc_cal.json (next to this file). No calibration -> refused. No overrides.
 - The lowest code allowed is the code for MIN_V = +0.10 V. The calibration was
   checked to within 5 mV (19 Nov), so even a 20x worse error stays above 0 V.
 - Only DC is ever sent: amplitude 0 and waveform off first, then the offset. A
@@ -14,6 +14,13 @@ How:
   swing even at amplitude 0 with a waveform on.
 - The final code is checked again against the unit's floor and ceiling right
   before it is sent, after rounding.
+- Fast DC toggling (pulse test, 30 Nov): send_offset() changes only the DC offset,
+  with the same range check on every call, and only on a unit that send_dc() has
+  already put in DC mode (amplitude 0, waveform off) in this session. Each level
+  is still a DC level between MIN_V and MAX_V; no waveform is ever switched on.
+
+Shared copy for every script since 3 Dec 2026 (was comparator/cgr_guard.py and a newer copy in
+comparator/test_c_30nov/; this is the newer one, which only adds send_offset()).
 
 What it cannot control (hardware, not software): the output a CGR-201 has at
 power-up or after a USB re-plug, before any command (measured -0.2 to -0.3 V on
@@ -26,7 +33,7 @@ import termios
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAL_FILE = os.path.join(HERE, "data", "cgr_dc_cal.json")
+CAL_FILE = os.path.join(HERE, "cgr_dc_cal.json")  # per-unit DMM calibration (19 Nov 2026)
 
 MIN_V = 0.10  # V, lowest level ever sent (positive margin above 0 V)
 MAX_V = 3.00  # V, comparator at VCC = 3.3 V: working max 3.5 V, absolute max 3.8 V
@@ -86,3 +93,15 @@ def send_dc(g, serial, code):
         time.sleep(0.05)
     termios.tcdrain(g.fd)  # every byte out before the port closes
     time.sleep(0.3)
+    g.guard_dc_serial = serial  # this open port is now in DC mode for this unit
+
+
+def send_offset(g, serial, code):
+    """Change only the DC offset, fast. Same range check; refuses unless send_dc() ran first on this port."""
+    if getattr(g, "guard_dc_serial", None) != serial:
+        raise Refused(f"{serial}: send_dc() first (puts the unit in DC mode). Nothing sent.")
+    lo, hi = limits(serial)
+    if not lo <= code <= hi:
+        raise Refused(f"{serial}: code {code} outside {lo}-{hi}. Nothing sent.")
+    g.send(f"WO{code}")
+    termios.tcdrain(g.fd)

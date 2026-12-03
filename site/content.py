@@ -488,7 +488,7 @@ GEAR = "".join([
                                                   ["Accuracy check, 26 Oct", "read 1.1429 V where the meter read 1.139 V (4 mV)"],
                                                   ["Accuracy check, 1 Nov", "input A 4&ndash;8 mV above the meter. Input B 1.4&ndash;1.7 % low, offset drifting &minus;7.5 &rarr; &minus;2.5 mV over 75 min; follows input B when leads are swapped (calibration). Use rises, not absolute values"]], left=(0, 1)),
          ul(["Protocol from Syscomp&rsquo;s command list and the Yelloscope source (github.com/johnpeck/yelloscope). Its calibration is read from its EEPROM with <code>e</code> commands; never send <code>E</code> (write).",
-             "Driver without pyserial: <code>envelope_detector/ed_sweep.py</code> (class <code>CGR201</code>).", "Pulses under about 1 &micro;s are rounded by the 5 MHz bandwidth: use 10 &micro;s or longer."]),
+             "Driver without pyserial: <code>instruments/cgr201_termios.py</code> (class <code>CGR201</code>; used by <code>envelope_detector/ed_sweep.py</code> and the comparator scripts).", "Pulses under about 1 &micro;s are rounded by the 5 MHz bandwidth: use 10 &micro;s or longer."]),
          p(link(DS["cgr"], "Datasheet"))),
     item("g-scope", "Siglent SDS1104X-E oscilloscope",
          table(["Quantity", "Value"], [["Bandwidth", "100 MHz"], ["Sample rate", "1 GSa/s; 500 MSa/s when CH1 and CH2 are both on"], ["Resolution", "8 bit"], ["Input", "1 M&Omega; only"], ["Noise at 1 mV/div", "60 to 65 &micro;V rms"]], left=(0, 1)),

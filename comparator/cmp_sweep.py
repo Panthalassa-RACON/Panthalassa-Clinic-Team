@@ -26,7 +26,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(1, os.path.join(HERE, "..", "envelope_detector"))  # ed_sweep.CGR201
+sys.path.insert(1, os.path.join(HERE, "..", "instruments"))  # cgr_guard, cgr201_termios
 import cgr_guard  # noqa: E402
 
 SERIAL_INP = "C2BJ0VL"
@@ -122,7 +122,7 @@ def main():
         print("codes:", codes)
         return
 
-    from ed_sweep import CGR201
+    from cgr201_termios import CGR201
     g = CGR201(f"/dev/cu.usbserial-{SERIAL_INP}")
     if "CircuitGear" not in g.identify():
         sys.exit("CGR-201 did not identify. Nothing sent.")

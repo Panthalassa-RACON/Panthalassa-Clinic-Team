@@ -1,13 +1,15 @@
 """Comparator alone, CGR-only (comparator_cgr_only_wiring.svg): no scope.
 
+(Named cmp_cgr.py until 3 Dec 2026; renamed because Emmy's comparator/cmp_cgr.py is a different program.)
+
 C2BJ0VL drives IN+ (J2). C2BKNPC holds IN- (J4) and reads OUT+ (Input A) and OUT- (Input B)
 through 1 kOhm each. Optional: C2BJ0VL Input A / B monitor IN+ / IN- through BNC tees.
 
-    python3 cmp_cgr.py check [--monitor]           # read everything once; sends nothing
-    python3 cmp_cgr.py sweep --dry-run             # print the staircase codes, touch nothing
-    python3 cmp_cgr.py sweep [--monitor]           # staircase on IN+, up and back down
-    python3 cmp_cgr.py pulse --dry-run --idles 1.10,1.18 --tops 1.22,1.26,1.30
-    python3 cmp_cgr.py pulse --idles 1.10,1.18 --tops 1.22,1.26,1.30
+    python3 cmp_cgr_only.py check [--monitor]           # read everything once; sends nothing
+    python3 cmp_cgr_only.py sweep --dry-run             # print the staircase codes, touch nothing
+    python3 cmp_cgr_only.py sweep [--monitor]           # staircase on IN+, up and back down
+    python3 cmp_cgr_only.py pulse --dry-run --idles 1.10,1.18 --tops 1.22,1.26,1.30
+    python3 cmp_cgr_only.py pulse --idles 1.10,1.18 --tops 1.22,1.26,1.30
 
 The script never changes IN- (set it beforehand with cgr_dc.py) and never resets anything
 by itself: if the output is not LOW at the start it stops and says so. IN+ levels are
@@ -40,6 +42,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "instruments"))  # cgr_guard, cgr201_termios, wbsg1
+DATA = os.path.join(HERE, "..", "data")  # comparator/data: all comparator data, Test B and Test C
 import cgr_guard  # noqa: E402
 
 SER_INP = "C2BJ0VL"  # generator -> IN+ (J2); inputs: optional IN+ / IN- monitors
@@ -49,7 +53,7 @@ LOW_V, HIGH_V = -0.2, 0.2  # OUT+ - OUT- thresholds for a sample to count as low
 
 
 def open_unit(serial, timebase=TB_WINDOW):
-    from ed_sweep import CGR201
+    from cgr201_termios import CGR201
     port = f"/dev/cu.usbserial-{serial}"
     if not os.path.exists(port):
         sys.exit(f"{port} not found. Connected: {sorted(p for p in os.listdir('/dev') if p.startswith('cu.usbserial'))}")
@@ -174,7 +178,7 @@ def cmd_sweep(a):
     rd = open_unit(SER_RD)
     gi = open_unit(SER_INP)
     rows = []
-    out = os.path.join(HERE, "data", f"cmp_cgr_sweep_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    out = os.path.join(DATA, f"cmp_cgr_sweep_{datetime.now():%Y%m%d_%H%M%S}.csv")
     try:
         r0 = summarize(*grab(rd, 1)[:2])
         print(f"start: {fmt(r0)}")
@@ -243,7 +247,7 @@ def cmd_pulse(a):
     rd = open_unit(SER_RD)
     gi = open_unit(SER_INP)
     stamp = f"{datetime.now():%Y%m%d_%H%M%S}"
-    out = os.path.join(HERE, "data", f"cmp_cgr_pulse_{stamp}.csv")
+    out = os.path.join(DATA, f"cmp_cgr_pulse_{stamp}.csv")
     rows, raw = [], {}
     try:
         cgr_guard.send_dc(gi, SER_INP, cases[0][0])  # DC mode, at the first idle level

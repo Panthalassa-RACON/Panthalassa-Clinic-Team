@@ -3,6 +3,18 @@
 Harvey Mudd College clinic project. This repository holds the bench measurements, the scripts that took and
 analysed them, and the engineering notes website.
 
+## Working in this repository
+
+Several people take data on different computers, many with their own Claude. Before changing anything:
+
+- **`CLAUDE.md`**: the team's rules (git, folders and names, raw data, the website, bench safety). Claude loads it
+  automatically; other agents are pointed to it by `AGENTS.md`. Each part folder has its own `CLAUDE.md` with that part's
+  safety limits, and a `README.md` (who, when, setup, which script made which file, where raw data lives).
+- **`REPO-STATUS.md`**: open items, decisions, and the "In progress" list of who is changing what right now.
+- `git pull --rebase` before you start and before you push; stage files by name; one commit per finished result.
+- Raw data: `<part>/raw_data/<YYYYMMDD>_<test_name>/` with a README and checksums; the data itself stays off GitHub.
+- Personal paths, serial ports and Python environments: `CLAUDE.local.md` (git-ignored).
+
 ## The website
 
 - Source: `site/`. Built page served by GitHub Pages: `docs/index.html`, with exactly the images it uses in `docs/img/`.
@@ -76,7 +88,9 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 | `vco_rise_time/` | VCO step response with the Syscomp CGR-201 and the oscilloscope. Drivers `cgr201.py` and `sds.py`. Raw captures in `data/`. |
 | `lo_buffer_test/` | LO buffer amp ZX60-14012L-S+: gain, compression, output with no input. |
 | `envelope_detector/` | Envelope detector ADL5511 bench test: `ed_sweep.py` steps the Pluto and reads VENV on the CGR-201 scope, `plot_ed_sweep.py`, data in `data/`, part limits, procedure, results and wiring drawings. |
-| `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) Sofia's Test C (`COMPARATOR-TEST-C-SOFIA.md`, 30 Nov, envelope detector → comparator; scripts in `test_c_30nov/`) and Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. Uses the CGR-201 driver in `../envelope_detector/ed_sweep.py`. |
+| `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026; see its `README.md`). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) Sofia's Test C (`COMPARATOR-TEST-C-SOFIA.md`, 30 Nov, envelope detector → comparator; scripts in `test_c_30nov/`) and Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. CGR-201 driver and guard in `instruments/`. |
+| `instruments/` | Shared instrument drivers and safety guards: CGR-201 driver `cgr201_termios.py`, `cgr_guard.py` (the only way to set a CGR-201 level) and its calibration `cgr_dc_cal.json`, WB-SG1 `wbsg1.py`. |
+| `keying_switch/` | ADG901 keying switch: test plan (16 Nov 2026), not run yet. |
 | `pluto_characterization/` | ADALM-Pluto TX output measured straight into the spectrum analyzer: level against attenuation setting, frequency, tone scale; spectra; drift. `pluto_tx_calibration.csv` is the setting-to-dBm table. |
 | `sdr/` | `pluto_cw.py`: Pluto tone control with a hard power limit. `pluto_safe_tx.grc`: GNU Radio flowgraph with the same limit. |
 | `signal_hound/` | Python wrapper for the Signal Hound SM200B. |
@@ -85,6 +99,10 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 | `measurements/` | Earlier hand measurements of the VCO. |
 | `simulations/` | LTspice and GNU Radio simulations. |
 | `animations/` | Racon Morse animation. |
+| `adf5355/` | ADF5355 synthesizer box (bought 2021): register calculator, probing scripts, Spike screenshots. See its `README.md`. |
+| `cad/` | Foam enclosure: SolidWorks part, drawings, cut plan and the script that makes them. |
+| `presentations/` | Colloquium presentation (29 Sep 2026). |
+| `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |
 | `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
 | `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
 | `tools/` | `build_review.py`, which builds `review/` from the issues. |
@@ -97,7 +115,8 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 |---|---|
 | Siglent SSA3021X spectrum analyzer | USB, VISA (`pyvisa`) |
 | Siglent SDS1104X-E oscilloscope | USB, VISA (`pyvisa`) |
-| Syscomp CGR-201 | USB serial, 115200 baud (`pyserial`; `envelope_detector/ed_sweep.py` uses the built-in `termios` and also reads its scope) |
+| Syscomp CGR-201 | USB serial, 115200 baud (`vco_rise_time/cgr201.py` with `pyserial`; `instruments/cgr201_termios.py` with the built-in `termios`, also reads its scope; generator levels only through `instruments/cgr_guard.py`) |
+| BG7TBL WB-SG1 signal generator | USB serial, 9600 baud (`instruments/wbsg1.py`) |
 | ADALM-Pluto | USB network, `ip:192.168.2.1`, `iio_attr` from libiio |
 | Signal Hound SM200B | USB 3, Signal Hound SM API |
 

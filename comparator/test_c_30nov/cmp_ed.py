@@ -20,8 +20,10 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "instruments"))  # cgr_guard, cgr201_termios, wbsg1
+DATA = os.path.join(HERE, "..", "data")  # comparator/data: all comparator data, Test B and Test C
 import cgr_guard  # noqa: E402
-from cmp_cgr import SER_RD, open_unit, grab, summarize, state, fmt, write_csv  # noqa: E402,F401
+from cmp_cgr_only import SER_RD, open_unit, grab, summarize, state, fmt, write_csv  # noqa: E402,F401
 from wbsg1 import WBSG1  # noqa: E402
 
 MV_PER_CODE_RD = 1.9862  # C2BKNPC, 19 Nov calibration
@@ -44,7 +46,7 @@ def cmd_baseline(a):
     print("WB-SG1:", rf_off_check())
     rd = open_unit(SER_RD)
     rows = []
-    out = os.path.join(HERE, "data", f"cmp_ed_baseline_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    out = os.path.join(DATA, f"cmp_ed_baseline_{datetime.now():%Y%m%d_%H%M%S}.csv")
     try:
         cgr_guard.send_dc(rd, SER_RD, a.start)
         time.sleep(0.5)
@@ -140,7 +142,7 @@ def main():
 
 
 # ------------------------------------------------------------------ main Test C run
-from ed_sweep import SAMPLE_RATE  # noqa: E402
+from cgr201_termios import SAMPLE_RATE  # noqa: E402
 import numpy as np  # noqa: E402
 
 BASE = 2789  # IN- code at the no-RF VENV baseline (30 Nov 17:36)
@@ -225,7 +227,7 @@ class Run:
 
 
 def cmd_run(a):
-    out = os.path.join(HERE, "data", f"cmp_ed_run_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    out = os.path.join(DATA, f"cmp_ed_run_{datetime.now():%Y%m%d_%H%M%S}.csv")
     R = Run(out)
     thr20 = BASE + round(20 / MV_PER_CODE_RD)
     try:
@@ -302,7 +304,7 @@ def wait_lock(R, want_mod=None, timeout=10.0):
 
 
 def cmd_rerun(a):
-    out = os.path.join(HERE, "data", f"cmp_ed_rerun_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    out = os.path.join(DATA, f"cmp_ed_rerun_{datetime.now():%Y%m%d_%H%M%S}.csv")
     R = Run(out)
     thr20 = BASE + round(20 / MV_PER_CODE_RD)
     info0 = dict(in_m_code=thr20, thr_mv=round(mv(thr20), 1))

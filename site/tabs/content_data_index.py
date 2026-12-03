@@ -38,7 +38,7 @@ def _scripts_for(folder, names):
     keys = ({folder.name} if folder.name not in ("phase_detector_calibration", "radar_test", "data", "pluto_characterization", "racon") else set()) | {re.sub(r"_?\d{8}_\d{6}.*", "", Path(n).stem) for n in names}
     keys = {k for k in keys if len(k) >= 6}
     out = []
-    for py in list(folder.glob("*.py")) + list(folder.parent.glob("*.py")) + list(folder.parent.parent.glob("*.py")):
+    for py in sorted(folder.glob("*.py")) + sorted(folder.parent.glob("*.py")) + sorted(folder.parent.parent.glob("*.py")):  # sorted: same order on every computer
         if py.name.startswith("_patch") or "site" in py.parts:
             continue
         txt = py.read_text(encoding="utf-8", errors="ignore")
@@ -130,7 +130,7 @@ def tabs():
                      + p("Every file in <code>comparator/data/</code>, with the scripts that made it and every plot not already shown above. "
                          "The comparator files were in <code>envelope_detector/</code> until 1 Dec 2026.")
                      + dataset("dx-comp", "Comparator bench data (Sofia&rsquo;s Test B, 19&ndash;24 Nov): sweeps, logs, snapshots, calibration", "comparator/data",
-                               "ADCMP604 on the EVAL-ADCMP604BKSZ board alone: IN+ stepped through the threshold by a CGR-201 (through <code>cgr_guard.py</code>), "
+                               "ADCMP604 on the EVAL-ADCMP604BKSZ board alone: IN+ stepped through the threshold by a CGR-201 (through <code>instruments/cgr_guard.py</code>), "
                                "IN&minus; held by a second CGR-201, outputs read on the Siglent. Write-up: <code>comparator/COMPARATOR-TEST-B-SOFIA.md</code>. "
                                "Emmy&rsquo;s raw data (2&ndash;9 Nov) is not on GitHub; her plots are in <code>comparator/plots_cmp/</code>."))
     T["tab-vco"] = _tab(

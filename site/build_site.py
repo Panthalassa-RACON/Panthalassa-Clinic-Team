@@ -424,6 +424,44 @@ def write_pages(page):
     print("docs/index.html", len(s), "bytes,", len(refs), "images in docs/img/")
 
 
+def git_dates():
+    """Date of the last commit that changed each file's content (a pure move keeps the earlier date), {repo-relative path: 'YYYY-MM-DDTHH:MM'}, from one git call.
+
+    Plot dates on the All plots tab come from here, so every computer (and a fresh checkout on GitHub) builds the same
+    page; file times differ per computer (a clone sets them all to the clone time). Files not committed yet fall back to
+    their file time. Needs the history: a GitHub Action checkout must use fetch-depth 0 (with filter blob:none to stay small)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", str(C.ROOT), "log", "--format=@%cI", "--name-status", "-M"],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, waiting, when = {}, {}, None          # waiting: old path -> newer paths that are pure renames of it
+
+    def settle(path, d):
+        for p in [path] + waiting.pop(path, []):
+            if p not in dates:
+                dates[p] = d
+                for q in waiting.pop(p, []):
+                    settle(q, d)
+
+    for line in out.splitlines():               # newest commit first
+        if line.startswith("@"):
+            when = line[1:17]
+            continue
+        parts = line.split("\t")
+        if len(parts) < 2:
+            continue
+        status, path = parts[0], parts[-1]
+        if path in dates:
+            continue
+        if status == "R100":                    # moved, content unchanged: its date is the old path's last change
+            waiting.setdefault(parts[1], []).append(path)
+        else:
+            settle(path, when)
+    return dates
+
+
 def main(backup=None):
     schem = ("<h2>Schematic</h2>" + C.p("Click a block to open that part.") + status_section()[0]
              + '<div class="bar"><span>Show in each block:</span><span class="switch" role="group" aria-label="Schematic view">'
@@ -461,7 +499,12 @@ def main(backup=None):
     page = (HEAD % ((P / "style.css").read_text(encoding="utf-8") + HN.CSS)) + "<main>\n" + BAR + tabs + body + "</main>\n" + TOOLS \
         + "<!--APP-->\n<script>\n" + (P / "app.js").read_text(encoding="utf-8") + (P / "plots.js").read_text(encoding="utf-8") + (P / "review.js").read_text(encoding="utf-8") + "</script>\n" + HN.embed()
     page = page.replace("@@IDS@@", HN.id_list(page))
-    dates = {n: C.DATES.get(n) or _dt.datetime.fromtimestamp(src.stat().st_mtime).isoformat(timespec="minutes") for n, src in C.USED.items() if src.is_file()}
+    committed = git_dates()
+    dates = {}
+    for n, src in C.USED.items():
+        if src.is_file():
+            rel = src.resolve().relative_to(C.ROOT.resolve()).as_posix() if src.resolve().is_relative_to(C.ROOT.resolve()) else None
+            dates[n] = C.DATES.get(n) or committed.get(rel) or _dt.datetime.fromtimestamp(src.stat().st_mtime).isoformat(timespec="minutes")
     page = page.replace("@@PLOT_DATES@@", _json.dumps(dates))
     write_pages(page)
     if backup:

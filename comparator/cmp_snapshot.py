@@ -4,9 +4,9 @@ IN+ is returned to code 2750 at the end.
 """
 import csv, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "envelope_detector"))  # ed_sweep.CGR201
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instruments"))  # cgr_guard, cgr201_termios
 import numpy as np, cgr_guard, cmp_sweep
-from ed_sweep import CGR201
+from cgr201_termios import CGR201
 
 out = sys.argv[1]
 g = CGR201("/dev/cu.usbserial-C2BJ0VL"); assert "CircuitGear" in g.identify()

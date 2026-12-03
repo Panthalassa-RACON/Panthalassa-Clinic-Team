@@ -74,7 +74,7 @@ on 19 Nov: `photos_cmp_sofia/`.
 - Every CGR-201 level goes through `cgr_guard.py`: DC only (waveform off, amplitude 0),
   0.10–3.00 V by that unit's own calibration, units without calibration refused.
   `cgr_dc.py <serial> <volts>` sets a level.
-- Per-unit two-point calibration, DMM at the Output BNC (`data/cgr_dc_cal.json`, 19 Nov):
+- Per-unit two-point calibration, DMM at the Output BNC (`data/cgr_dc_cal.json`, 19 Nov; since 3 Dec `instruments/cgr_dc_cal.json`):
 
 | Unit | mV per code | 0 V at code | Check |
 |---|---|---|---|
@@ -303,7 +303,7 @@ shaped.
 | Plug-in procedure, limits | `COMPARATOR-PLUGIN-PROCEDURE.md` |
 | Drawings | `comparator_test_wiring.svg`, `comparator_grounding.svg`, `comparator_hysteresis.svg`, `comparator_output_hookup.svg` |
 | Photos (19 Nov) | `photos_cmp_sofia/` |
-| Level control and guard | `cgr_guard.py`, `cgr_dc.py`, `data/cgr_dc_cal.json` |
+| Level control and guard | `cgr_dc.py`; guard and calibration in `instruments/` (`cgr_guard.py`, `cgr_dc_cal.json`, CGR-201 driver `cgr201_termios.py`) |
 | Sweep, checks, snapshots | `cmp_sweep.py`, `cmp_points.py`, `cmp_snapshot.py`, `scope_read.py`, `scope_preset.py` |
 | Plots | `plot_cmp_sweep.py`, `plot_cmp_compare.py`, `plot_cmp_time.py`, `plot_cmp_repeats.py`, `plot_cmp_overlay.py`, `plot_cmp_states.py` → `data/cmp_*.png` |
 | Data | `data/cmp_sweep_2026111*_*.csv`, `data/cmp_sweep_20261123_*.csv`, `data/cmp_sweep_*.log`, `data/cmp_waveforms_20261119.csv`, `data/cmp_snapshots_20261123*.csv`, `data/cmp_states_20261123_*.csv`, `data/cmp_points_20261123.csv` |

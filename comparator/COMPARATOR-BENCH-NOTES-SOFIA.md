@@ -1,5 +1,7 @@
 # Comparator bench notes (Sofia's session)
 
+> **Files moved on 3 Dec 2026** (entries below keep the names used at the time): the CGR-201 driver, `cgr_guard.py`, `wbsg1.py` and the calibration `cgr_dc_cal.json` are now in `instruments/` (one copy for all scripts; it was `comparator/data/cgr_dc_cal.json`). The 30 Nov script `test_c_30nov/cmp_cgr.py` is now `test_c_30nov/cmp_cgr_only.py`, because Emmy's `comparator/cmp_cgr.py` is a different program.
+
 ## 18 Nov 2026: which CGR-201 drives which input
 
 Two CGR-201 units will be on the Mac. Tell them apart by USB serial number;

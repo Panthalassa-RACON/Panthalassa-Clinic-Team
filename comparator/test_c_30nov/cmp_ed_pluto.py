@@ -29,6 +29,8 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "instruments"))  # cgr_guard, cgr201_termios, wbsg1
+DATA = os.path.join(HERE, "..", "data")  # comparator/data: all comparator data, Test B and Test C
 import numpy as np  # noqa: E402
 
 import cgr_guard  # noqa: E402
@@ -108,13 +110,13 @@ class PRun:
     def __init__(self, a, name):
         self.a = a
         self.base = a.base
-        self.out = os.path.join(HERE, "data", f"cmp_ed_pluto_{name}_{datetime.now():%Y%m%d_%H%M%S}.csv")
+        self.out = os.path.join(DATA, f"cmp_ed_pluto_{name}_{datetime.now():%Y%m%d_%H%M%S}.csv")
         self.rows, self.raw, self.tb = [], {}, 8
         if a.dry:
             self.src = FakeSource(1.1e9, fs=a.fs, amp=a.amp, max_on_s=a.max_on)
             self.rd = FakeCGR(self.src, a.base or 2789)
         else:
-            from cmp_cgr import SER_RD, open_unit
+            from cmp_cgr_only import SER_RD, open_unit
             self.ser = SER_RD
             self.src = pluto_guard.PlutoSource(1.1e9, fs=a.fs, amp=a.amp, max_on_s=a.max_on)
             self.rd = open_unit(SER_RD)
@@ -137,14 +139,14 @@ class PRun:
     def capture(self):
         if self.a.dry:
             return self.rd.grab()
-        from cmp_cgr import grab
+        from cmp_cgr_only import grab
         return grab(self.rd, 1)
 
     def mv(self, code):
         return (code - self.base) * MV_PER_CODE_RD
 
     def measure(self, section, n=1, **info):
-        from cmp_cgr import summarize, state, fmt
+        from cmp_cgr_only import summarize, state, fmt
         out = []
         for w in range(n):
             A, B, clip = self.capture()
@@ -164,7 +166,7 @@ class PRun:
 
     def comparator_ok(self):
         """Powered ADCMP604 and LOW with no RF. Refuses RF otherwise."""
-        from cmp_cgr import summarize, fmt
+        from cmp_cgr_only import summarize, fmt
         r = summarize(*self.capture()[:2])
         print("  comparator, RF off:", fmt(r))
         if not (1.05 <= r["out_cm"] <= 1.45 and abs(r["out_diff"]) > 0.2):
@@ -202,7 +204,7 @@ class PRun:
 
     def find_flip(self, lo, hi, **info):
         """CW on: bisection on IN- code for where frac_high crosses 0.5 (IN- ~ VENV during the tone)."""
-        from cmp_cgr import summarize
+        from cmp_cgr_only import summarize
         self.set_in_m(lo)
         time.sleep(0.2)
         if summarize(*self.capture()[:2])["frac_high"] < 0.5:
@@ -217,7 +219,7 @@ class PRun:
         return (lo + hi) / 2
 
     def close(self):
-        from cmp_cgr import write_csv
+        from cmp_cgr_only import write_csv
         try:
             self.src.close()
             print("SAFE: Pluto at minimum, no samples.")
@@ -246,7 +248,7 @@ def t_precheck(R):
 
 
 def t_baseline(R):
-    from cmp_cgr import summarize, state, fmt
+    from cmp_cgr_only import summarize, state, fmt
     a = R.a
     R.set_in_m(a.start)
     time.sleep(0.5)

@@ -6,7 +6,7 @@
     python3 cgr_dc.py C2BKNPC --limits        # show the allowed code range
 
 Every level goes through cgr_guard.py: only DC, only 0.10 to 3.00 V by the unit's
-own DMM calibration (data/cgr_dc_cal.json). A unit without a calibration is refused.
+own DMM calibration (instruments/cgr_dc_cal.json). A unit without a calibration is refused.
 Read the output with the DMM before it touches the board.
 """
 
@@ -15,9 +15,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "envelope_detector"))  # ed_sweep.CGR201
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instruments"))  # cgr_guard, cgr201_termios
 import cgr_guard  # noqa: E402
-from ed_sweep import CGR201  # noqa: E402  (termios serial, RTS/CTS)
+from cgr201_termios import CGR201  # noqa: E402  (termios serial, RTS/CTS)
 
 
 def main():

@@ -5,9 +5,9 @@ Results appended to data/cmp_points_20261123.csv. IN+ is returned to code 2750 a
 import csv, os, sys, time
 from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "envelope_detector"))  # ed_sweep.CGR201
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "instruments"))  # cgr_guard, cgr201_termios
 import cgr_guard, cmp_sweep
-from ed_sweep import CGR201
+from cgr201_termios import CGR201
 
 label = sys.argv[1] if len(sys.argv) > 1 else "run"
 REF = {2750: (3.2, -394), 2796: (42.3, -393), 2807: (102.5, -81), 2812: (112.9, -23), 2821: (110.2, 83)}

@@ -18,11 +18,11 @@ Wiring drawing: `comparator_test_wiring.svg`. Datasheet: ADCMP604/605 Rev. C
 | DMM | — | J2–J4 reads IN+ − IN−; J4 to ground reads IN− | attach to read, then remove from J2 |
 | Ground link | — | AGND to CGND/VEE | short wire (test points TP15–TP13) |
 
-CGR-201 calibration per unit: `data/cgr_dc_cal.json` (19 Nov, DMM).
+CGR-201 calibration per unit: `instruments/cgr_dc_cal.json` (19 Nov, DMM).
 Set an output with `python3 cgr_dc.py <serial> <volts>`.
 
 **Never-negative rule:** every level our scripts send goes through
-`cgr_guard.py`. It only sends DC (no waveforms), only 0.10–3.00 V by that unit's
+`instruments/cgr_guard.py`. It only sends DC (no waveforms), only 0.10–3.00 V by that unit's
 own calibration, and refuses a unit with no calibration. Allowed codes:
 C2BKNPC 2280–3739, C2BJ0VL 2215–3767. Do **not** drive these units with Emmy's
 `cmp_cgr.py` or the CircuitGear app: neither uses this guard or these

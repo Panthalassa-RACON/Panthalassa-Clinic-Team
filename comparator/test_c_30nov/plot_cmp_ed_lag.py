@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, "data")
+D = os.path.join(HERE, "..", "data")  # comparator/data
 key = sys.argv[1] if len(sys.argv) > 1 else "R_rate_29"
 rate = float(sys.argv[2]) if len(sys.argv) > 2 else 200e3
 DT = 25e-9  # timebase 0
