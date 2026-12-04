@@ -24,14 +24,19 @@ STATUS = item("icepi-status", "Status, methods and open issues (4 Dec 2026)", ul
     "<code>pd_opamp_fpga_adc/fpga/build.sh</code>), then the board is detached back to Windows and read from Python. "
     "Every scope reading is zoomed to the finest V/div that holds the level (<code>scope_zoom.py</code>).",
     "<b>Known:</b> DAC to ADC is linear to quantization. The ADC in volts: code = 126.54 + 25.26 V, within 0.44 code of a line and 0.4 code of Jason&rsquo;s fit "
-    "(126.7 + 25.35 V) over &minus;2.5 to +2.5 V. Through the OPA2356 stage one code is 2.07 mV at the detector.",
-    "<b>Open:</b> DAC code &rarr; volts at DC (running 4 Dec); DAC settling into the VCO&rsquo;s tuning input.",
+    "(126.7 + 25.35 V) over &minus;2.5 to +2.5 V. Through the OPA2356 stage one code is 2.07 mV at the detector. "
+    "The DAC: 30.71 mV per code from &minus;3.918 V (code 0) to +3.909 V (code 255); where the scope reads cleanly (codes 92&ndash;163) it is within 0.11 code "
+    "of a line and its steps are equal to 0.03 code rms.",
+    "<b>Open:</b> the DAC&rsquo;s linearity outside codes 92&ndash;163 needs a meter (the scope&rsquo;s own errors there are &plusmn;15 mV); "
+    "DAC settling into the VCO&rsquo;s tuning input.",
     "<b>Pitfalls:</b> (1) On this laptop the FTDI ports (Icepi COM7, CGR-201 COM8) work for one program after a USB replug; "
     "the next program&rsquo;s first write can hang inside Windows. Attaching the board to WSL and detaching it resets the port. "
     "NoMachine&rsquo;s USB filter driver (nxusbf) on every USB device is a suspect, not tested. "
     "(2) About one 16384-byte record in 8 comes back short at 1 Mbaud (no flow control): retry it. "
     "(3) Unplugging the board loses the loaded design. (4) The scope cannot read a waveform that swings far past a zoomed window: "
-    "overdriven by about 30 divisions, its input took about 80 &micro;s to recover, so the DAC is read one held code at a time."]), open_=True)
+    "overdriven by about 30 divisions, its input took about 80 &micro;s to recover, so the DAC is read one held code at a time. "
+    "(5) The SDS1104X-E&rsquo;s DC reading moves with its range and offset: one held level read about 12 mV lower at 0.2 V/div than at 0.02&ndash;0.1 V/div, "
+    "and beyond about 1.2 V of offset equal DAC steps read as alternating 25 and 37 mV. Compare levels on one range at small offset, or use a meter."]), open_=True)
 
 RESULTS = "".join([
     item("icepi-loopback", "DAC cabled to ADC: transfer and step response (4 Dec)",
@@ -44,9 +49,32 @@ RESULTS = "".join([
              "Data: <code>claude/pd_opamp_fpga_adc/raw_data/20261204_icepi_dac_to_adc_loopback/</code> on the clinic computer."]), open_=True),
     item("icepi-dac-dc", "DAC code to output voltage, each code held (4 Dec)",
          figure(DAC, "Icepi Zero DAC output voltage against code, deviation from the line, step size error, ADC calibrated through the DAC, setup"),
-         ul(["Our design <code>pd_opamp_fpga_adc/fpga/dac_dc.sv</code> holds the code sent over the serial port and echoes it; codes 0&ndash;255 up, then down.",
-             "DAC OUT &rarr; SMA-BNC cable &rarr; SDS1104X-E CH3 (1 M&Omega;), read zoomed to each level. Scripts: <code>capture_icepi_dac_dc.py</code>, <code>plot_icepi_dac_dc.py</code>.",
-             "First try, reading <code>loopback.sv</code>&rsquo;s running staircase in zoomed windows, failed: the overdriven scope input recovered too slowly (pitfall 4). No data kept."])),
+         table(["Quantity", "Measured"],
+               [["Slope", "30.71 mV per code (codes 92&ndash;163 alone: 30.80)"], ["Code 0, code 255", "&minus;3.918 V, +3.909 V"],
+                ["Deviation from the line, codes 92&ndash;163", "3.3 mV (0.11 code)"],
+                ["Deviation from the line, all codes", "15.1 mV (0.49 code), set by the scope&rsquo;s range and offset (pitfall 5)"],
+                ["Step size error, codes 92&ndash;163", "0.03 code rms, worst 0.12"], ["Same code, up pass minus down pass (0 to 7 min apart)", "0.67 mV rms (codes 92&ndash;163); 3.1 mV rms all"],
+                ["Noise on a held level (scope included)", "0.77 mV rms at 0.02 V/div"],
+                ["ADC through the DAC (loopback codes against these volts)", "125.99 + 25.30 &times; V (through the stage: 126.54 + 25.26 &times; V)"]]),
+         h("Scope check on held codes"),
+         table(["DAC code", "0.02 V/div", "0.05 V/div", "0.1 V/div", "0.2 V/div"],
+               [["128", "+16.8 mV", "+17.3 mV", "+19.3 mV", "+11.2 mV"], ["192", "+1.9859 V", "+1.9864 V", "+1.9868 V", "+1.9741 V"],
+                ["193", "&ndash;", "&ndash;", "&ndash;", "+2.0050 V"]]),
+         ul(["Our design <code>pd_opamp_fpga_adc/fpga/dac_dc.sv</code> holds the code sent over the serial port and echoes it; codes 0&ndash;255 up, then down, 512 points in 7 min. "
+             "Each code: one 28 ms frame (2 ms/div, 70k points) aimed at the level expected from the previous code, at 0.02 V/div with the offset at minus the level, "
+             "or 0.2 V/div where the level is beyond the &plusmn;2 V the offset reaches at 0.02 V/div (shaded on the plot).",
+             "DAC OUT &rarr; SMA-BNC cable &rarr; SDS1104X-E CH3 (1 M&Omega;, DC). Scripts: <code>capture_icepi_dac_dc.py</code>, <code>plot_icepi_dac_dc.py</code>; "
+             "run row in <code>stage_runs.ICEPI_DAC_RUNS</code>.",
+             "The jump at code 192&rarr;193 is the scope changing range, not the DAC: holding code 192, the 0.2 V/div reading sits about 12 mV below the three fine ranges, "
+             "and 192&rarr;193 read on one range is 30.9 mV (1.01 code). The 25/37 mV alternation beyond about 1.2 V of offset is the scope&rsquo;s offset "
+             "(it starts and stops with the offset, not at DAC bit changes); its exact cause in the scope is a guess, not measured. "
+             "Check: <code>check_scope_vdiv_dac_held.py</code>, codes 0, 63, 128, 192, 193, 255, each read twice at every range that reaches it.",
+             "The ADC fits through the DAC and through the stage agree to 0.14% in slope and 0.55 code (22 mV) in offset, which is within the scope differences above.",
+             "Data: <code>claude/pd_opamp_fpga_adc/raw_data/20261204_icepi_dac_dc_codes_scope_ch3/</code> and <code>.../20261204_icepi_dac_held_scope_vdiv_check_ch3/</code> "
+             "on the clinic computer (points.csv, README, SHA256SUMS).",
+             "Failed and stopped tries: reading <code>loopback.sv</code>&rsquo;s running staircase in zoomed windows failed, the overdriven scope input recovered too slowly "
+             "(pitfall 4), no data kept. A first held-code run that zoomed in from a coarse frame took 8 s per code and was stopped after 51 codes "
+             "(<code>raw_data/20261204_icepi_dac_dc_codes_scope_ch3_first_try_slow_stopped/</code>)."]), open_=True),
     item("icepi-adc-stage", "ADC in volts, read through the OPA2356 stage (4 Dec)",
          figure(ADC, "CGR-201 into the OPA2356 stage, stage output into the Icepi Zero ADC and scope CH1: transfer, ADC code against input, ADC calibration, setup"),
          table(["Quantity", "Measured", "Reference"],
@@ -70,6 +98,6 @@ ICEPI = part_tab(
     ul(["ADC code linear in volts, as Jason&rsquo;s fit; DAC volts linear in code.", "DAC and ADC both settle within a few 25 MS/s samples."]),
     steps_table([
         ["A", "DAC to ADC loopback", "DAC OUT &rarr; SMA cable &rarr; ADC IN", "cable the two SMAs", "loopback.sv: staircase, square wave, pseudo-random", "linear; fast step", "done 4 Dec"],
-        ["B", "DAC code to volts", "DAC OUT &rarr; SMA-BNC &rarr; scope CH3", "move the cable to CH3", "dac_dc.sv: hold codes 0&ndash;255 up and down; zoomed scope reading", "linear, about 31 mV per code", "next"],
+        ["B", "DAC code to volts", "DAC OUT &rarr; SMA-BNC &rarr; scope CH3", "move the cable to CH3", "dac_dc.sv: hold codes 0&ndash;255 up and down; zoomed scope reading", "linear, about 31 mV per code", "done 4 Dec"],
         ["C", "ADC volts to code", "stage output &rarr; ADC IN and CH1", "Pomona clips at the CH1 point", "capture.sv during the CGR-201 stage sweep", "Jason&rsquo;s fit", "done 4 Dec"]]),
     RESULTS, top=STATUS)

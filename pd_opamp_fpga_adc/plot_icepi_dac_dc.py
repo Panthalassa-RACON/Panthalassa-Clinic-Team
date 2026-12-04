@@ -15,6 +15,7 @@ import wiring  # noqa: E402
 DIRS = (("up", "#1f4e9c", "Codes up"), ("down", "#d1495b", "Codes down"))
 BOX = dict(ha="right", va="bottom", fontsize=10, linespacing=1.5, bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="0.75"))
 LOOP = RAW / ICEPI_RUNS[0]["tag"] / "records.npz"
+CLEAN = 1.1   # V: under this scope offset the steps read smoothly; beyond it they alternate ~25/37 mV (scope offset, 4 Dec)
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.titleweight": "bold", "axes.titlesize": 12,
                      "axes.titlelocation": "left", "legend.frameon": False})
 
@@ -28,6 +29,13 @@ for run in ICEPI_DAC_RUNS:
     lsb = m * 1e3                                                        # mV per code
     vk = np.array([v[k == j].mean() for j in range(256)])                # up and down averaged, per code
     inl, dnl = (v - m * k - b) * 1e3, np.diff(vk) * 1e3 / lsb - 1
+    wide = np.bincount(k, d["scope_vdiv"] > 0.1, 256) > 0                # codes the scope read at 0.2 V/div (offset beyond its +-2 V)
+    n = [np.bincount(k[d["direction"] == w], minlength=256) for w, *_ in DIRS]
+    vud = [np.bincount(k[d["direction"] == w], v[d["direction"] == w], 256) / np.maximum(q, 1) for (w, *_), q in zip(DIRS, n)]
+    ud = (vud[0] - vud[1])[(n[0] > 0) & (n[1] > 0)] * 1e3                # same code, up pass minus down pass
+    z = np.where(np.abs(vk) < CLEAN)[0]                                  # codes read with the scope's offset under CLEAN
+    zi = (vk[z] - np.polyval(np.polyfit(z, vk[z], 1), z)) * 1e3 / lsb    # their deviation from their own line, codes
+    zs = dnl[np.isin(np.arange(1, 256), z) & np.isin(np.arange(255), z)]
 
     fig = plt.figure(figsize=(11, 13.5))
     gs = fig.add_gridspec(4, 1, height_ratios=[4.0, 2.2, 2.9, 1.0], hspace=0.42, top=0.895, bottom=0.04, left=0.1, right=0.89)
@@ -40,15 +48,23 @@ for run in ICEPI_DAC_RUNS:
     ax[0].set(xlabel="DAC code", ylabel="DAC output voltage (V)", xlim=(-5, 260), title="(a) Transfer: DAC code to output voltage")
     ax[0].text(0.985, 0.04, f"Slope  {lsb:.2f} mV per code\nCode 0  {vk[0]:+.3f} V,  code 255  {vk[-1]:+.3f} V\n"
                f"Max deviation  {np.abs(inl).max():.1f} mV  ({np.abs(inl).max() / lsb:.2f} code)\n"
+               f"Up − down  {np.sqrt(np.mean(ud ** 2)):.1f} mV rms\n"
                f"Noise  {np.median(d['sd_v']) * 1e3:.1f} mV rms (median)", transform=ax[0].transAxes, **BOX)
     ax[0].legend(loc="upper left")
+    for a_ in ax[1:3]:
+        a_.fill_between(np.arange(256), 0, 1, where=wide, step="mid", transform=a_.get_xaxis_transform(), color="0.9", lw=0,
+                        label="Scope at 0.2 V/div")
     ax[1].axhline(0, color="k", lw=0.8)
     ax[1].set(xlabel="DAC code", ylabel="Deviation (mV)", xlim=(-5, 260), title="(b) Deviation from the linear fit")
     ax[1].secondary_yaxis("right", functions=(lambda y: y / lsb, lambda c: c * lsb)).set_ylabel("DAC codes")
-    ax[1].legend(loc="lower left", ncol=2)
+    ax[1].legend(loc="lower right", bbox_to_anchor=(1, 1.0), ncol=3, fontsize=9.5)
+    ax[1].text(0.015, 0.95, f"Codes {z[0]}–{z[-1]} (scope offset < {CLEAN} V):\nwithin {np.abs(zi).max():.2f} code of their own line",
+               transform=ax[1].transAxes, **(BOX | dict(ha="left", va="top", fontsize=9.5)))
     ax[2].plot(np.arange(1, 256), dnl, "o", ms=2.5, color="#1f4e9c")
     ax[2].axhline(0, color="k", lw=0.8)
-    ax[2].set(xlabel="DAC code", ylabel="Step error (codes)", xlim=(-5, 260), title=f"(c) Step size error (worst {np.abs(dnl).max():.2f})")
+    ax[2].set(xlabel="DAC code", ylabel="Step error (codes)", xlim=(-5, 260), title="(c) Step size error")
+    ax[2].text(0.03, 0.04, f"Codes {z[0]}–{z[-1]}:  {np.sqrt(np.mean(zs ** 2)):.2f} code rms", transform=ax[2].transAxes,
+               **(BOX | dict(ha="left", fontsize=9.5)))
     if LOOP.exists():
         R = np.load(LOOP)
         a = R["r"].reshape(len(R["r"]), 256, 64)[:, :, 16:].astype(float).mean(axis=(0, 2))   # loopback ADC code per DAC code
