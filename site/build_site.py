@@ -15,6 +15,7 @@ import content_radar as CRA
 import content_racon as CRC
 import human_notes as HN
 import content_env as CE
+import content_icepi as CIZ
 
 HERE = Path(__file__).resolve().parent
 P = HERE / "parts"
@@ -259,7 +260,7 @@ def lut_tab():
 
 
 TABS = [("tab-schem", "Schematic"), ("tab-plots", "All plots"), ("tab-parts", "Part info"), ("tab-pcb", "PCB notes (draft)"), ("tab-limiter", "Limiter"), ("tab-lna", "LNA"), ("tab-rxmixer", "RX mixer"), ("tab-ifamp", "IF amp"), ("tab-lobuf", "LO buffer"), ("tab-filter", "Image filter"),
-        ("tab-splitter", "Splitter"), ("tab-mixer", "Phase detector"), ("tab-env", "Envelope detector"), ("tab-comp", "Comparator"), ("tab-vco", "VCO"), ("tab-pluto", "Pluto"), ("tab-radar", "Radar"), ("tab-racon", "Racon"), ("tab-vna", "VNA"), ("tab-gear", "Test gear"), ("tab-lut", "Look up tables"),
+        ("tab-splitter", "Splitter"), ("tab-mixer", "Phase detector"), ("tab-env", "Envelope detector"), ("tab-comp", "Comparator"), ("tab-vco", "VCO"), ("tab-icepi", "Icepi Zero"), ("tab-pluto", "Pluto"), ("tab-radar", "Radar"), ("tab-racon", "Racon"), ("tab-vna", "VNA"), ("tab-gear", "Test gear"), ("tab-lut", "Look up tables"),
         ("tab-tests", "Tests to run"), ("tab-errors", "Errors"), ("tab-code", "Code library"), ("tab-files", "File locations"), ("tab-review", "Review notes")]
 
 HEAD = """<title>JACON Engineering Notes</title>
@@ -469,7 +470,7 @@ def main(backup=None):
              + f'<div class="schematic" id="schem" data-mode="specs">{schematic()}</div>' + status_section()[1])
     panels = {"tab-schem": schem, "tab-parts": C.PARTINFO.replace("@@RX_LEVELS@@", CP.RX_LEVELS), "tab-limiter": CP.LIMITER, "tab-lna": CP.LNA, "tab-rxmixer": CP.RXMIXER,
               "tab-ifamp": CP.IFAMP, "tab-lobuf": CM.LOBUF, "tab-filter": CM.FILTER, "tab-vco": CP.VCO, "tab-splitter": CP.SPLITTER, "tab-mixer": CP.PHASEDET, "tab-env": CE.ENV, "tab-comp": CE.COMP,
-              "tab-pluto": CPL.PLUTO, "tab-radar": CRA.RADAR, "tab-racon": CRC.RACON, "tab-vna": vna_tab(), "tab-gear": C.GEAR, "tab-lut": lut_tab(), "tab-tests": C.TESTS, "tab-errors": C.ERRORS, "tab-review": REVIEW + HN.HOWTO}
+              "tab-icepi": CIZ.ICEPI, "tab-pluto": CPL.PLUTO, "tab-radar": CRA.RADAR, "tab-racon": CRC.RACON, "tab-vna": vna_tab(), "tab-gear": C.GEAR, "tab-lut": lut_tab(), "tab-tests": C.TESTS, "tab-errors": C.ERRORS, "tab-review": REVIEW + HN.HOWTO}
     import json as _json
     import datetime as _dt
     shared = _json.loads((HERE / "stars.json").read_text(encoding="utf-8")) if (HERE / "stars.json").exists() else []

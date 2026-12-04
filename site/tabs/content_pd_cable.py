@@ -316,7 +316,7 @@ PD_AMP = item(
 )
 
 PD_STATUS = item(
-    "pd-status", "Status, methods and open issues (read this first when coming back to the phase detector; updated 19 Nov)",
+    "pd-status", "Status, methods and open issues (read this first when coming back to the phase detector; updated 19 Nov, op-amp stage 4 Dec)",
     h("Goal"),
     p("One detector voltage per frequency over about 200 MHz, read to &plusmn;1&ndash;2 MHz after op-amp scaling into an FPGA ADC, "
       "whatever the received power. The amplifiers are meant to rail, so every input level should land on the same curve. Absolute frequency does not matter (the PLL shifts it). Requirement (Sorin, 19 Nov): a continuous 200 MHz stretch read to &plusmn;2 MHz (total width &le;4 MHz) with the power unknown, measured as in the frequency uncertainty item."),
@@ -348,7 +348,8 @@ PD_STATUS = item(
         "The fixed part is not in the arm cables: with the same B and D, 10 dB pads at the mixer ports move it from 2.28 to 1.65 ns. It depends on the reflections at the mixer ports.",
         "Very short arm cables (sc, 18 Nov) gave 2.76&ndash;2.79 ns, the same as cable E; their lengths were not recorded, so that run cannot be placed on the line."]),
     h("What is known"),
-    ul(["The curve is dominated by a single ~2.3&ndash;2.8 ns delay (one cycle per ~360&ndash;440 MHz), not the 0.07&ndash;0.51 ns the arm differences give (table above).",
+    ul(["Op-amp stage (OPA2356, 4 Dec, CGR-201 DC sweep): gain 19.06 V/V, linear for &minus;97 to +167 mV in, within 0.9 ADC code of a straight line; the detector&rsquo;s &minus;62 to +120 mV fits with margin. Details in the op-amp stage section below.",
+"The curve is dominated by a single ~2.3&ndash;2.8 ns delay (one cycle per ~360&ndash;440 MHz), not the 0.07&ndash;0.51 ns the arm differences give (table above).",
         "Not the long IF cable (15 Nov), not the Pluto's own level ripple (16 Nov), not the IF termination.",
         "SM200B probe of each arm between the splitter and the mixer (18 Nov, 29 dB pads, one mixer port driven, the other terminated): the RF arm with the mixer on it shows 1.9&ndash;2.0 dB rms ripple whose strongest delay is 2.72 ns, the detector's delay. "
         "With the mixer removed (cable D into an ANNE-50L+) the ripple drops to 0.6&ndash;0.8 dB and the 2.7 ns term is gone; with a 10 dB pad at the mixer RF port (19 dB pads to the SM200B) it is 0.56&ndash;0.76 dB with no clear delay. "
@@ -359,7 +360,8 @@ PD_STATUS = item(
         "&minus;50 and &minus;57 dBm agree within about 2 mV; &minus;36 dBm departs on the shoulders (deepest compression; supply current rises to 0.39 A).",
         "Best so far: cable E, no pads, rising edge 1340&ndash;1480 MHz, about 80 MHz with error &le;2 MHz at &plusmn;0.5 mV (&minus;50/&minus;57 dBm). Pads give a smoother but 3&times; shallower curve."]),
     h("Open"),
-    ul(["Night 19&ndash;20 Nov (pad10hfp2, two P103s ahead): do the weak levels now land on the railed curve, and how far down? Where is the new railed edge? Is the +14.7 mV tone-off the chain saturating on its own noise or an oscillation (a spectrum of the chain output through pads would tell; SM200B &le;+10 dBm measured)?",
+    ul(["Op-amp stage: read it through the Icepi Zero ADC itself; find the 40 mV ground offset seen between the laptop-powered CGR-201 and the circuit (4 Dec).",
+        "Night 19&ndash;20 Nov (pad10hfp2, two P103s ahead): do the weak levels now land on the railed curve, and how far down? Where is the new railed edge? Is the +14.7 mV tone-off the chain saturating on its own noise or an oscillation (a spectrum of the chain output through pads would tell; SM200B &le;+10 dBm measured)?",
         "Questions for Sorin (19 Nov): the lookup is split wherever the median curve turns, and on the 1 MHz grid noise-level reversals cut it; should small reversals be ignored? Is &lsquo;within 1 dB of saturation&rsquo; the right railed criterion? Antenna heights (4 m and 2 m assumed)? Is the Pluto level the RX mixer output, and is the IF splitter for the envelope detector before or after the chain? What joins B to F? Which centre frequency should the linear part sit on?",
         "Cable C's length (about 12 cm) and the very short cables of the sc run were not measured; the cable velocity factor is unknown.",
         "Add a known length (e.g. 15 cm, about 0.75 ns) to one arm: if the fitted delay moves by exactly that, the 2.75 ns is a fixed offset inside the parts; if not, something else sets it.",

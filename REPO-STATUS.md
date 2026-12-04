@@ -11,7 +11,14 @@ it, a name. The rules that follow from these decisions are in `CLAUDE.md`.
 Add a line before changing a shared area (a folder used by others, a `site/tabs/` module, `instruments/`), and remove it when
 done: who, what, date.
 
-- (none)
+- Sorin (clinic Windows computer, with Claude), `pd_opamp_fpga_adc/`, 4 Dec 2026: OPA2356 stage bench test. Site: new
+  `site/tabs/content_pd_opamp.py`, and `site/tabs/content_parts.py` (Phase detector tab) and `content_pd_cable.py` (its status section).
+  Also a new top-level **Icepi Zero** tab (Sorin, 4 Dec): new `site/tabs/content_icepi.py`, and two lines in `site/build_site.py`
+  (`TABS` and `panels`). New FPGA design of ours, `pd_opamp_fpga_adc/fpga/dac_dc.sv`; Jason Gallicchio's repository is only read.
+  **Exception to the CGR-201 rule, decided by Sorin on 4 Dec (Sofia to be told):** for this stage only, the CGR-201 drives
+  the stage input directly at −0.35 to +0.40 V, because the phase detector output it stands in for swings −62 to +120 mV
+  (pad10hfp2, 1130–1330 MHz). Levels go through `pd_opamp_fpga_adc/cgr201_dc_windows.py` (DC only, per-unit calibration,
+  checked before every send). `instruments/cgr_guard.py` and its 0.10–3.00 V limits are unchanged for everyone else.
 
 ## Decisions, 3 Dec 2026 (Sofia and Sorin)
 

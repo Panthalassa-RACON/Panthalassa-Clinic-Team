@@ -1,0 +1,30 @@
+* opa2356_pd_to_icepi_adc_window: KiCad netlist -> LTspice
+R1 _PD_IN Netm_U1Amp_ 100
+R2 _PD_IN 0 1Meg
+C1 Netm_U1Amp_ 0 100p
+Rg Netm_U1Amm_ 0 1k
+Rf Netm_U1Amm_ Netm_RfmPad2_ 18k
+Rs Netm_RfmPad2_ _ADC_IN 47
+C2 p2V5 0 100n
+C3 0 m2V5 100n
+C4 p2V5 0 10u
+C5 0 m2V5 10u
+Ro p2V5 Netm_U1Amm_ 82k
+XU1A Netm_U1Amp_ Netm_U1Amm_ p2V5 m2V5 Netm_RfmPad2_ OPAMP
+XU1B 0 Netm_U1Bmm_ p2V5 m2V5 Netm_U1Bmm_ OPAMP
+VPD pd 0 0
+RPD pd _PD_IN 50
+RADC _ADC_IN 0 1Meg
+VP p2V5 0 2.5
+VN m2V5 0 -2.5
+.subckt OPAMP inp inn vp vn out
+B1 o 0 V=2.4*tanh(4.2e4*V(inp,inn))
+RO o out 1
+.ends
+.dc VPD -0.3 0.3 0.0005
+.meas DC v0 FIND V(_ADC_IN) AT 0
+.meas DC v1 FIND V(_ADC_IN) AT 0.1
+.meas DC gain PARAM (v1-v0)/0.1
+.meas DC lo WHEN V(_ADC_IN)=-2.25
+.meas DC hi WHEN V(_ADC_IN)=2.25
+.end

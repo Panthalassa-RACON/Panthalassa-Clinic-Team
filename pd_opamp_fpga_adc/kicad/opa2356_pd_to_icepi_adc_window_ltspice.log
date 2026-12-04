@@ -1,0 +1,22 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\pd_opamp_fpga_adc\kicad\opa2356_pd_to_icepi_adc_window_ltspice.cir
+Start Time: Thu Dec  3 14:30:26 2026
+solver = Normal
+Maximum thread count: 14
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+Total elapsed time: 0.054 seconds.
+
+Files loaded:
+C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\pd_opamp_fpga_adc\kicad\opa2356_pd_to_icepi_adc_window_ltspice.cir
+
+v0: V(_ADC_IN) =-0.548648178577 at 0
+v1: V(_ADC_IN) =1.37271249294 at 0.1
+gain: (v1-v0)/0.1=19.2136067152
+lo: V(_ADC_IN)=-2.25 AT -0.08856603375
+hi: V(_ADC_IN)=2.25 AT 0.145675493315
