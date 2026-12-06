@@ -20,6 +20,52 @@ ICEPI_DAC_RUNS = [dict(tag="20261204_icepi_dac_dc_codes_scope_ch3", day="4 Dec 2
                        wiring=["Icepi Zero (ECP5)\ndac_dc.sv", "AD9708 DAC OUT\n(right SMA)", "SMA–BNC cable", "SDS1104X-E CH3\n1 MΩ, DC"],
                        png="icepi_zero_dac_code_to_volts_dc_steps_sds1104x_ch3_4dec2026.png")]
 
+# VCO (Crystek CVCO55BE on a CEVAL-055 board) tuned straight from the Icepi Zero DAC: fpga/dac_vt.sv holds each code and never goes
+# below 144 (+0.50 V, the VCO's minimum); codes lo..hi up then down, `passes` times; the SSA3021X reads the tone. vcc: E3632A volts
+ICEPI_VCO_RUNS = [dict(tag="20261205_vco_vt_from_icepi_dac_ssa3021x", day="5 Dec 2026", serial="DP0525LR", lo=144, hi=255, passes=100, vcc=11.0,
+                       wiring=["Icepi Zero (ECP5)\ndac_vt.sv", "AD9708 DAC OUT\n(right SMA)", "SMA cable", "CVCO55BE Vt IN\n(CEVAL-055)",
+                               "VCO RF OUT", "SSA3021X\nRF IN"],
+                       png="vco_cvco55be_frequency_vs_icepi_dac_code_ssa3021x_5dec2026.png"),
+                  # Sorin, 5 Dec 23:15: rerun, 5 passes, in a pause of the phase detector sweep (fpga: the design loaded, dac_vt_capture.sv takes the same codes)
+                  dict(tag="20261205_vco_vt_from_icepi_dac_ssa3021x_rerun_5_passes", day="5 Dec 2026", serial="DP0525LR", lo=144, hi=255, passes=5, vcc=11.0,
+                       fpga="dac_vt_capture.sv",
+                       wiring=["Icepi Zero (ECP5)\ndac_vt_capture.sv", "AD9708 DAC OUT\n(right SMA)", "SMA cable", "CVCO55BE Vt IN\n(CEVAL-055)",
+                               "VCO RF OUT", "SSA3021X\nRF IN"],
+                       png="vco_cvco55be_frequency_vs_icepi_dac_code_ssa3021x_rerun_5_passes_5dec2026.png")]
+
+# Phase detector driven by the Pluto, read by the Icepi Zero ADC through the OPA2356 stage (fpga/dac_vt_capture.sv, DAC held at
+# code vt on the VCO). Every pass: tone off, then each Pluto level (dBm, by the Pluto table) over f0..f1 MHz in `step` (direction
+# alternating), ADC record of 16384 codes at 25 MS/s / 2^d per point; scope: (input ch, output ch) read as a cross-check
+ICEPI_PD_RUNS = [dict(tag="20261205_pd_pluto_levels_opa2356_icepi_adc", day="5 Dec 2026", serial="DP0525LR", f0=1080, f1=1380, step=1, d=6, vt=144,
+                      levels=(-36, -40, -45, -50, -54, -58, -63, -68, -72, -76, -81, -85, -89), passes=50, scope=(2, 1), rail=2.49,
+                      standby=("2026-12-05 15:39", "2026-12-05 18:16"),                  # laptop in standby, run frozen (Kernel-Power 506/507)
+                      wiring=["Pluto TX", "2 x ZX60-P103LN+ 5.00 V\n4 x ZX60-P162LN+ 4.00 V", "ZFRSC-42-S+\nB + F | H, 10 dB pads",
+                              "ZX05-30W-S+ IF\nscope CH2", "OPA2356 stage\n±2.49 V, scope CH1", "Icepi Zero ADC\ndac_vt_capture.sv"],
+                      png="pd_pluto_levels_1080_1380mhz_opa2356_icepi_adc_codes_5dec2026.png")]
+
+# Extra tests on the same chain (Sorin, 6 Dec 11:06: "whatever data and testing you find valuable"). Each block: d (25 MS/s / 2^d), reps
+# (records per point), points (Pluto dBm or "off", MHz); "off" at f: the tone is set at f, then switched off, so the Pluto LO stays at f - 1 MHz
+F4 = (1130, 1180, 1230, 1280)
+ICEPI_PD_BLOCK_RUNS = [dict(tag="20261206_pd_pluto_icepi_adc_noise_ripple_level_freq_fine", day="6 Dec 2026", serial="DP0525LR", vt=144,
+                            blocks=[dict(name="full_rate", d=0, reps=20, points=[("off", 1230)] + [(L, f) for L in (-45, -68) for f in F4]),
+                                    dict(name="ripple_vs_lo", d=0, reps=5, points=[("off", f) for f in range(1080, 1381, 50)]),
+                                    dict(name="long", d=10, reps=10, points=[("off", 1230), (-45, 1230), (-45, 1180)]),
+                                    dict(name="level_fine", d=6, reps=3, points=[(L, f) for L in range(-58, -81, -1) for f in F4 + (1330,)]),
+                                    dict(name="freq_fine", d=6, reps=3, points=[(-45, round(1200 + 0.1 * i, 1)) for i in range(101)])],
+                            wiring=ICEPI_PD_RUNS[0]["wiring"],
+                            png="pd_pluto_icepi_adc_noise_spectrum_averaging_ripple_level_and_freq_fine_steps_6dec2026.png")]
+
+# Where the 1.178 / 1.250 MHz lines on the ADC enter (6 Dec blocks: fixed, whatever the Pluto LO, tone or level): at each point
+# (Pluto dBm or "off", MHz) `reps` times one scope acquisition of the stage input and output (ch: (input, output), x10 probes,
+# tdiv s/div, each zoomed onto its ripple) and then one ADC record at 25 MS/s; gain: the stage's measured gain (4 Dec CGR-201 sweep);
+# night: the ICEPI_PD_RUNS row whose tone-off records track the line's frequency through the night
+ICEPI_PD_RIPPLE_RUNS = [dict(tag="20261206_pd_ripple_stage_input_output_scope_and_icepi_adc", day="6 Dec 2026", serial="DP0525LR", vt=144,
+                             night="20261205_pd_pluto_levels_opa2356_icepi_adc",
+                             ch=(2, 1), tdiv=20e-6, reps=5, gain=19.06, points=[("off", 1230), (-45, 1230), (-45, 1180)],
+                             wiring=["Pluto TX", "2 x ZX60-P103LN+ 5.00 V\n4 x ZX60-P162LN+ 4.00 V", "ZFRSC-42-S+\nB + F | H, 10 dB pads",
+                                     "ZX05-30W-S+ IF\nscope CH2 (×10)", "OPA2356 stage\n±2.49 V, scope CH1 (×10)", "Icepi Zero ADC\n25 MS/s"],
+                             png="pd_ripple_spectrum_stage_input_output_sds1104x_and_icepi_adc_6dec2026.png")]
+
 # lo, hi: CGR volts (calibrated) swept up then down in steps of `step` codes; rail: measured supply (offset = -rail Rf/Ro)
 RUNS = [dict(tag="20261204_opa2356_transfer_cgr201", day="4 Dec 2026", lo=-0.30, hi=0.35, step=2, ch_in=2, ch_out=1, probe=10, rail=2.55,
              wiring=BENCH_CGR, desc="CGR-201 straight into the stage input (Pluto unplugged), DC steps up then down",
