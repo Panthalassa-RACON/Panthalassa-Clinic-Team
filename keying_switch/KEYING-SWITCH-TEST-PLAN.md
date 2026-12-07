@@ -116,4 +116,16 @@ After M0–M3 pass, the chain step is K8 below.
   from the 5 V rail. Whatever is shared, VDD must be up before CTRL and RF and go down after them.
 - **What drives CTRL in the chain:** the FPGA's 3.3 V GPIO through a divider (or a 2.5 V bank).
 - **Comparator → FPGA:** the drawing has the ADCMP600 (CMOS output, straight into an FPGA pin); the bench part is the
-  ADCMP604 (LVDS), which needs an LVDS receiver or an ECP5 LVDS input *(unverified on the Icepi Zero's 3.3 V header bank)*.
+  ADCMP604 (LVDS). Checked on paper 7 Dec 2026 (Sofia, with Claude); **not yet tried in a build or on the bench**:
+  - The Icepi Zero can take the LVDS pair directly, no receiver chip: **header pin 5 (ECP5 ball R2) = OUT+, header pin 3
+    (ball T2) = OUT−**. They are a true C/D pair on the left side (bank 6; prjtrellis database, pad PL38C/D). R2 is the
+    "true" (positive) pad, so the constraint goes on R2, for example `IO_TYPE=LVDS DIFFRESISTOR=100`.
+  - Lattice FPGA-TN-02032 rev 1.3: LVDS inputs work on A/B and C/D pairs of the left and right sides; "all differential
+    and referenced inputs are supported independent of VCCIO" (so the 3.3 V header bank is fine); on-chip 100 Ω
+    differential termination is available on all left/right pairs, on/off.
+  - Pins 3 and 5 are not used by the ADC/DAC adapter or by any `.lpf` in Jason Gallicchio's repo or Sorin's
+    `pd_opamp_fpga_adc/fpga/` builds. Second free true pair: pins 27/36 (G3/H3), but G3 is also named `pi_led` in the
+    Icepi Zero pin file.
+  - To check: that nextpnr accepts `DIFFRESISTOR=100` on R2/T2 (a one-line test build; else one 100 Ω across pins 3–5),
+    and the ECP5 datasheet's LVDS input common-mode range against the ADCMP604's ~1.2 V. Wiring: two short wires side by
+    side from J7/J8 plus a ground wire.
