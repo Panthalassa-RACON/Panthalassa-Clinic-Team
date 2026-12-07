@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="900" viewBox="0 0 960 900" font-family="Helvetica, Arial, sans-serif">
+<title>M2: off-state isolation, Pluto → switch → SSA3021X</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+<rect width="960" height="900" fill="#FFFFFF"/>
+<text x="30" y="34" font-size="19" font-weight="bold" fill="#222222">M2: off-state isolation, Pluto → switch → SSA3021X</text>
+<text x="30" y="56" font-size="12.5" fill="#5F5E5A">Keying switch minimum test (KEYING-SWITCH-TEST-PLAN.md). Sofia, 6 Dec 2026. Not run yet.</text>
+<rect x="360" y="70" width="240" height="50" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="480.0" y="92" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">Laptop</text>
+<text x="480.0" y="111" font-size="11" text-anchor="middle" font-weight="normal" fill="#222222">pluto_guard.py, instruments/ssa3021x.py</text>
+<polyline points="480,120 480,136 215,136 215,215" fill="none" stroke="#8A8880" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="480,120 480,136 810,136 810,215" fill="none" stroke="#8A8880" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="30" y="200" font-size="14" text-anchor="start" font-weight="bold" fill="#222222">Step 1: reference</text>
+<rect x="40" y="215" width="200" height="90" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="140.0" y="237" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">ADALM-Pluto (TX)</text>
+<text x="140.0" y="256" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222222">1.1 GHz CW, setting −5 dB or lower</text>
+<text x="140.0" y="272.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(≈ +3 dBm worst case)</text>
+<rect x="700" y="215" width="220" height="90" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="810.0" y="237" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">Siglent SSA3021X</text>
+<text x="810.0" y="256" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222222">RF input (max +30 dBm)</text>
+<text x="810.0" y="272.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(marker on the tone)</text>
+<polyline points="240,260 400,260" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="320.0" y="252" font-size="12" text-anchor="middle" font-weight="normal" fill="#0F6E56">cable A</text>
+<polyline points="520,260 700,260" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="610.0" y="252" font-size="12" text-anchor="middle" font-weight="normal" fill="#0F6E56">cable B</text>
+<rect x="400" y="238" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>
+<text x="460.0" y="260" font-size="11" text-anchor="middle" font-weight="normal" fill="#222222">SMA thru</text>
+<text x="460.0" y="276" font-size="11" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(F–F barrel)</text>
+<text x="30" y="360" font-size="14" text-anchor="start" font-weight="bold" fill="#222222">Step 2: switch in place of the thru, CTRL to GND (off)</text>
+<rect x="345" y="480" width="270" height="150" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="2"/>
+<text x="480.0" y="526" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">EVAL-ADG901EBZ</text>
+<text x="480.0" y="545" font-size="12" text-anchor="middle" font-weight="normal" fill="#222222">ADG901 keying switch</text>
+<text x="480.0" y="562" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(connector names: confirm on the board)</text>
+<circle cx="345" cy="580" r="4.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="354" y="584" font-size="12" text-anchor="start" font-weight="bold" fill="#222222">RF1</text>
+<circle cx="615" cy="580" r="4.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="606" y="584" font-size="12" text-anchor="end" font-weight="bold" fill="#222222">RF2</text>
+<circle cx="415" cy="480" r="4.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="415" y="498" font-size="12" text-anchor="middle" font-weight="bold" fill="#222222">VDD</text>
+<circle cx="545" cy="480" r="4.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="545" y="498" font-size="12" text-anchor="middle" font-weight="bold" fill="#222222">GND</text>
+<circle cx="480.0" cy="630" r="4.5" fill="#FFFFFF" stroke="#222222" stroke-width="1.5"/>
+<text x="480.0" y="620" font-size="12" text-anchor="middle" font-weight="bold" fill="#222222">CTRL</text>
+<rect x="40" y="535" width="200" height="90" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="140.0" y="557" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">ADALM-Pluto (TX)</text>
+<text x="140.0" y="576" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222222">1.1 GHz CW, setting −5 dB or lower</text>
+<text x="140.0" y="592.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(≈ +3 dBm worst case)</text>
+<rect x="700" y="535" width="220" height="90" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="810.0" y="557" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">Siglent SSA3021X</text>
+<text x="810.0" y="576" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222222">RF input (max +30 dBm)</text>
+<text x="810.0" y="592.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(marker on the tone)</text>
+<polyline points="240,580 345,580" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="292.5" y="572" font-size="12" text-anchor="middle" font-weight="normal" fill="#0F6E56">cable A</text>
+<polyline points="615,580 700,580" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="657.5" y="572" font-size="12" text-anchor="middle" font-weight="normal" fill="#0F6E56">cable B</text>
+<rect x="330" y="380" width="300" height="62" rx="8" fill="#F1EFE8" stroke="#8A8880" stroke-width="1"/>
+<text x="480.0" y="402" font-size="14" text-anchor="middle" font-weight="bold" fill="#222222">Bench supply 2.5 V, 5 mA limit</text>
+<text x="480.0" y="421" font-size="12" text-anchor="middle" font-weight="normal" fill="#5F5E5A">(on before RF, off after)</text>
+<polyline points="390,442 390,460 415,460 415,480" fill="none" stroke="#A32D2D" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="378" y="458" font-size="12" text-anchor="middle" font-weight="normal" fill="#A32D2D">+</text>
+<polyline points="570,442 570,460 545,460 545,480" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="586" y="458" font-size="12" text-anchor="middle" font-weight="normal" fill="#222222">COM</text>
+<polyline points="480.0,630 480.0,660" fill="none" stroke="#534AB7" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="471.0" y1="660" x2="489.0" y2="660" stroke="#222222" stroke-width="1.6"/>
+<line x1="474.0" y1="664" x2="486.0" y2="664" stroke="#222222" stroke-width="1.6"/>
+<line x1="477.0" y1="668" x2="483.0" y2="668" stroke="#222222" stroke-width="1.6"/>
+<text x="496.0" y="660" font-size="12" text-anchor="start" font-weight="normal" fill="#534AB7">jumper to GND: OFF</text>
+<rect x="30" y="700" width="900" height="124" rx="8" fill="#F7F6F2" stroke="#C9C7BE" stroke-width="1"/>
+<text x="46" y="722" font-size="14" text-anchor="start" font-weight="bold" fill="#222222">M2: isolation = reference level (M1 step 1) − off level. Pass: ≥ ~35 dB at 1.1 GHz (datasheet 38–40 dB).</text>
+<text x="46" y="744" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222222">1. Same cables and Pluto setting as M1. Step 1 (thru) can reuse the M1 reference reading if nothing was moved.</text>
+<text x="46" y="762" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222222">2. Step 2: supply on, CTRL jumper to GND. Pluto on.</text>
+<text x="46" y="780" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222222">3. SSA3021X: reference level −20 dBm, RBW 1 kHz so the noise floor sits well below the expected −35 to −40 dBm leak.</text>
+<text x="46" y="798" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222222">4. Read the tone 3 times. Then Pluto off and read the floor at the same frequency: the leak must stand clearly above it.</text>
+<text x="46" y="816" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222222">5. If the leak is at the floor, the isolation is at least (reference − floor): record that number instead.</text>
+<polyline points="40,882 74,882" fill="none" stroke="#0F6E56" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="82" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A">RF (SMA coax)</text>
+<polyline points="222,882 256,882" fill="none" stroke="#534AB7" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="264" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A">CTRL / logic</text>
+<polyline points="404,882 438,882" fill="none" stroke="#A32D2D" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="446" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A">DC supply +</text>
+<polyline points="586,882 620,882" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="628" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A">ground / supply COM</text>
+<polyline points="768,882 802,882" fill="none" stroke="#8A8880" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="810" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#5F5E5A">USB to the laptop</text>
+</svg>

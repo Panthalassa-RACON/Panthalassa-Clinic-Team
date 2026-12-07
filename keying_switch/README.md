@@ -5,13 +5,15 @@ ports terminated in 50 Ω) while CTRL is low. Part: Analog Devices ADG901 on the
 
 ## Who and when
 
-Test plan drafted by Sofia (with Claude), 16 Nov 2026. **Not run yet**: there is no data in this folder.
+Test plan drafted by Sofia (with Claude), 16 Nov 2026; rewritten 6 Dec 2026 with a short minimum (M0–M3) to run before the chain. **Not run yet**: there is no data in this folder.
 
 ## Files
 
 | File | What |
 |---|---|
 | `KEYING-SWITCH-TEST-PLAN.md` | Limits (read before connecting anything: VDD 2.5 V, CTRL at most VDD + 0.3 V, 1 kV ESD), setup and the planned tests |
+| `wiring_m0_power_up.svg`, `wiring_m1_on_loss.svg`, `wiring_m2_off_isolation.svg`, `wiring_m3_keying.svg` | Wiring diagram and step list for each minimum test M0–M3 (Sofia, with Claude, 6 Dec 2026). M3 is a draft to be reviewed |
+| `make_wiring_diagrams.py` | Draws the four wiring diagrams; edit the text there and rerun (`python3 keying_switch/make_wiring_diagrams.py`), not the SVG files |
 
 The part's datasheet limits next to the envelope detector and comparator: `envelope_detector/LIMITS-AND-TEST-PLAN.md`.
 
