@@ -101,7 +101,7 @@ Script: `ks_ctrl_toggle.py` (written 7 Dec): the 30 Nov toggler with a 2.50 V
 cap, the SSA3021X zero-span read-out, and a per-sweep check (number of RF steps, length of each on/off stretch, points
 between the levels, mean on/off against the static levels). `set-off` puts the CGR-201 at 0.10 V before J6 is connected.
 
-Repeat M1 and M2 at 1.0 and 1.2 GHz if time allows.
+Repeat M1 and M2 at 1.0 and 1.2 GHz if time allows. (7 Dec: on/off ratio done at 1.0–1.2 GHz, 32.1 → 29.6 dB; the loss against the CAL line at those frequencies is not done.)
 In M3 the CGR-201 sets CTRL to within a few mV, far from the 0.7 / 1.7 V thresholds; say so with the results.
 
 After M0–M3 pass, the chain step is K8 below.
@@ -113,7 +113,7 @@ After M0–M3 pass, the chain step is K8 below.
 | K1 | Insertion loss over frequency | VNA S21 with CTRL = VDD, 0.5–2.5 GHz | S21 | 0.8 dB at 1 GHz | ≤ 1.2 dB at 1.0–1.2 GHz including the board |
 | K2 | Isolation over frequency | VNA S21 with CTRL = GND, 0.5–2.5 GHz (M2 already covers 1.0–1.2 GHz on the SSA3021X) | S21 | about 38–40 dB at 1 GHz | ≥ 35 dB at 1.0–1.2 GHz |
 | K3 | Match, both states | VNA S11 and S22, on and off | Return loss | absorptive: good in both states | ≥ 15 dB at 1.0–1.2 GHz |
-| K4 | Control threshold | CW through the switch into the ED; raise CTRL slowly 0 → 2.5 V (pot from VDD) | CTRL voltage where VENV jumps | between 0.7 and 1.7 V | switches once, no chatter |
+| K4 | Control threshold (**done 7 Dec on the SSA3021X: on/off between 1.20 and 1.25 V both ways, no chatter**) | CW through the switch into the ED; raise CTRL slowly 0 → 2.5 V (pot from VDD) | CTRL voltage where VENV jumps | between 0.7 and 1.7 V | switches once, no chatter |
 | K6 | Keying, fast | Pluto CW → switch → ED; SDS1104X-E ch 1 = CTRL, ch 2 = VENV (probe ≤ 10 pF, the ED's load limit), fast CTRL edge | Delay CTRL → VENV 50 %, rise and fall | 3.6 ns / 5.8 ns, plus 2–4 ns from the ED | under 15 ns total; record |
 | K7 | Control feedthrough | No RF in, input terminated in 50 Ω; scope on the output (50 Ω) while CTRL toggles | Spike at each edge | a few mV | record |
 | K8 | Chain | ED → comparator → FPGA (or computer) → CTRL; Pluto pulses in | One keyed burst per detected pulse | — | no missed or extra bursts |

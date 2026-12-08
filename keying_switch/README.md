@@ -27,6 +27,9 @@ Steps and pass limits are in `KEYING-SWITCH-TEST-PLAN.md`. M3 was revised on 7 D
 | `KS-BENCH-NOTES-SOFIA.md` | Sofia's time-stamped bench log: M0 pass, M1 on-state loss 1.00 dB (pass), M2 isolation 31.8 dB (below the ~35 dB pass limit, cause not found) |
 | `ks_ctrl_toggle.py` | M3: CGR-201 output toggles CTRL (0.10 ↔ 2.50 V, capped), SSA3021X zero-span traces and a per-sweep check; writes `data/ks_ctrl_toggle_<time>.csv/.npz`, `plot` makes a PNG (Sofia, with Claude, 7 Dec 2026) |
 | `data/ks_ctrl_toggle_20261207_210716.{csv,npz,png}`, `..._timing.png`, `data/ks_ctrl_toggle_20261207_run1.log` | M3 run, 7 Dec 2026 (Sofia, with Claude): per-sweep summary, all zero-span traces and the CTRL log, plots (`ks_ctrl_toggle.py plot`, `plot-timing`: CTRL as sent and RF on one time axis), console output. The `.npz` (all traces and the CTRL log, 42 kB) is not in git (repo rule); it is on Sofia's Mac in `keying_switch/data/` |
+| `data/ks_threshold_20261207_211718.{csv,png}`, `..._run1.log` | CTRL threshold, 7 Dec (`ks_ctrl_toggle.py threshold`, `plot-threshold`): on/off between 1.20 and 1.25 V |
+| `data/ks_onoff_freq_20261207.{csv,png}`, `..._run1.log` | On/off ratio at 1.0–1.2 GHz, 7 Dec (`onoff`, `plot-onoff`): 32.1 → 29.6 dB |
+| `data/ks_ctrl_toggle_20261207_212159.csv`, `data/ks_ctrl_toggle_20261207_run2_200sweeps.log` | Long M3 run, 200 sweeps, 7225 CTRL changes, all ok (`.npz` on Sofia's Mac only) |
 | `make_wiring_diagrams.py` | Draws the four wiring diagrams; edit the text there and rerun (`python3 keying_switch/make_wiring_diagrams.py`), not the SVG files |
 
 The part's datasheet limits next to the envelope detector and comparator: `envelope_detector/LIMITS-AND-TEST-PLAN.md`.

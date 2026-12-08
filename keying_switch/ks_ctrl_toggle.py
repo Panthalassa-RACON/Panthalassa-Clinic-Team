@@ -9,6 +9,8 @@ through instruments/cgr_guard.py, one every --half-ms. This script adds a CTRL c
     python ks_ctrl_toggle.py set-off          # CGR-201 output to 0.10 V (before connecting J6, and to finish)
     python ks_ctrl_toggle.py run              # static on/off, 20 toggling sweeps, stop at off, 3 sweeps after
     python3 ks_ctrl_toggle.py plot data/ks_ctrl_toggle_<time>.npz   # any Python with numpy + matplotlib
+    python ks_ctrl_toggle.py threshold        # CTRL 0.10 -> 2.50 -> 0.10 V in 0.05 V steps, RF level at each (K4)
+    python ks_ctrl_toggle.py onoff --freq 1.0e9   # on, off, on tone levels as in M2 (Pluto must be on that frequency)
     python3 ks_ctrl_toggle.py plot-timing data/ks_ctrl_toggle_<time>.npz   # CTRL as sent and RF on one time axis
 
 Run `set-off` and `run` with the Python that has pyvisa (on Sofia's Mac: work/.venv-scope). The Pluto is started
@@ -370,6 +372,101 @@ def cmd_plot(a):
     print("saved", png)
 
 
+def cmd_threshold(a):
+    """CTRL stepped 0.10 -> 2.50 -> 0.10 V; RF level (zero span) at each step: where the switch turns on and off."""
+    a.serial = a.serial or connected_serial()
+    on, off = ctrl_codes(a.serial, CTRL_MAX_V, cgr_guard.MIN_V)
+    v = lambda c: cgr_guard.volts_of(a.serial, c)  # noqa: E731
+    up = [cgr_guard.safe_code(a.serial, x) for x in np.round(np.arange(cgr_guard.MIN_V, CTRL_MAX_V + 1e-9, a.step), 4)]
+    up = [c for c in up if c <= on] + ([on] if up[-1] < on else [])
+    codes = up + up[-2::-1]
+    print(f"CGR-201 {a.serial}: {len(codes)} CTRL levels {v(codes[0]):.3f} -> {v(max(codes)):.3f} -> {v(codes[-1]):.3f} V, "
+          f"step {a.step} V; SSA3021X zero span, RBW {a.rbw/1e3:g} kHz, sweep {a.sweep_ms} ms per level")
+    if a.dry_run:
+        return
+    os.makedirs(DATA, exist_ok=True)
+    out = os.path.join(DATA, f"ks_threshold_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    rows = []
+    g = open_cgr(a.serial)
+    zs = None
+    try:
+        cgr_guard.send_dc(g, a.serial, off)
+        zs = ZeroSpan()
+        cgr_guard.send_offset(g, a.serial, on)
+        time.sleep(0.2)
+        f_tone, p_tone = zs.find_tone(a.freq)
+        print(f"tone with CTRL on: {f_tone/1e9:.6f} GHz, {p_tone:.2f} dBm")
+        if p_tone < -20:
+            sys.exit("No tone above -20 dBm with CTRL on: is the Pluto transmitting? Stopping.")
+        info = zs.setup(f_tone, a.sweep_ms / 1e3, a.rbw)
+        cgr_guard.send_offset(g, a.serial, off)
+        time.sleep(0.2)
+        for i, code in enumerate(codes):
+            cgr_guard.send_offset(g, a.serial, code)
+            time.sleep(a.settle)
+            _, y = zs.sweep()
+            r = dict(step=i, dir="up" if i < len(up) else "down", code=code, ctrl_v=v(code), mean_dbm=float(y.mean()),
+                     min_dbm=float(y.min()), max_dbm=float(y.max()), spread_db=float(y.max() - y.min()),
+                     time=datetime.now().isoformat(timespec="seconds"), **info)
+            rows.append(r)
+            print(f"{i:3d} {r['dir']:4s} CTRL {r['ctrl_v']:.3f} V: mean {r['mean_dbm']:7.2f} dBm, min {r['min_dbm']:7.2f}, "
+                  f"max {r['max_dbm']:7.2f}", flush=True)
+    finally:
+        try:
+            cgr_guard.send_dc(g, a.serial, off)
+            print(f"CGR-201 {a.serial} at CTRL off {v(off):.3f} V")
+        finally:
+            g.close()
+            if zs is not None:
+                zs.close()
+            write_csv(out, rows)
+
+
+def cmd_onoff(a):
+    """On and off tone level at one frequency, as in M2: 1 MHz span, RBW 1 kHz, attenuation 30 dB fixed, marker peak."""
+    a.serial = a.serial or connected_serial()
+    on, off = ctrl_codes(a.serial, CTRL_MAX_V, cgr_guard.MIN_V)
+    v = lambda c: cgr_guard.volts_of(a.serial, c)  # noqa: E731
+    out = os.path.join(DATA, "ks_onoff_freq_20261207.csv")  # one file for the whole frequency series
+    g = open_cgr(a.serial)
+    zs = None
+    rows = []
+    try:
+        cgr_guard.send_dc(g, a.serial, off)
+        zs = ZeroSpan()
+        zs.a.write(f":BWID {a.rbw:.0f}")
+        for state, code in (("on", on), ("off", off), ("on", on)):
+            cgr_guard.send_offset(g, a.serial, code)
+            time.sleep(0.2)
+            for k in range(a.n):
+                f, dbm, _, _ = zs.ana.tone(a.freq, 1e6)
+                rows.append(dict(freq_set_hz=a.freq, state=state, ctrl_v=v(code), reading=k, tone_hz=f, dbm=dbm,
+                                 rbw_hz=a.rbw, att_db=30, time=datetime.now().isoformat(timespec="seconds")))
+            last = [r["dbm"] for r in rows[-a.n:]]
+            print(f"{a.freq/1e9:.3f} GHz CTRL {state:3s} ({v(code):.3f} V): {np.mean(last):7.2f} dBm "
+                  f"(readings {min(last):.2f} to {max(last):.2f}), tone at {f/1e9:.6f} GHz", flush=True)
+        on_m = np.mean([r["dbm"] for r in rows if r["state"] == "on"])
+        off_m = np.mean([r["dbm"] for r in rows if r["state"] == "off"])
+        if on_m < -20:
+            print("WARNING: on level below -20 dBm: is the Pluto transmitting?")
+        print(f"{a.freq/1e9:.3f} GHz: on {on_m:.2f} dBm, off {off_m:.2f} dBm, on/off {on_m - off_m:.2f} dB")
+    finally:
+        try:
+            cgr_guard.send_dc(g, a.serial, off)
+        finally:
+            g.close()
+            if zs is not None:
+                zs.close(); print(f"CGR-201 {a.serial} at CTRL off {v(off):.3f} V; SSA3021X back to 1 MHz span")
+            if rows:
+                new = not os.path.exists(out)
+                with open(out, "a", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                    if new:
+                        w.writeheader()
+                    w.writerows(rows)
+                print("appended to", out)
+
+
 def cmd_plot_timing(a):
     """CTRL as sent (from the script's log) and the RF (analyzer trace) on one time axis, a close-up of one step, and
     the lag from each logged CTRL change to the RF step it caused, over all toggling sweeps."""
@@ -452,6 +549,65 @@ def cmd_plot_timing(a):
           f"off {l0.mean():.2f} +- {l0.std():.2f} ms (min {l0.min():.2f}, max {l0.max():.2f})")
 
 
+def cmd_plot_threshold(a):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    with open(a.csv) as f:
+        r = list(csv.DictReader(f))
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    for d_, c, m, lab in (("up", "#1f6f5c", "o", "CTRL rising"), ("down", "#c26a1b", "s", "CTRL falling")):
+        x = [float(q["ctrl_v"]) for q in r if q["dir"] == d_]
+        y = [float(q["mean_dbm"]) for q in r if q["dir"] == d_]
+        ax.plot(x, y, m + "-", color=c, ms=4, lw=1.2, label=lab, mfc="none" if d_ == "down" else c)
+    ax.axvspan(0.7, 1.7, color="0.85", alpha=0.5, lw=0)
+    ax.text(1.2, -26, "datasheet:\nswitches somewhere\nin 0.7-1.7 V", ha="center", fontsize=8, color="0.35")
+    ax.axvline(2.3, color="#4b3fb5", lw=1, ls="--")
+    ax.text(2.28, -20, "Icepi Zero 3.3 V\nthrough 1k/2.2k\n= 2.3 V", ha="right", fontsize=8, color="#4b3fb5")
+    ax.set_xlabel("CTRL (V), CGR-201 output setting")
+    ax.set_ylabel("RF out of J2 (dBm), mean of one 50 ms zero-span sweep")
+    ax.set_ylim(-45, -5)
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8, frameon=False, loc="center right")
+    q0 = r[0]
+    ax.set_title("Keying switch CTRL threshold (7 Dec): Pluto CW 1.1 GHz (-5 dB) -> J1, J2 -> SSA3021X zero span, RBW "
+                 f"{float(q0['rbw_hz'])/1e3:g} kHz, att. {float(q0['att_db']):g} dB;\nCTRL from CGR-201 in 0.05 V steps, "
+                 f"0.10 -> 2.50 -> 0.10 V. {os.path.basename(a.csv)}", fontsize=8)
+    fig.tight_layout()
+    png = a.csv.replace(".csv", ".png")
+    fig.savefig(png, dpi=130)
+    print("saved", png)
+
+
+def cmd_plot_onoff(a):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    with open(a.csv) as f:
+        r = list(csv.DictReader(f))
+    fs = sorted({float(q["freq_set_hz"]) for q in r})
+    ratio = [np.mean([float(q["dbm"]) for q in r if float(q["freq_set_hz"]) == f and q["state"] == "on"])
+             - np.mean([float(q["dbm"]) for q in r if float(q["freq_set_hz"]) == f and q["state"] == "off"]) for f in fs]
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.plot(np.array(fs) / 1e9, ratio, "o-", color="#1f6f5c", lw=1.5)
+    for f, y in zip(fs, ratio):
+        ax.annotate(f"{y:.1f}", (f / 1e9, y), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8)
+    ax.axhline(35, color="#c26a1b", lw=1, ls="--")
+    ax.text(fs[0] / 1e9, 35.3, "M2 pass limit ~35 dB (isolation vs a thru; on/off here is about 1 dB less)", fontsize=8,
+            color="#c26a1b")
+    ax.set_ylim(25, 40)
+    ax.set_xlabel("frequency (GHz)")
+    ax.set_ylabel("on/off ratio (dB)")
+    ax.grid(alpha=0.3)
+    ax.set_title("Keying switch on/off ratio vs frequency (7 Dec): Pluto CW (-5 dB) -> J1, J2 -> SSA3021X, 1 MHz span,\n"
+                 "RBW 1 kHz, att. 30 dB fixed, marker peak; J3 50 ohm; CTRL 2.50 / 0.10 V from CGR-201; "
+                 f"{os.path.basename(a.csv)}", fontsize=8)
+    fig.tight_layout()
+    png = a.csv.replace(".csv", ".png")
+    fig.savefig(png, dpi=130)
+    print("saved", png)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -468,6 +624,21 @@ def main():
             p.add_argument("--rbw", type=float, default=30e3, help="30 kHz: floor -62 dBm mean / -57 dBm peak with no RF (7 Dec), settles well inside one 133 us point")
             p.add_argument("--freq", type=float, default=1.1e9, help="where to look for the Pluto tone")
             p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("threshold")
+    p.add_argument("--serial")
+    p.add_argument("--step", type=float, default=0.05, help="CTRL step, V")
+    p.add_argument("--sweep-ms", type=float, default=50.0)
+    p.add_argument("--rbw", type=float, default=30e3)
+    p.add_argument("--settle", type=float, default=0.1)
+    p.add_argument("--freq", type=float, default=1.1e9)
+    p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("onoff")
+    p.add_argument("--serial")
+    p.add_argument("--freq", type=float, default=1.1e9)
+    p.add_argument("--rbw", type=float, default=1e3)
+    p.add_argument("-n", type=int, default=3, help="readings per state")
+    for name in ("plot-threshold", "plot-onoff"):
+        sub.add_parser(name).add_argument("csv")
     p = sub.add_parser("plot-timing")
     p.add_argument("npz")
     p.add_argument("--sweep", type=int, default=1, help="which toggling sweep to show on the time axis")
@@ -476,7 +647,8 @@ def main():
     p.add_argument("-n", type=int, default=3, help="toggling sweeps to show")
     a = ap.parse_args()
     try:
-        {"set-off": cmd_set_off, "run": cmd_run, "plot": cmd_plot, "plot-timing": cmd_plot_timing}[a.cmd](a)
+        {"set-off": cmd_set_off, "run": cmd_run, "plot": cmd_plot, "plot-timing": cmd_plot_timing, "threshold": cmd_threshold, "onoff": cmd_onoff,
+         "plot-threshold": cmd_plot_threshold, "plot-onoff": cmd_plot_onoff}[a.cmd](a)
     except cgr_guard.Refused as e:
         sys.exit(f"REFUSED: {e}")
 

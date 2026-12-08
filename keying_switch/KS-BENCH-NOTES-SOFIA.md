@@ -139,3 +139,46 @@ Analyzer changed to reference −20 dBm, RBW 1 kHz; input attenuation went to 10
   path, the CGR-201's own response, and the unknown delay between the laptop's "start sweep" command and the analyzer
   really starting; this setup cannot separate them. The ±1.5 ms spread is the laptop's command timing. Every RF step
   falls inside 1–2 points. The real delay is K6 (SDS1104X-E, CTRL and VENV on the same time base).
+
+### Extra tests in the M3 wiring (no rewiring), 7 Dec
+Same setup as M3 (Pluto `--level -5` on J1, J2 → SSA3021X, J3 terminated, CTRL from CGR-201 C2BKNPC, VDD 2.50 V).
+Pluto started for each test and set to minimum afterwards.
+
+**CTRL threshold (K4 on the analyzer instead of the ED), 21:17:18** (`ks_ctrl_toggle.py threshold`,
+`data/ks_threshold_20261207_211718.csv/.png`, log `..._run1.log`). CTRL stepped 0.10 → 2.50 → 0.10 V in 0.05 V steps
+(97 levels), one 50 ms zero-span sweep each (1.099987 GHz, RBW 30 kHz, attenuation 30 dB fixed).
+- Turns **on between 1.20 and 1.25 V** going up and **off between 1.25 and 1.20 V** going down: no hysteresis visible
+  at 50 mV steps. Datasheet: somewhere in 0.7–1.7 V.
+- Every level fully on (−10.03 dBm) or fully off (−40.5 dBm); no level in between, no chatter (spread within a sweep
+  ≤ 1.6 dB off, ≤ 0.06 dB on, i.e. noise).
+- Margin for K8: the Icepi Zero's 3.3 V through 1 kΩ / 2.2 kΩ gives 2.3 V, about 1.05 V above the threshold; its
+  low level (≈ 0 V) is 1.2 V below it.
+
+**On/off ratio vs frequency, 21:19–21:21** (`ks_ctrl_toggle.py onoff`, `data/ks_onoff_freq_20261207.csv/.png`, log
+`..._run1.log`). For each frequency the Pluto was restarted there; 1 MHz span, RBW 1 kHz, attenuation 30 dB fixed,
+marker peak, 3 readings each for on, off, on (CTRL 2.50 / 0.10 V).
+
+| Set (GHz) | On (dBm) | Off (dBm) | On/off (dB) |
+|---|---|---|---|
+| 1.00 | −8.63 | −40.71 | 32.09 |
+| 1.05 | −8.41 | −39.86 | 31.45 |
+| 1.10 | −9.22 | −40.04 | 30.82 |
+| 1.15 | −8.81 | −38.88 | 30.08 |
+| 1.20 | −10.12 | −39.67 | 29.55 |
+
+- At 1.10 GHz the ratio (30.82 dB) equals M2's 30.8 dB, which had CTRL at 0 V from the supply: 0.10 V from the CGR-201
+  blocks the same.
+- The ratio falls 2.5 dB from 1.0 to 1.2 GHz. Pure capacitive coupling would fall 1.6 dB over that range (6 dB per
+  octave), so the drop is a bit steeper (guess at a cause: not checked). Add about 1 dB switch loss for isolation
+  against a thru: about 33 dB at 1.0 GHz, 30.5 dB at 1.2 GHz, all below the ~35 dB pass limit.
+- The on level differs by up to 1.7 dB between frequencies and was 0.8 dB higher at 1.1 GHz than in M2 (−9.22 vs
+  −9.98 dBm). Each frequency is a fresh Pluto start, so the Pluto's own output probably differs between starts (not
+  checked); the ratio uses on and off from the same start, so it is not affected.
+
+**Long toggle run, 21:21:59** (`ks_ctrl_toggle.py run --sweeps 200`, `data/ks_ctrl_toggle_20261207_212159.csv`, log
+`..._run2_200sweeps.log`). Static on −10.03, off −40.38 dBm (30.4 dB).
+- **200 of 200 sweeps ok**, 7225 CTRL changes. 9–11 RF steps per sweep (the laptop's timing varies the count per
+  100 ms window); every complete on/off stretch 7.4–12.6 ms, matching the laptop's command gaps (max 12.7 ms): no
+  missed step. On and off levels within 0.01 / 0.04 dB of the static ones; at most 5 points per sweep between levels.
+- After stopping: 3 sweeps at −40.37 to −40.39 dBm, all off.
+- CGR-201 left at 0.100 V; Pluto at minimum.

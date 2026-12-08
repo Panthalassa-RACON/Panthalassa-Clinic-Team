@@ -1,0 +1,40 @@
+RF on: cw 1.0000 GHz, level -5.0 dB, for 30.0 s
+1.000 GHz CTRL on  (2.500 V):   -8.59 dBm (readings -8.60 to -8.58), tone at 0.999987 GHz
+1.000 GHz CTRL off (0.100 V):  -40.71 dBm (readings -40.80 to -40.61), tone at 0.999987 GHz
+1.000 GHz CTRL on  (2.500 V):   -8.67 dBm (readings -8.68 to -8.66), tone at 0.999987 GHz
+1.000 GHz: on -8.63 dBm, off -40.71 dBm, on/off 32.09 dB
+CGR-201 C2BKNPC at CTRL off 0.100 V; SSA3021X back to 1 MHz span
+appended to /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_onoff_freq_20261207.csv
+RF off.
+RF on: cw 1.0500 GHz, level -5.0 dB, for 30.0 s
+1.050 GHz CTRL on  (2.500 V):   -8.44 dBm (readings -8.46 to -8.44), tone at 1.049986 GHz
+1.050 GHz CTRL off (0.100 V):  -39.86 dBm (readings -39.87 to -39.85), tone at 1.049986 GHz
+1.050 GHz CTRL on  (2.500 V):   -8.39 dBm (readings -8.40 to -8.37), tone at 1.049986 GHz
+1.050 GHz: on -8.41 dBm, off -39.86 dBm, on/off 31.45 dB
+CGR-201 C2BKNPC at CTRL off 0.100 V; SSA3021X back to 1 MHz span
+appended to /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_onoff_freq_20261207.csv
+RF off.
+RF on: cw 1.1000 GHz, level -5.0 dB, for 30.0 s
+1.100 GHz CTRL on  (2.500 V):   -9.20 dBm (readings -9.21 to -9.19), tone at 1.099986 GHz
+1.100 GHz CTRL off (0.100 V):  -40.04 dBm (readings -40.08 to -40.00), tone at 1.099986 GHz
+1.100 GHz CTRL on  (2.500 V):   -9.24 dBm (readings -9.25 to -9.24), tone at 1.099986 GHz
+1.100 GHz: on -9.22 dBm, off -40.04 dBm, on/off 30.82 dB
+CGR-201 C2BKNPC at CTRL off 0.100 V; SSA3021X back to 1 MHz span
+appended to /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_onoff_freq_20261207.csv
+RF off.
+RF on: cw 1.1500 GHz, level -5.0 dB, for 30.0 s
+1.150 GHz CTRL on  (2.500 V):   -8.83 dBm (readings -8.84 to -8.83), tone at 1.149985 GHz
+1.150 GHz CTRL off (0.100 V):  -38.88 dBm (readings -38.94 to -38.82), tone at 1.149985 GHz
+1.150 GHz CTRL on  (2.500 V):   -8.78 dBm (readings -8.79 to -8.77), tone at 1.149985 GHz
+1.150 GHz: on -8.81 dBm, off -38.88 dBm, on/off 30.08 dB
+CGR-201 C2BKNPC at CTRL off 0.100 V; SSA3021X back to 1 MHz span
+appended to /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_onoff_freq_20261207.csv
+RF off.
+RF on: cw 1.2000 GHz, level -5.0 dB, for 30.0 s
+1.200 GHz CTRL on  (2.500 V):  -10.11 dBm (readings -10.11 to -10.11), tone at 1.199984 GHz
+1.200 GHz CTRL off (0.100 V):  -39.67 dBm (readings -39.69 to -39.64), tone at 1.199984 GHz
+1.200 GHz CTRL on  (2.500 V):  -10.13 dBm (readings -10.14 to -10.13), tone at 1.199984 GHz
+1.200 GHz: on -10.12 dBm, off -39.67 dBm, on/off 29.55 dB
+CGR-201 C2BKNPC at CTRL off 0.100 V; SSA3021X back to 1 MHz span
+appended to /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_onoff_freq_20261207.csv
+RF off.
