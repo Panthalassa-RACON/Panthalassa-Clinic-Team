@@ -14,8 +14,15 @@ Sofia (scripts and write-up with Claude), 26 Oct 2026 (CW sweep at 1.1 GHz) and 
 - ED at 5.00 V on the E3630A (the procedure asks for a 60 mA current limit; idle current 17–21 mA). RF: ADALM-Pluto TX (Soapy, GNU Radio Python) → SMA → RFIN,
   1.0–1.2 GHz CW or pulsed, up to about 0 dBm.
 - VENV → CGR-201 Input A, VRMS → CGR-201 Input B (26 Oct: VRMS on a DMM, typed in); EREF on the DMM.
-- Each CW step averages 3 captures of 4096 samples at 156 kS/s. Wiring: `ed_test_wiring.svg`, `bench_wiring.svg`.
+- Each CW step averages 3 captures of 4096 samples at 156 kS/s. Wiring: see "Wiring" below.
 - Procedure with fill-in tables: `ED-TEST-PROCEDURE.md`. Results: `ED-TEST-RESULTS.md`. PCB lessons (draft): `PCB-NOTES.md`.
+
+## Wiring
+
+| What | Drawing (click to open) |
+|---|---|
+| Test A, the envelope detector on its own (Pluto → RFIN; VENV and VRMS to the CGR-201) | [ed_test_wiring.svg](ed_test_wiring.svg) |
+| The planned ED → comparator → computer slice (26 Oct plan, keying switch left out). Superseded for the comparator by the coax setup in `comparator/README.md` (Test C) | [bench_wiring.svg](bench_wiring.svg) |
 
 ## Files
 

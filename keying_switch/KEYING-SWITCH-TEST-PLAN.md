@@ -74,12 +74,12 @@ Wiring and step-by-step for each test are in the diagrams below the table.
 | M2 | Off-state isolation | Same as M1, CTRL jumper to GND; analyzer reference level −20 dBm, RBW 1 kHz | Reference level minus off level; the floor with the Pluto off | ≥ ~35 dB (datasheet 38–40 dB) |
 | M3 | Keying | CTRL = 1 kHz square from the CGR-201 digital out through the 1k/1k divider (2.5 V); Pluto CW at −5 dB → switch → ED; CGR-201 ch A = CTRL, ch B = VENV | Count the VENV on/off edges against the CTRL edges; on and off levels | one VENV pulse per CTRL pulse, none missing or extra |
 
-| Test | Wiring and steps |
+| What | Drawing (click to open) |
 |---|---|
-| M0 | ![M0 wiring](wiring_m0_power_up.svg) |
-| M1 | ![M1 wiring](wiring_m1_on_loss.svg) |
-| M2 | ![M2 wiring](wiring_m2_off_isolation.svg) |
-| M3 | ![M3 wiring](wiring_m3_keying.svg) |
+| M0: power-up | [wiring_m0_power_up.svg](wiring_m0_power_up.svg) |
+| M1: on-state loss | [wiring_m1_on_loss.svg](wiring_m1_on_loss.svg) |
+| M2: off-state isolation | [wiring_m2_off_isolation.svg](wiring_m2_off_isolation.svg) |
+| M3: keying (draft, to be reviewed) | [wiring_m3_keying.svg](wiring_m3_keying.svg) |
 
 **M3 is a draft and needs review (Sofia, 7 Dec 2026):** the procedure looks more complicated than the test should be.
 Options discussed and not decided: the ED with the CGR-201 (as drawn); the SDS1104X-E with ch 1 = CTRL and ch 2 = VENV

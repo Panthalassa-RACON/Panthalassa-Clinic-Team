@@ -23,8 +23,30 @@ PCB lessons (draft, to review): `PCB-NOTES.md`.
   (C2BKNPC on IN−, C2BJ0VL on IN+; per-unit calibration in `instruments/cgr_dc_cal.json`).
 - Test B: Siglent SDS1104X-E, ×10 probes: CH1 IN+, CH2 IN−, CH3 OUT+, CH4 OUT−. Test C: no probes on the inputs;
   OUT+/OUT− read by CGR-201 C2BKNPC (Inputs A/B) through 1 kΩ each; RF from the WB-SG1 or the Pluto into the ADL5511.
-- Wiring drawings: `comparator_test_wiring.svg`, `comparator_grounding.svg`, `comparator_hysteresis.svg` (not built yet),
-  `comparator_output_hookup.svg`; Test C: `data/comparator_cgr_only_wiring.svg`, `data/comparator_ed_wiring.svg`.
+- Wiring drawings: in the "Wiring" section below.
+
+## Wiring
+
+### Current setup: coaxial cables, no scope probes (Test C, 30 Nov 2026)
+
+This is the wiring to use. Every input and output runs on coax; the CGR-201 reads OUT+/OUT− through 1 kΩ each.
+
+| What | Drawing (click to open) |
+|---|---|
+| Comparator alone, CGR-201 only. Drawn for J2/J4; built on J1/J3 | [comparator_cgr_only_wiring.svg](data/comparator_cgr_only_wiring.svg) |
+| Envelope detector → comparator, CGR-201 read-out | [comparator_ed_wiring.svg](data/comparator_ed_wiring.svg) |
+
+### Earlier setups with scope probes (Test B, 18–24 Nov 2026): did not work out
+
+Kept for the record. With ×10 probes and grabber leads on the board, the output oscillated at 44–94 MHz near the
+threshold (see Status below and `COMPARATOR-TEST-B-SOFIA.md`). Do not rebuild these for new tests.
+
+| What | Drawing (click to open) |
+|---|---|
+| Test B as wired on 19 Nov, and Test C as first planned with probes | [comparator_test_wiring.svg](comparator_test_wiring.svg) |
+| Test B ground returns, three local groups | [comparator_grounding.svg](comparator_grounding.svg) |
+| Planned hysteresis resistor; never built | [comparator_hysteresis.svg](comparator_hysteresis.svg) |
+| Outputs to the CGR-201 with screw terminals, no soldering | [comparator_output_hookup.svg](comparator_output_hookup.svg) |
 
 ## Files
 

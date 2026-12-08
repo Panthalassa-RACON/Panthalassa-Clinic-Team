@@ -7,6 +7,17 @@ ports terminated in 50 Ω) while CTRL is low. Part: Analog Devices ADG901 on the
 
 Test plan drafted by Sofia (with Claude), 16 Nov 2026; rewritten 6 Dec 2026 with a short minimum (M0–M3) to run before the chain. **Not run yet**: there is no data in this folder.
 
+## Wiring (minimum tests M0–M3, not run yet)
+
+Steps and pass limits are in `KEYING-SWITCH-TEST-PLAN.md`. M3 is a draft to be reviewed.
+
+| What | Drawing (click to open) |
+|---|---|
+| M0: power-up, no RF | [wiring_m0_power_up.svg](wiring_m0_power_up.svg) |
+| M1: on-state loss, Pluto → switch → SSA3021X | [wiring_m1_on_loss.svg](wiring_m1_on_loss.svg) |
+| M2: off-state isolation | [wiring_m2_off_isolation.svg](wiring_m2_off_isolation.svg) |
+| M3: keying from CTRL (draft) | [wiring_m3_keying.svg](wiring_m3_keying.svg) |
+
 ## Files
 
 | File | What |
