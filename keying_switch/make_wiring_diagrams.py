@@ -190,50 +190,65 @@ def m12(name, title, state, steps_title, steps):
     s.save(name, title, SUB)
 
 
+def board_j(s, x, y, w=300, h=200):
+    """The eval board as it really is (photos 7 Dec): every connection is an SMA. Returns connector positions."""
+    s.box(x, y, w, h, "dut", "Eval-ADG901/02/18/19EBZ", ["ADG901 fitted (marking S 1T)", "(SMA shells = board ground)"], 12, pad=70)
+    p = {"J6": (x + 70, y), "J7": (x + w - 70, y), "J1": (x, y + 90), "J2": (x + w, y + 60), "J3": (x + w, y + 140),
+         "J4": (x + 70, y + h), "J5": (x + w - 70, y + h)}
+    s.pin(*p["J6"], "J6 IN (CTRL)", "t")
+    s.pin(*p["J7"], "J7 VDD", "t")
+    s.pin(*p["J1"], "J1 RFC", "l")
+    s.pin(*p["J2"], "J2 RF1", "r")
+    s.pin(*p["J3"], "J3 RF2", "r")
+    s.pin(*p["J4"], "J4 CAL", "b")
+    s.pin(*p["J5"], "J5 CAL", "b")
+    return p
+
+
 def m3():
-    s = Svg(900)
-    s.box(330, 70, 300, 50, "inst", "Laptop", ["pluto_guard.py, CGR-201 driver (instruments/)"], 11)
-    p = switch_board(s, 330, 250, w=240, h=160)
-    supply_to_board(s, p, 300, 150, w=300, label=("Bench supply 2.5 V, 5 mA limit", "(switch VDD)"))
-    y = p["RF1"][1]
-    s.box(40, y - 45, 190, 90, "inst", "ADALM-Pluto (TX)", ["1.1 GHz CW, −5 dB or lower", "(≈ +3 dBm worst case)"], 11.5)
-    s.wire([(230, y), p["RF1"]], RF, arrow=True)
-    s.box(690, y - 60, 230, 120, "part", "EVAL-ADL5511 (ED)", ["5.00 V supply, comparator not used", "RFIN ← switch RF2", "VENV → CGR-201 ch B",
-                                                          "(VENV: no 50 Ω load)"], 11.5)
-    s.wire([p["RF2"], (690, y)], RF, arrow=True)
-    s.label(640, y - 8, "RF2 → RFIN", RF)
-    # CGR-201 at the bottom right, digital out, ch A, ch B
-    s.box(640, 600, 280, 110, "inst", "CGR-201", ["digital out: 5 V, 1 kHz square", "(not the generator BNC)", "ch A ← CTRL node, ch B ← VENV"], 11.5)
-    s.wire([(805, y + 60), (805, 600)], CTL)
-    s.label(812, 540, "VENV", CTL, "start")
-    # divider: digital out -> 1k -> node -> 1k -> GND ; node -> CTRL (the lower 1k also holds CTRL low)
-    cx, cy = p["CTRL"]
-    node = (cx, 520)
-    s.wire([(660, 650), (420, 650), (420, 590)], CTL)
-    s.label(540, 644, "digital out (5 V)", CTL)
-    s.resistor(420, 556, "1 kΩ (from digital out)")
-    s.wire([(420, 556), (420, node[1]), node], CTL)
-    s.wire([(cx, cy), node], CTL)
-    s.out.append(f'<circle cx="{node[0]}" cy="{node[1]}" r="4" fill="{CTL}"/>')
-    s.wire([node, (300, node[1]), (300, 540)], CTL)
-    s.resistor(300, 540, "1 kΩ (to GND)")
-    s.wire([(300, 574), (300, 600)], GND)
-    s.ground(300, 600)
-    s.wire([(330, 95), (135, 95), (135, 315)], USB, dash=True, width=1.6)
-    s.wire([(630, 95), (945, 95), (945, 655), (920, 655)], USB, dash=True, width=1.6)
-    s.wire([node, (cx, 690), (640, 690)], CTL)
-    s.label(560, 684, "ch A (CTRL ≈ 2.5 V)", CTL)
-    s.label(cx - 8, 512, "CTRL node", CTL, "end")
-    s.steps(725, "M3: keying. Pass: one VENV pulse per CTRL pulse (edges counted), on/off levels match M1/M2.", [
-        "1. Power order: switch VDD on (CTRL held low by the lower 1 kΩ) → ED 5.00 V on → CGR-201 digital out connected → Pluto RF last.",
-        "2. Divider: 5 V × 1 kΩ / (1 kΩ + 1 kΩ) = 2.5 V on CTRL, under VDD + 0.3 V = 2.8 V. Check on ch A before RF.",
-        "3. Pluto 1.1 GHz CW at −5 dB through pluto_guard.py. Record ch A (CTRL) and ch B (VENV); idle VENV ≈ 1.14 V.",
-        "4. Count CTRL and VENV rising edges over the record: they must be equal. VENV high ≈ the M1 level; VENV low within a few mV of no RF.",
-        "5. Off in reverse: Pluto off → digital out disconnected → ED off → switch VDD off. CGR-201 data is good to a few mV: say so with the results.",
+    s = Svg(820)
+    p = board_j(s, 330, 300)
+    s.box(360, 70, 240, 50, "inst", "Laptop", ["pluto_guard.py, cgr_guard.py, SSA3021X"], 11)
+    # CGR-201 generator output -> J6 (coax, no divider)
+    s.box(40, 150, 250, 96, "inst", "CGR-201 generator Output (BNC)", ["DC levels only, through cgr_guard.py", "0.10 V (off) ↔ 2.50 V (on)", "(10 ms at each level, ≈ 50 Hz)"], 11.5)
+    j6x, j6y = p["J6"]
+    s.wire([(165, 246), (165, 272), (j6x, 272), (j6x, j6y)], CTL, arrow=True)
+    s.label(285, 266, "BNC→SMA coax, connected last", CTL)
+    # supply -> J7
+    s.box(670, 150, 250, 96, "inst", "E3630A, 0–6 V output", ["2.50 V, set and checked before", "connecting; knob not touched after", "(no current limit)"], 11.5)
+    j7x, j7y = p["J7"]
+    s.wire([(795, 246), (795, 272), (j7x, 272), (j7x, j7y)], SUP, arrow=True)
+    s.label(678, 266, "red + / black COM → BNC→SMA", SUP)
+    # Pluto -> J1, J2 -> SSA, J3 terminated
+    y1 = p["J1"][1]
+    s.box(40, y1 - 45, 200, 90, "inst", "ADALM-Pluto (TX)", ["1.1 GHz CW, −5 dB", "(worst case +2.9 dBm)"], 11.5)
+    s.wire([(240, y1), p["J1"]], RF, arrow=True)
+    s.label(285, y1 - 8, "cable A", RF)
+    y2 = p["J2"][1]
+    s.box(720, y2 - 42, 200, 84, "inst", "Siglent SSA3021X", ["zero span at 1.1 GHz, RBW 30 kHz", "atten. 30 dB fixed, sweep 100 ms", "(input max +30 dBm)"], 11.5)
+    s.wire([p["J2"], (720, y2)], RF, arrow=True)
+    s.label(680, y2 - 8, "cable B", RF)
+    y3 = p["J3"][1]
+    s.wire([p["J3"], (690, y3)], RF)
+    s.box(690, y3 - 18, 120, 36, "part", "", ["50 Ω terminator"], 11, pad=23)
+    s.label(475, 535, "J4 / J5 (CAL line): not used", "#5F5E5A")
+    # USB
+    s.wire([(480, 120), (480, 136), (165, 136), (165, 150)], USB, dash=True, width=1.6)
+    s.wire([(165, 136), (26, 136), (26, y1 - 62), (140, y1 - 62), (140, y1 - 45)], USB, dash=True, width=1.6)
+    s.wire([(480, 136), (942, 136), (942, y2 - 58), (820, y2 - 58), (820, y2 - 42)], USB, dash=True, width=1.6)
+    s.steps(570, "M3: does the RF follow CTRL? Pass: one RF step per CTRL change, levels as in M1/M2, RF off after stopping.", [
+        "1. On: J6 open → supply on (VDD 2.50 V) → script sets the CGR-201 to 0.10 V → connect J6 → Pluto tone last.",
+        "2. Static: CTRL 0.10 V → RF ≈ −41 dBm (M2 level); CTRL 2.50 V → RF ≈ −10 dBm (M1 level). The CGR-201's levels read as off / on.",
+        "3. Toggle 0.10 ↔ 2.50 V, 10 ms each (as the 30 Nov pulse test). 20 sweeps of 100 ms: each shows ≈ 10 on/off levels, ≈ 31 dB apart.",
+        "4. Stop at 0.10 V: the RF goes back to ≈ −41 dBm and stays there (nothing latched on).",
+        "5. Off: Pluto off → CGR-201 to 0.10 V → disconnect J6 → supply off.",
+        "6. Never re-plug the CGR-201's USB while it is on J6: its output sits at −0.2 to −0.3 V until the first command.",
+        "7. Limits: the script refuses CTRL above 2.50 V (cgr_guard alone allows 3.00 V; CTRL max = VDD + 0.3 = 2.8 V).",
+        "   Speed (ns) is not tested here: that is K6. The CGR-201's own edges are slow and its timing is set over USB.",
     ])
-    s.legend(880)
-    s.save("wiring_m3_keying.svg", "M3 (DRAFT, to be reviewed): keying from CTRL (1 kHz), ED as the RF detector",
-           SUB.replace("Not run yet.", "Not run yet. Procedure under review: may be simplified."))
+    s.legend(796)
+    s.save("wiring_m3_keying.svg", "M3: keying, CGR-201 output toggles CTRL, SSA3021X watches the RF",
+           "Keying switch minimum test (KEYING-SWITCH-TEST-PLAN.md). Sofia, revised 7 Dec 2026 (replaces the ED version). Run 7 Dec: pass, 20/20 sweeps.")
 
 
 if __name__ == "__main__":

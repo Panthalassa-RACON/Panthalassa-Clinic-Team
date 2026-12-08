@@ -9,10 +9,10 @@ What changed from the 16 Nov draft:
   Wiring diagrams for each: `wiring_m0_power_up.svg` … `wiring_m3_keying.svg` (made by `make_wiring_diagrams.py`).
 - **Pluto level:** the old draft assumed the Pluto gives at most about −2 dBm. Our unit measured about 0 dBm at the 0 dB
   setting near 1.1 GHz and up to **+7.9 dBm worst case**, above the switch's +7 dBm. Run at **−5 dB or lower**.
-- **The SSA3021X spectrum analyzer is the meter for M1–M2** (reads dBm directly and reaches far below the ED's −30 dBm
-  floor, so M2 gives the real isolation). The ED appears only in M3, as a detector that turns RF on/off into a voltage
-  the CGR-201 can record; it is a measuring tool there, not a chain stage. No VNA is needed for the minimum.
-- **No extra pull-down resistor on the bench** (removed 6 Dec): the jumper or the divider already holds CTRL.
+- **The SSA3021X spectrum analyzer is the meter for M1–M3** (reads dBm directly and reaches far below the ED's −30 dBm
+  floor, so M2 gives the real isolation). In M3 it runs in zero span (power against time), so the ED is not needed in
+  the minimum at all (changed 7 Dec: the ED was M3's detector in the 6 Dec version). No VNA is needed for the minimum.
+- **No extra pull-down resistor on the bench** (removed 6 Dec): whatever drives CTRL (the supply in M0–M2, the CGR-201 output in M3) holds it.
 - **Guards for the switch's input side** are listed in one place (below). Output-side guards wait for M1–M3 data.
 - Datasheet numbers are from the ADG901/902 Rev. B datasheet as recorded in `../envelope_detector/LIMITS-AND-TEST-PLAN.md`.
   They are for the chip; the eval board adds connectors and traces. Re-check isolation and loss against the datasheet
@@ -46,9 +46,9 @@ sim `simulations/claude/01_jacon_system/`, block [9].)
 | Guard | Why |
 |---|---|
 | Power order: **VDD on first, then CTRL, then RF**; off in reverse | CTRL ≤ VDD + 0.3 V holds only while VDD is up |
-| **CTRL never open while VDD is on**: on the bench a jumper to GND or VDD (M0–M2), or the divider's lower 1 kΩ (M3) holds it. No separate pull-down resistor on the bench | Default is off (silent). A pull-down for the chain (FPGA driving CTRL) is decided at K8: FPGA pins can float or be pulled up while it boots *(ECP5 behaviour at power-up unverified)* |
-| CTRL from 5 V logic (CGR-201 digital out): 1 kΩ / 1 kΩ divider → 2.5 V. From 3.3 V (Icepi Zero GPIO): 1 kΩ / 2.2 kΩ → 2.3 V | CTRL ≤ VDD + 0.3 V |
-| **Check the eval board's CTRL input for a 50 Ω termination** (ohmmeter, board unpowered) before using a divider | A 50 Ω load would pull a 1 kΩ divider down to about 0.1 V: the switch would never turn on |
+| **CTRL never open while VDD is on**: on the bench the supply's COM or + (M0–M2), or the CGR-201 output at 0.10 V (M3) holds it. No separate pull-down resistor on the bench | Default is off (silent). A pull-down for the chain (FPGA driving CTRL) is decided at K8: FPGA pins can float or be pulled up while it boots *(ECP5 behaviour at power-up unverified)* |
+| CTRL from the CGR-201 generator output (M3): 0.10 V / 2.50 V directly, no divider, through `instruments/cgr_guard.py`, with a **2.50 V cap in the M3 script** (the guard itself allows 3.00 V). Connect J6 only after the output is set to 0.10 V: at power-up or after a USB re-plug it sits at −0.2 to −0.3 V. From 3.3 V (Icepi Zero GPIO, chain): 1 kΩ / 2.2 kΩ → 2.3 V | CTRL ≤ VDD + 0.3 V |
+| **Check the eval board's CTRL input for a 50 Ω termination** (ohmmeter, board unpowered) before using a divider. R1 on the IN line looks empty in the 7 Dec photo, so probably none (unverified) | A 50 Ω load would pull a 1 kΩ divider down to about 0.1 V: the switch would never turn on |
 | RF ≤ +7 dBm: Pluto at **−5 dB or lower**; in the chain, a 3 dB pad after the VCO (it measured +4.8 to +7.4 dBm) | Rated +7 dBm at 0 V bias |
 | No DC on RF1/RF2: DC block if the source has an offset; check the VCO's output for DC before connecting it | DC-coupled ports |
 | Wrist strap; no component legs in SMA sockets | 1 kV ESD |
@@ -58,13 +58,13 @@ Note on the Pluto guard: `comparator/test_c_30nov/pluto_guard.py` limits the pow
 not know about the switch's lower +7 dBm limit, so the −5 dB rule above has to be kept by hand. (The Pluto limits in that
 script stay as they are unless Sorin agrees: root `CLAUDE.md`.)
 
-Output side (switch → TX mixer, PA): decide after M1–M3 data. On the bench the output goes only into the ED (rated
-+17 dBm) or the SSA3021X, both far above anything the switch can pass.
+Output side (switch → TX mixer, PA): decide after M1–M3 data. On the bench the output goes only into the SSA3021X
+(input max +30 dBm) or, in the K-tests, the ED (rated +17 dBm), both far above anything the switch can pass.
 
 ## Minimum before the chain (M0–M3)
 
 The switch on its own: does it power up, pass, block and follow CTRL well enough to put it in the chain? Nothing from
-the chain (ED output, comparator, FPGA) drives CTRL here; CTRL is a jumper (M0–M2) or the CGR-201 digital out (M3).
+the chain (ED output, comparator, FPGA) drives CTRL here; CTRL is set by hand from the supply (M0–M2) or toggled by the CGR-201 generator output (M3).
 Wiring and step-by-step for each test are in the diagrams below the table.
 
 | # | Test | Setup | Measure | Pass |
@@ -72,22 +72,37 @@ Wiring and step-by-step for each test are in the diagrams below the table.
 | M0 | Power-up | VDD 2.5 V, 5 mA limit. CTRL to GND by a jumper, no RF. Then CTRL to VDD | Supply current; nothing warm | reads ≈ 0 mA in both states |
 | M1 | On-state loss | Pluto 1.1 GHz CW at −5 dB → cable A → thru → cable B → SSA3021X (reference); then the switch in place of the thru, CTRL jumper to VDD (2.5 V) | Tone level, reference and through the switch | loss ≤ ~1.5 dB (chip 0.8 dB + board) |
 | M2 | Off-state isolation | Same as M1, CTRL jumper to GND; analyzer reference level −20 dBm, RBW 1 kHz | Reference level minus off level; the floor with the Pluto off | ≥ ~35 dB (datasheet 38–40 dB) |
-| M3 | Keying | CTRL = 1 kHz square from the CGR-201 digital out through the 1k/1k divider (2.5 V); Pluto CW at −5 dB → switch → ED; CGR-201 ch A = CTRL, ch B = VENV | Count the VENV on/off edges against the CTRL edges; on and off levels | one VENV pulse per CTRL pulse, none missing or extra |
+| M3 | Keying | As M2 (Pluto CW at −5 dB → J1, J2 → SSA3021X, J3 terminated), CTRL (J6) from the CGR-201 generator output: first 0.10 V and 2.50 V held by hand, then toggled 0.10 ↔ 2.50 V every 10 ms (≈ 50 Hz). SSA3021X in zero span at 1.1 GHz, RBW 30 kHz, attenuation 30 dB fixed, sweep 100 ms | On and off levels; in 20 sweeps, the number of on/off levels against the number of CTRL changes the script logged; level after stopping at 0.10 V | on and off within ±1 dB of the M2 on/off reading (−10 / −41 dBm), every level fully on or fully off, one RF step per CTRL change, RF off after the stop |
 
 | What | Drawing (click to open) |
 |---|---|
 | M0: power-up | [wiring_m0_power_up.svg](wiring_m0_power_up.svg) |
 | M1: on-state loss | [wiring_m1_on_loss.svg](wiring_m1_on_loss.svg) |
 | M2: off-state isolation | [wiring_m2_off_isolation.svg](wiring_m2_off_isolation.svg) |
-| M3: keying (draft, to be reviewed) | [wiring_m3_keying.svg](wiring_m3_keying.svg) |
+| M3: keying (revised 7 Dec; run 7 Dec, pass) | [wiring_m3_keying.svg](wiring_m3_keying.svg) |
 
-**M3 is a draft and needs review (Sofia, 7 Dec 2026):** the procedure looks more complicated than the test should be.
-Options discussed and not decided: the ED with the CGR-201 (as drawn); the SDS1104X-E with ch 1 = CTRL and ch 2 = VENV
-(only if the probe is ≤ 10 pF, the ED's load limit); the SSA3021X in zero span as an RF detector without the ED (its
-shortest zero-span sweep time is unverified). The scope cannot show the 1.1 GHz tone itself (100 MHz bandwidth).
+**M3, revised 7 Dec 2026 (Sofia, with Claude).** The 6 Dec draft (CGR-201 "digital out" through a 1k/1k divider, the
+ED as detector, CGR-201 recording CTRL and VENV) looked more complicated than the test should be, and the "digital out"
+was a mistake: the CGR-201 toggles CTRL from its generator output, as in the 30 Nov pulse test
+(`comparator/test_c_30nov/cmp_cgr_only.py pulse --half-ms 10`). The revised M3 keeps the M2 wiring and changes only J6.
+
+What M3 shows: that the switch follows a CTRL that is driven electronically and repeatedly (not moved by hand), with the
+same on and off levels as M1/M2, no level in between, and nothing latched on when CTRL stops low. That is what has to
+hold before the FPGA drives CTRL (K8). What it does not show: switching speed (ns; that is K6 on the SDS1104X-E) or
+FPGA levels. 10 ms per level is the rate the CGR-201 toggled reliably on 30 Nov; the analyzer's zero-span trace has 751
+points (from the manual, not read from this unit), about 133 µs each at 100 ms, so each 10 ms level is about 75 points
+wide and every step is visible. RBW 30 kHz settles in tens of µs, well inside one point. Its floor, measured 7 Dec with no RF (zero
+span, 30 dB attenuation, positive-peak detector), is −62.4 dBm mean, −56.9 dBm peak: about 21 dB under the −41 dBm off
+level. At RBW 100 kHz it was −55.6 / −51.4 dBm, too close. The analyzer does not see CTRL, so the script
+logs each CTRL change and its time to compare with the trace (no second instrument on J6).
+The scope cannot show the 1.1 GHz tone itself (100 MHz bandwidth); the ED is left for K4 and K6.
+
+Script: `ks_ctrl_toggle.py` (written 7 Dec): the 30 Nov toggler with a 2.50 V
+cap, the SSA3021X zero-span read-out, and a per-sweep check (number of RF steps, length of each on/off stretch, points
+between the levels, mean on/off against the static levels). `set-off` puts the CGR-201 at 0.10 V before J6 is connected.
 
 Repeat M1 and M2 at 1.0 and 1.2 GHz if time allows.
-In M3 the CGR-201 is good to a few mV; say so with the results.
+In M3 the CGR-201 sets CTRL to within a few mV, far from the 0.7 / 1.7 V thresholds; say so with the results.
 
 After M0–M3 pass, the chain step is K8 below.
 
@@ -99,7 +114,7 @@ After M0–M3 pass, the chain step is K8 below.
 | K2 | Isolation over frequency | VNA S21 with CTRL = GND, 0.5–2.5 GHz (M2 already covers 1.0–1.2 GHz on the SSA3021X) | S21 | about 38–40 dB at 1 GHz | ≥ 35 dB at 1.0–1.2 GHz |
 | K3 | Match, both states | VNA S11 and S22, on and off | Return loss | absorptive: good in both states | ≥ 15 dB at 1.0–1.2 GHz |
 | K4 | Control threshold | CW through the switch into the ED; raise CTRL slowly 0 → 2.5 V (pot from VDD) | CTRL voltage where VENV jumps | between 0.7 and 1.7 V | switches once, no chatter |
-| K6 | Keying, fast | Same as M3, on the SDS1104X-E with a fast CTRL edge | Delay CTRL → VENV 50 %, rise and fall | 3.6 ns / 5.8 ns, plus 2–4 ns from the ED | under 15 ns total; record |
+| K6 | Keying, fast | Pluto CW → switch → ED; SDS1104X-E ch 1 = CTRL, ch 2 = VENV (probe ≤ 10 pF, the ED's load limit), fast CTRL edge | Delay CTRL → VENV 50 %, rise and fall | 3.6 ns / 5.8 ns, plus 2–4 ns from the ED | under 15 ns total; record |
 | K7 | Control feedthrough | No RF in, input terminated in 50 Ω; scope on the output (50 Ω) while CTRL toggles | Spike at each edge | a few mV | record |
 | K8 | Chain | ED → comparator → FPGA (or computer) → CTRL; Pluto pulses in | One keyed burst per detected pulse | — | no missed or extra bursts |
 
@@ -107,7 +122,7 @@ After M0–M3 pass, the chain step is K8 below.
 
 ## Open items
 
-- **M3 procedure to be reviewed** before it is run (see the note under the M0–M3 table).
+- **M3 revised 7 Dec** (note under the M0–M3 table); run on 7 Dec: pass (20/20 sweeps; `KS-BENCH-NOTES-SOFIA.md`).
 
 - **Eval-board details:** connector names, how VDD and CTRL come in, whether CTRL has a 50 Ω termination, whether
   there is a calibration thru line. Photo of both sides needed.

@@ -1,0 +1,35 @@
+CGR-201 C2BKNPC: CTRL on 2.500 V (code 3488), off 0.100 V (code 2280); cap 2.50 V
+toggle every 10.0 ms; 20 toggling sweeps of 100.0 ms, 3 after; SSA3021X zero span near 1.1000 GHz, RBW 30 kHz, attenuation 30 dB fixed
+tone with CTRL on: 1.099987 GHz, -10.07 dBm (RBW 10 kHz)
+analyzer: span_hz 0.0, rbw_hz 30000.0, sweep_s 0.1005, att_db 30.0, detector POSitive
+static_on  CTRL 2.500 V: mean  -10.02 dBm, min  -10.04, max  -10.00 (751 points)
+static_off CTRL 0.100 V: mean  -40.34 dBm, min  -40.88, max  -39.69 (751 points)
+on/off ratio 30.32 dB (M2, 7 Dec: 30.8 dB)
+toggle  0: 10 RF steps (CTRL changes logged ~11), stretches   7.9- 12.5 ms (CTRL gaps up to  12.2), between 1, on +0.00 dB, off -0.00 dB  ok
+toggle  1: 10 RF steps (CTRL changes logged ~10), stretches   7.9- 11.7 ms (CTRL gaps up to  11.7), between 1, on -0.00 dB, off -0.01 dB  ok
+toggle  2: 10 RF steps (CTRL changes logged ~10), stretches   8.0- 12.5 ms (CTRL gaps up to  12.3), between 0, on +0.00 dB, off -0.00 dB  ok
+toggle  3: 10 RF steps (CTRL changes logged ~10), stretches   8.6- 11.1 ms (CTRL gaps up to  11.2), between 2, on +0.00 dB, off -0.00 dB  ok
+toggle  4: 10 RF steps (CTRL changes logged ~10), stretches   8.2- 11.0 ms (CTRL gaps up to  11.2), between 2, on -0.00 dB, off -0.00 dB  ok
+toggle  5: 10 RF steps (CTRL changes logged ~10), stretches   8.7- 11.4 ms (CTRL gaps up to  10.8), between 1, on -0.00 dB, off +0.01 dB  ok
+toggle  6: 10 RF steps (CTRL changes logged ~11), stretches   8.2- 12.1 ms (CTRL gaps up to  11.9), between 3, on -0.00 dB, off -0.01 dB  ok
+toggle  7: 10 RF steps (CTRL changes logged ~11), stretches   8.3- 12.3 ms (CTRL gaps up to  12.1), between 1, on -0.00 dB, off -0.01 dB  ok
+toggle  8: 10 RF steps (CTRL changes logged ~11), stretches   8.2- 11.9 ms (CTRL gaps up to  12.1), between 1, on -0.00 dB, off -0.01 dB  ok
+toggle  9: 10 RF steps (CTRL changes logged ~11), stretches   7.9- 12.6 ms (CTRL gaps up to  12.5), between 1, on -0.00 dB, off +0.01 dB  ok
+toggle 10: 10 RF steps (CTRL changes logged ~10), stretches   8.7- 11.1 ms (CTRL gaps up to  11.3), between 1, on -0.00 dB, off -0.01 dB  ok
+toggle 11: 10 RF steps (CTRL changes logged ~11), stretches   8.2- 12.1 ms (CTRL gaps up to  12.1), between 0, on -0.00 dB, off -0.00 dB  ok
+toggle 12: 10 RF steps (CTRL changes logged ~11), stretches   8.7- 10.7 ms (CTRL gaps up to  11.7), between 0, on -0.00 dB, off -0.01 dB  ok
+toggle 13: 10 RF steps (CTRL changes logged ~10), stretches   8.0- 12.1 ms (CTRL gaps up to  12.2), between 4, on -0.00 dB, off +0.02 dB  ok
+toggle 14: 10 RF steps (CTRL changes logged ~10), stretches   8.3- 12.1 ms (CTRL gaps up to  12.2), between 3, on -0.00 dB, off -0.02 dB  ok
+toggle 15: 10 RF steps (CTRL changes logged ~10), stretches   8.2- 12.3 ms (CTRL gaps up to  12.4), between 0, on +0.00 dB, off -0.01 dB  ok
+toggle 16: 10 RF steps (CTRL changes logged ~10), stretches   8.3- 11.9 ms (CTRL gaps up to  12.0), between 1, on -0.00 dB, off -0.01 dB  ok
+toggle 17: 10 RF steps (CTRL changes logged ~10), stretches   7.8- 12.1 ms (CTRL gaps up to  12.1), between 2, on -0.00 dB, off +0.00 dB  ok
+toggle 18: 10 RF steps (CTRL changes logged ~10), stretches   8.2- 12.2 ms (CTRL gaps up to  12.4), between 1, on -0.00 dB, off +0.01 dB  ok
+toggle 19: 10 RF steps (CTRL changes logged ~10), stretches   8.3- 11.3 ms (CTRL gaps up to  12.2), between 1, on -0.00 dB, off +0.00 dB  ok
+toggling stopped at CTRL off after 749 CTRL changes; 20/20 sweeps ok
+after   0: mean  -40.34 dBm (+0.00 dB vs static off), max  -39.70  off, ok
+after   1: mean  -40.34 dBm (+0.00 dB vs static off), max  -39.71  off, ok
+after   2: mean  -40.33 dBm (+0.01 dB vs static off), max  -39.52  off, ok
+CGR-201 C2BKNPC at CTRL off 0.100 V
+SSA3021X back to a 1 MHz span, RBW 1 kHz, continuous (attenuation stays 30 dB fixed)
+saved /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_ctrl_toggle_20261207_210716.csv
+saved /Users/sgfx/Desktop/HMC/Clinic/Panthalassa-Clinic-Team/keying_switch/data/ks_ctrl_toggle_20261207_210716.npz
