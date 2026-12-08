@@ -19,6 +19,8 @@ done: who, what, date.
   the stage input directly at −0.35 to +0.40 V, because the phase detector output it stands in for swings −62 to +120 mV
   (pad10hfp2, 1130–1330 MHz). Levels go through `pd_opamp_fpga_adc/cgr201_dc_windows.py` (DC only, per-unit calibration,
   checked before every send). `instruments/cgr_guard.py` and its 0.10–3.00 V limits are unchanged for everyone else.
+- Emmy (with Claude), new folder `antenna/`, 8 Dec 2026: test procedure for the unmarked horn and the R120 Vivaldi
+  on the HP 8720ES (gain, match, pattern, isolation). Not run yet. `radar_test/racon/` gains not touched.
 
 ## Decisions, 3 Dec 2026 (Sofia and Sorin)
 

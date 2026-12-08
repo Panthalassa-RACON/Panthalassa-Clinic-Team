@@ -91,6 +91,7 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 | `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026; see its `README.md`). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) Sofia's Test C (`COMPARATOR-TEST-C-SOFIA.md`, 30 Nov, envelope detector → comparator; scripts in `test_c_30nov/`) and Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. CGR-201 driver and guard in `instruments/`. |
 | `instruments/` | Shared instrument drivers and safety guards: CGR-201 driver `cgr201_termios.py`, `cgr_guard.py` (the only way to set a CGR-201 level) and its calibration `cgr_dc_cal.json`, WB-SG1 `wbsg1.py`. |
 | `keying_switch/` | ADG901 keying switch: test plan (16 Nov 2026), not run yet. |
+| `antenna/` | Horn and R120 Vivaldi antenna tests on the HP 8720ES (procedure, 8 Dec 2026, not run yet) and a draft design note on the JACON antenna options. See its `README.md`. |
 | `pluto_characterization/` | ADALM-Pluto TX output measured straight into the spectrum analyzer: level against attenuation setting, frequency, tone scale; spectra; drift. `pluto_tx_calibration.csv` is the setting-to-dBm table. |
 | `sdr/` | `pluto_cw.py`: Pluto tone control with a hard power limit. `pluto_safe_tx.grc`: GNU Radio flowgraph with the same limit. |
 | `signal_hound/` | Python wrapper for the Signal Hound SM200B. |
