@@ -1,0 +1,61 @@
+name: Build site
+
+# Builds site/ into docs/ on every push to main, from the repository alone (REPO-STATUS D2, agreed 3 Dec 2026).
+# Nobody commits docs/ by hand any more; edit site/ (or the Markdown it reads) and push.
+# Tabs that still need files from one computer are carried over unchanged under a flag: CARRY_OVER in site/build_site.py.
+# A failed build leaves the published page as it was; the reason is in this run's log (Actions tab, red cross by the commit).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # plot dates come from git history
+          filter: blob:none     # history without every old file version (the repository is about 2.4 GB)
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install numpy
+
+      - name: Build
+        run: python3 site/build_site.py
+
+      - name: Commit docs/ if it changed
+        run: |
+          git config user.name "site-build"
+          git config user.email "site-build@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "docs/ unchanged"
+            exit 0
+          fi
+          git commit -m "Site rebuilt from ${GITHUB_SHA::7} by the site Action"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Ask GitHub Pages to publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request not accepted; Pages may publish on its own"

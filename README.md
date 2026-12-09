@@ -18,8 +18,11 @@ Several people take data on different computers, many with their own Claude. Bef
 ## The website
 
 - Source: `site/`. Built page served by GitHub Pages: `docs/index.html`, with exactly the images it uses in `docs/img/`.
+- Address: https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/ (the repository moved to the Panthalassa-RACON
+  organization on 8 Dec 2026; the old `sorin-jayaweera.github.io` address no longer works).
 - GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
-- `docs/` is generated: never edit it by hand.
+- `docs/` is generated **by the site Action** (`.github/workflows/site.yml`) on every push to `main`: never edit or commit it by
+  hand (the one exception is `docs/human_notes.html`).
 
 ### How the source is laid out
 
@@ -63,7 +66,9 @@ python3 site/build_site.py --backup ~/JACON     # also: one-file copy with every
 ```
 
 The build writes nothing outside `docs/` unless `--backup` names a folder (for example a Dropbox or USB folder on your own computer).
-Then commit and push; GitHub Pages updates in about a minute.
+Run it locally only to preview: push the source change without `docs/`, and the site Action rebuilds and publishes the page
+(a few minutes). Two tabs, File locations and Look-up tables, still need files from Sorin's computer; until those are committed
+the Action carries them over unchanged under a flag (`CARRY_OVER` in `site/build_site.py`, REPO-STATUS D2).
 
 With Claude Code: open this repository and ask for the change. The rule the site follows is on the page itself:
 one tab per part, and each part has Specs, Expected behavior, Test plan and Results. Numbers and how they were
@@ -107,7 +112,7 @@ Because the Action commits to `main`, run `git pull --rebase` before you push.
 | `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
 | `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
 | `tools/` | `build_review.py`, which builds `review/` from the issues. |
-| `docs/` | Built website for GitHub Pages. Do not edit by hand; it is overwritten by `site/build_site.py`. |
+| `docs/` | Built website for GitHub Pages, written by the site Action. Do not edit or commit by hand (except `docs/human_notes.html`). |
 | `data/` | Early hand-recorded tests (Sept–Oct) and `plotPhaseDetectorTest.m`. |
 
 ## Instruments the scripts talk to

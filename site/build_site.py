@@ -23,8 +23,8 @@ ROOT = HERE.parent
 CAL = ROOT / "phase_detector_calibration" / "phase_detector_calibration_run3_cleanDC_0p02V_steps.csv"
 
 W, H = 172, 68
-REPO = "Sorin-Jayaweera/Panthalassa-Clinic-Team"
-PAGES_URL = "https://sorin-jayaweera.github.io/Panthalassa-Clinic-Team/"
+REPO = "Panthalassa-RACON/Panthalassa-Clinic-Team"   # moved from Sorin-Jayaweera/ to the Panthalassa-RACON organization, 8 Dec 2026
+PAGES_URL = "https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/"
 # key, label, part number, x, y (centre), status, link target, spec line 1, spec line 2
 # status: tested = every test in its plan is done (green); partial = some tests done (yellow);
 #         have = part on hand, not tested; none = not on hand or not chosen
@@ -50,7 +50,7 @@ BLOCKS = [
     ("pa", "Power amp", "not chosen", 935, 137, "none", "pi-pa", "about 1 W out", ""),
     ("filter", "Image filter", "VHF-8400+", 935, 229, "have", "tab-filter", "loss < 3 dB at 9.3-9.5", "8.3 GHz LO: only 3-5 dB"),
     ("txmixer", "TX mixer", "ZX05-14LH-S+", 935, 321, "have", "tab-rxmixer", "loss 7.7 dB, LO +10 dBm", "max in +17 dBm"),
-    ("key", "Keying switch", "ADG901", 935, 610, "none", "pi-key", "turns the reply on/off", ""),
+    ("key", "Keying switch", "ADG901", 935, 610, "partial", "pi-key", "loss 1.0 dB, off 31.8 dB at 1.1 GHz", "CTRL on above 1.25 V"),
     ("vco", "VCO", "CVCO55BE-0800-1600", 935, 892, "partial", "tab-vco", "+6 dBm, 11.5 V", "1.0-1.2 GHz at 4.8-7.8 V"),
 ]
 POS = {b[0]: (b[3], b[4]) for b in BLOCKS}
@@ -463,6 +463,35 @@ def git_dates():
     return dates
 
 
+# Tabs built from files that exist only on Sorin's Windows computer (REPO-STATUS D2). The site is built by a GitHub Action
+# (.github/workflows/site.yml) from the repository alone, where those files are missing. Until their data is committed,
+# these tabs are carried over unchanged from the published docs/index.html, under a visible flag. To lift it for a tab:
+# commit what it reads (or change it to read committed files), remove its line here, rebuild, and check the tab.
+CARRY_OVER = {
+    "tab-files": "it reads the disks of Sorin's Windows computer (C:\\racon_raw, the backup drive, the Dropbox folder). "
+                 "To fix: build it from a committed inventory file (REPO-STATUS D2).",
+    "tab-lut": "its 900 to 1200 MHz table uses a newer <code>phase_detector_calibration/lut_p162x4_mixer.csv</code> that is only on "
+               "Sorin's computer (REPO-STATUS S2). To fix: commit that file.",
+}
+CARRY_START, CARRY_END = "<!--carried-over-->", "<!--/carried-over-->"
+
+
+def carried_over(tid, why, fresh):
+    """The tab as published in docs/index.html, with a flag on top; the fresh build if the published page lacks it."""
+    import re
+    old = ROOT / "docs" / "index.html"
+    m = re.search(r'<div class="panel" id="%s"[^>]*>\n(.*?)\n</div>\n(?=<div class="panel" id=|</main>)' % re.escape(tid),
+                  old.read_text(encoding="utf-8") if old.exists() else "", re.S)
+    if not m:
+        print(f"{tid}: not in the published page, built fresh")
+        return fresh
+    body = re.sub(re.escape(CARRY_START) + ".*?" + re.escape(CARRY_END), "", m.group(1), flags=re.S)
+    flag = (CARRY_START + '<div class="item" style="border:2px solid #c26a1b;padding:8px 12px;margin:8px 0">'
+            "<b>&#9888; Frozen copy, not rebuilt.</b> This tab is shown as it was last built on Sorin's computer (6 Dec 2026), "
+            f"because {why} Everything else on this page is rebuilt from the repository on every push.</div>" + CARRY_END)
+    return flag + body
+
+
 def main(backup=None):
     schem = ("<h2>Schematic</h2>" + C.p("Click a block to open that part.") + status_section()[0]
              + '<div class="bar"><span>Show in each block:</span><span class="switch" role="group" aria-label="Schematic view">'
@@ -494,6 +523,8 @@ def main(backup=None):
     import content_data_index as CDX          # data sets found by the 16 Nov audit, appended to their tabs
     for tid, extra in CDX.tabs().items():
         panels[tid] = panels[tid] + extra
+    for tid, why in CARRY_OVER.items():
+        panels[tid] = carried_over(tid, why, panels[tid])
     tabs = '<div class="tabs" role="tablist">' + "".join(
         f'<button type="button" role="tab" data-panel="{tid}" aria-selected="{"true" if i == 0 else "false"}">{name}</button>' for i, (tid, name) in enumerate(TABS)) + "</div>\n"
     body = "".join(f'<div class="panel" id="{tid}"{"" if i == 0 else " hidden"}>\n{panels[tid]}\n</div>\n' for i, (tid, _) in enumerate(TABS))

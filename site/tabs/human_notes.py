@@ -26,7 +26,7 @@ TEMPLATE = """<!--
   Any HTML works inside: paragraphs, bold, lists, links, and img tags pointing at plots in the img folder.
 
   Two ways to edit:
-    1. On GitHub: https://github.com/Sorin-Jayaweera/Panthalassa-Clinic-Team/edit/main/docs/human_notes.html
+    1. On GitHub: https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/edit/main/docs/human_notes.html
        Commit, and the site shows it about a minute later.
     2. In Dropbox: clinic\\claude\\docs\\human_notes.html, then commit and push (or ask Claude to).
   Deleting a section removes the note.
@@ -107,7 +107,7 @@ def id_list(page):
 HOWTO = f"""<h3 id="human-notes-howto">Hand-written notes (gold)</h3>
 <p>Text highlighted <span style="background:{COLOR};color:#1a1400;padding:0 4px">like this</span> was written by a person, not generated.
 All of it lives in one file, <code>docs/human_notes.html</code> in the repository
-(<a href="https://github.com/Sorin-Jayaweera/Panthalassa-Clinic-Team/edit/main/docs/human_notes.html">edit it on GitHub</a>).
+(<a href="https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/edit/main/docs/human_notes.html">edit it on GitHub</a>).
 Each <code>&lt;section data-for="ID"&gt;...&lt;/section&gt;</code> in it shows up at the top of the tab or section with that id
 (<code>data-pos="bottom"</code> for the end). Any HTML works inside. Rebuilding the site never changes that file; a note stays until someone edits or deletes it.</p>
 <details class="item" id="human-notes-ids"><summary>Every tab and section id</summary><div class="body">@@IDS@@</div></details>

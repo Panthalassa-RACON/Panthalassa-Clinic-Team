@@ -6,6 +6,26 @@ it, a name. The rules that follow from these decisions are in `CLAUDE.md`.
 
 **Status key:** ✅ done · ⏸️ left as is on purpose · 🚩 flagged, needs a decision · 🔜 agreed, not done yet · ℹ️ note only
 
+## 🚩 For Sorin (9 Dec 2026): the site now builds itself; two tabs need your data
+
+The repository moved to the **Panthalassa-RACON** organization (8 Dec). New address of the page:
+https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/ (the old `sorin-jayaweera.github.io` one gives 404). Run
+`git remote set-url origin https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team.git` on your computer.
+
+Since 9 Dec a **GitHub Action builds the site on every push** (D2). **Please stop committing `docs/`**: push the `site/` or data
+change only; build locally just to preview. The Action builds from the repository alone, so anything only on your computer
+does not reach the page. Two tabs still depend on it and are frozen as they were on 6 Dec, with a flag on the page:
+
+1. **Look-up tables:** commit `phase_detector_calibration/lut_p162x4_mixer.csv` (your newer copy; part of S2), then delete the
+   `"tab-lut"` line from `CARRY_OVER` in `site/build_site.py` and push. Check the 900 to 1200 MHz table on the page.
+2. **File locations:** it reads your disks (`C:\racon_raw`, the backup drive, the Dropbox folder). Make it read a committed
+   inventory file instead (for example `data/file_inventory.csv`: path, size, date, where the copy lives), written by a script
+   you run on your computer, then delete the `"tab-files"` line from `CARRY_OVER` and push.
+3. **Code library:** the `backup/` scripts (`descriptions.py`, `organize_backup.py`, …) are no longer listed because they are
+   not in the repository. Commit them if they should be on the page.
+4. While S2 is open, your uncommitted files and the raw data on your computer and backup drive are the only copies. After
+   graduation they must live somewhere the Prof owns (see the discussion of raw-data storage with the move to the organization).
+
 ## In progress
 
 Add a line before changing a shared area (a folder used by others, a `site/tabs/` module, `instruments/`), and remove it when
@@ -29,7 +49,7 @@ These answer the questions Sorin's Claude listed on 3 Dec (measured at commit `f
 | # | Question | Decision |
 |---|---|---|
 | D1 | Rename the audit and add a root `CLAUDE.md`? | ✅ Yes. Three files with different readers: `README.md` (people: what is where), `CLAUDE.md` (fixed rules every agent loads; `AGENTS.md` points other tools to it), `REPO-STATUS.md` (this file: changes daily). Plus a `CLAUDE.md` and a `README.md` in each part folder. |
-| D2 | Who does full site builds? | 🔜 Neither computer: a **GitHub Action** builds `site/` → `docs/` on every push (Sofia agreed). Needs first: the build reads only files in the repository and stops with a clear list if one is missing; plot dates from git, not file times; the Files tab from a committed inventory file instead of local disks. Until then: build with `python3 site/build_site.py` and commit `docs/` with the source change. **3 Dec (Sofia):** plot dates now come from git (last change to each file's content; a pure move keeps the earlier date), and the data index lists scripts in sorted order, so those two are the same on every computer. Still different between computers: file sizes (Windows checkouts have CRLF line ends), the Files tab (reads the clinic computer's disks), the look-up tables (built from data not committed yet on the clinic computer), and Code-tab entries for scripts that exist only there (`backup/`). For that reason the 3 Dec push replaced only the Comparator, Code, Gear and All plots parts of the page, not a full Mac build. The Action needs a checkout with history (`fetch-depth: 0`, `filter: blob:none`) for the dates. |
+| D2 | Who does full site builds? | ✅ **9 Dec 2026 (Sofia, with Claude): a GitHub Action builds `site/` → `docs/` on every push to `main`** (`.github/workflows/site.yml`) and asks Pages to publish. Nobody commits `docs/` by hand any more (except `docs/human_notes.html`). Tested from a clean copy of the repository: everything builds from committed files except two tabs, which are carried over unchanged from the last published page under a visible "Frozen copy" flag (`CARRY_OVER` in `site/build_site.py`): **File locations** (reads Sorin's disks) and **Look-up tables** (newer `lut_p162x4_mixer.csv` only on Sorin's computer). The Code library now lists only scripts in the repository (Sorin's `backup/` scripts dropped off: not committed). Sorin's part: see the 🚩 box at the top of this file. Earlier history of this item: 🔜 Neither computer: a **GitHub Action** builds `site/` → `docs/` on every push (Sofia agreed). Needs first: the build reads only files in the repository and stops with a clear list if one is missing; plot dates from git, not file times; the Files tab from a committed inventory file instead of local disks. Until then: build with `python3 site/build_site.py` and commit `docs/` with the source change. **3 Dec (Sofia):** plot dates now come from git (last change to each file's content; a pure move keeps the earlier date), and the data index lists scripts in sorted order, so those two are the same on every computer. Still different between computers: file sizes (Windows checkouts have CRLF line ends), the Files tab (reads the clinic computer's disks), the look-up tables (built from data not committed yet on the clinic computer), and Code-tab entries for scripts that exist only there (`backup/`). For that reason the 3 Dec push replaced only the Comparator, Code, Gear and All plots parts of the page, not a full Mac build. The Action needs a checkout with history (`fetch-depth: 0`, `filter: blob:none`) for the dates. |
 | D3 | Rewrite history? | 🔜 **Yes, once**, at a time Sofia and Sorin agree, after the clinic computer has pushed everything; everyone re-clones afterwards. **Remove:** `chaos_scope/` (114 MB, not racon work, public repo), the old plot copies from the automatic commits (about 1.06 GB), the 21 old `JACON_notes_backup.html` versions (69 MB). **Keep:** the Furuno raw I/Q, `radar_test/furuno_raw_iq_one_rotation_9nov_15m/` (1.07 GB): needed for now. Expected size after: about 1.2 GB (from 2.43 GB). Sorin: save a copy of `chaos_scope/` elsewhere first if you want it. Then delete the merged branch `comparator-tests`. |
 | D4 | Reorganise `phase_detector_calibration/` (C1) and add READMEs everywhere? | 🔜 Yes. Sorin does `phase_detector_calibration/` (one subfolder per run or topic, each with a README), only while no run writes there, fixing every script path it breaks. Each person writes the READMEs for their own folders (minimum contents in `CLAUDE.md`). |
 | D5 | Where do raw data sets go? | ✅ `<part>/raw_data/<YYYYMMDD>_<test_name>/`, with `README.md` and `SHA256SUMS` in git and the data itself git-ignored (rule in `.gitignore`). Large one-off sets only when the team asks. Existing raw locations stay; their READMEs say where. |

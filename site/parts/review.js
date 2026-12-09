@@ -7,8 +7,8 @@
     if (rs) rs.textContent = "The notes are listed on the GitHub copy of this page. This copy has its own highlights and comments (press Edit).";
     return;
   }
-  var REPO = "Sorin-Jayaweera/Panthalassa-Clinic-Team";
-  var SITE = "https://sorin-jayaweera.github.io/Panthalassa-Clinic-Team/";
+  var REPO = "Panthalassa-RACON/Panthalassa-Clinic-Team";
+  var SITE = "https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/";
   var KINDS = { validated: "ok", question: "q", comment: "c", change: "c" };
   var NAMES = { validated: "Validated", question: "Under question", comment: "Comment", change: "Suggested change" };
   var statusEl = document.getElementById("doc-status"), readBtn = document.getElementById("mode-read"), editBtn = document.getElementById("mode-edit");

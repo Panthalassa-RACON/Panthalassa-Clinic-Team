@@ -75,9 +75,12 @@ work for prefers otherwise, and then say what you did instead.
   with one exception: `docs/human_notes.html` is hand-written and **must not** be overwritten.
 - Images: `fig("folder/file.png", caption)` with a path from the repository root. The build copies exactly the images
   the page uses and stops with a list if one is missing. Never copy images into `site/` or `docs/` yourself.
-- Build: `python3 site/build_site.py` (writes only `docs/`), and commit `docs/` together with the source change.
-  Planned (`REPO-STATUS.md`): a GitHub Action builds `docs/` on every push, after which nobody commits `docs/`.
-- **must:** on a merge conflict in `docs/`, never merge by hand: take either side, rebuild, commit.
+- Build: **a GitHub Action (`.github/workflows/site.yml`) builds `docs/` from the repository on every push to `main`**
+  (since 9 Dec 2026). Push only the source change; **do not commit `docs/`** (except `docs/human_notes.html`). To preview,
+  run `python3 site/build_site.py` locally and don't commit its output. If the Action fails, the page stays as it was and
+  the reason is in the run's log (Actions tab). The build may read only files in the repository: anything it needs from
+  one computer must be committed first. Tabs not yet there are carried over under a flag (`CARRY_OVER` in `site/build_site.py`).
+- **must:** on a merge conflict in `docs/`, never merge by hand: take either side and push; the site Action rebuilds it.
 - Each part tab has Specs, Expected behavior, Test plan and Results (`part_tab()` in `site/tabs/content_parts.py`).
   How a part's results look inside that is up to whoever took the data.
 

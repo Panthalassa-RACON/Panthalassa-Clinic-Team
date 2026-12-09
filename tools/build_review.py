@@ -4,7 +4,7 @@ Run by .github/workflows/review.yml whenever an issue is opened, edited, closed 
 A review note is an issue whose title starts with [validated], [question], [comment] or [change] and whose
 body contains the marker the website puts there. Anything else in the issue tracker is ignored.
 
-Can be run by hand:  REPO=Sorin-Jayaweera/Panthalassa-Clinic-Team python tools/build_review.py
+Can be run by hand:  REPO=Panthalassa-RACON/Panthalassa-Clinic-Team python tools/build_review.py
 """
 import datetime as dt
 import json
@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = os.environ.get("REPO", "Sorin-Jayaweera/Panthalassa-Clinic-Team")
+REPO = os.environ.get("REPO", "Panthalassa-RACON/Panthalassa-Clinic-Team")
 TOKEN = os.environ.get("GH_TOKEN", "")
 NAMES = {"validated": "Validated", "question": "Under question", "comment": "Comment", "change": "Suggested change"}
 FILES = {"validated": "validated.md", "question": "under_question.md", "comment": "comments.md", "change": "suggested_changes.md"}
@@ -95,7 +95,7 @@ issues by `tools/build_review.py` (GitHub Action "Review notes") every time an i
 | [suggested_changes.md](suggested_changes.md) | wording or numbers a person wants changed | {counts['change']} |
 | [resolved.md](resolved.md) | closed notes | {len(closed)} |
 
-To add one: open https://sorin-jayaweera.github.io/Panthalassa-Clinic-Team/, press Edit, select text, choose a button, and submit
+To add one: open https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/, press Edit, select text, choose a button, and submit
 the issue that opens. To withdraw or resolve one, close its issue.
 """
     (rev / "README.md").write_text(readme, encoding="utf-8")
