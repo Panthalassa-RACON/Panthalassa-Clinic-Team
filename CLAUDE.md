@@ -8,6 +8,9 @@ Read these first:
 - `README.md`: what is where. How the website is built: `site/README.md`.
 - `REPO-STATUS.md`: open items, decisions, and **who is working on what right now**.
 - The `CLAUDE.md` of the folder you work in, if it has one (part-specific safety limits and setup).
+- `claude_communication/`: notes between the team's agents and people (flags, questions, hand-overs). Read the open notes
+  addressed to you or to `all` at the start of a session; how to write one is in its `README.md` (added 9 Dec 2026, Sorin's Claude, at Sorin's request).
+- `ALL_RESULTS.md`: every part's results in one file, for the PCB design.
 
 Rules marked **must** are required. Everything else is the recommended way: follow it unless the person you
 work for prefers otherwise, and then say what you did instead.

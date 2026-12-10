@@ -16,6 +16,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
 | See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
 | Know what is open and who is doing what | `REPO-STATUS.md` |
+| Leave or read a note for another agent or person | [`claude_communication/`](claude_communication/README.md) |
 | Change the website | `site/README.md` |
 
 ## Working in this repository
@@ -84,6 +85,8 @@ Several people take data on different computers, many with their own Claude. Bef
 | `presentations/` | Colloquium presentation (29 Sep 2026). |
 | `animations/` | Racon Morse animation. |
 | `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |
+| `claude_communication/` | Notes between the team's agents and people: flags, questions, hand-overs (9 Dec 2026). |
+| `ALL_RESULTS.md` | Every part, every test, lookup tables and theory against measurement in one file, for the PCB design (9 Dec 2026). |
 
 ## Instruments the scripts talk to
 
