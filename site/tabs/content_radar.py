@@ -234,7 +234,7 @@ RADAR = "".join([
          p("<b>Caution:</b> the 26 Oct leak tests (log tests 16&ndash;26) show the radar reaches the SM200B directly at about &minus;20 to &minus;31 dBm. Power readings with 29 dB pads that are within 20 dB of that (tests 7&ndash;18) are partly leakage.")),
     item("rad-spike", "Spike max-hold exports, 100 kHz and 3 MHz RBW",
          fig("furuno_spike_maxhold_9370-9430MHz_rbw100kHz_vs_3MHz_11m_14dB_pads.png", "Spike max-hold spectra of the radar at 100 kHz and 3 MHz RBW, with markers"),
-         ul(["Sorin's exports from Spike: <code>data/furuno_characterization/14db8G_11meters_100khzrbw.csv</code> and <code>14db8G_11meters_3mhzrbw.csv</code>. Plot made by <code>radar_test/plot_spike_exports.py</code>.",
+         ul(["Sorin's exports from Spike: <code>radar_test/furuno_characterization/14db8G_11meters_100khzrbw.csv</code> and <code>14db8G_11meters_3mhzrbw.csv</code>. Plot made by <code>radar_test/plot_spike_exports.py</code>.",
              "Setup: Vivaldi at 11.3 m facing the radar, AN-72 foam on the radar, whiteboard out, 14 dB of 8 GHz pads, manual attenuator at 0 dB.",
              "100 kHz RBW: peak &minus;44.7 dBm at 9403.008 MHz, &minus;3 dB width 1.27 MHz. Sidelobes on the high side at +2.05, +3.47, +5.20, +6.62 MHz: &minus;10.0, &minus;14.6, &minus;17.1, &minus;19.3 dB. Their spacing (about 1.5 MHz) gives a pulse width of about 0.68 &micro;s.",
              "3 MHz RBW: peak &minus;20.5 dBm (9.0 &micro;W) at 9403.594 MHz. This filter is wide enough to hold the pulse, so this is close to the true pulse peak and agrees with the I/Q measurement (&minus;22 dBm).",

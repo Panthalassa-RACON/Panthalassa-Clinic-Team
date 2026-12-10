@@ -20,7 +20,7 @@ and the file it comes from; mark guesses as *Unverified: …*), then add the fol
 | LNA | ZX60-5123LN+ (bench) | results: `amplifiers/README.md` | not yet |
 | RX mixer, IF amp, image filter | | `mixers/README.md`, `amplifiers/README.md`, `image_filter/README.md` | not yet |
 | LO buffer | ZX60-14012L-S+ | `lo_buffer_test/` | not yet |
-| VCO | CVCO55BE-0800-1600 | `vco_rise_time/`, `measurements/vco/` | not yet |
+| VCO | CVCO55BE-0800-1600 | `vco/` (start page), `vco_rise_time/` | not yet |
 | Splitter, phase detector | ZFRSC-42-S+, ZX05-30W-S+ | `phase_detector_calibration/` | not yet |
 | Keying switch | ADG901 | `keying_switch/PCB-NOTES.md` | yes, 9 Dec 2026 |
 

@@ -40,6 +40,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | `sm200b_monitor.py` → `monitor_20261025_*.csv`, `monitor_live.txt` | Peak power against time while the radar ran |
 | `sm200b_scan.py` → `scans/` | Baseline and look scans, wide and X band (25 Oct) |
 | `plot_stats.py`, `plot_pulse_wiggles.py` (`pulse_wiggles_raw.csv`), `plot_load_vs_antenna.py`, `plot_spike_exports.py` → `plots/` | Pulse statistics, the pulse top's ripple, load against antenna readings, Spike exports |
+| `furuno_characterization/` | Sorin's Spike exports of the radar at 11 m through 14 dB of 8 GHz pads, max hold at 100 kHz and 3 MHz RBW (moved here from `data/` on 9 Dec 2026); plotted by `plot_spike_exports.py` → `plots/furuno_spike_maxhold_9370-9430MHz_rbw100kHz_vs_3MHz_11m_14dB_pads.png` |
 | `spike_screens/` | Screens of the SM200B (Spike), SDS1104X-E and SSA3021X, 31 Oct–1 Nov, named by test number |
 | `vna/` | VNA measurements (instrument and dates other than the limiter's 31 Oct not recorded here): limiter S-parameters (`limiter_S_params.csv`), ZX05-30W-S+ mixer port pairs (`mixer_ZX05-30W_*.csv`), pads (`pad_measurements.csv`), Vivaldi S11 (`vivaldi_S11*.csv`); `ssa3021x_IF_direct_31oct.csv` (test 39) |
 | `furuno_rotation.py`, `furuno_rotation_export.py` → `furuno_raw_iq_one_rotation_9nov_15m/` | **One full turn of the radar, raw I/Q, 1 GB, kept in git on purpose** (Sorin, 2 Dec: for the team to test and simulate the receive chain); 12 parts with SHA-256 checksums; its own README |

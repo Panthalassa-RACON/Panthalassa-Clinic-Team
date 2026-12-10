@@ -14,7 +14,7 @@ import wiring
 HERE = Path(__file__).parent
 
 # ---------------------------------------------------------------- mixer on its own
-rows = list(csv.reader(open(HERE.parent / "data" / "Phase Detector Test  9_16_26.csv")))
+rows = list(csv.reader(open(HERE / "first_test_16sep" / "pd_hand_readings_20260916.csv")))
 SEPT = {}
 for name, c in (("Pluto set -2 dBm", 1), ("Pluto set -6 dBm", 5), ("Pluto set -11 dBm", 10), ("Pluto set -12.25 dBm", 15)):
     pts = [(float(r[c]) * 1e3, float(r[c + 1])) for r in rows[5:64] if r[c] and r[c + 1] and float(r[c]) < 1.4]

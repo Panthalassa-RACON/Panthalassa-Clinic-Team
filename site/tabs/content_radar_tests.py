@@ -121,7 +121,7 @@ t("4", "25 Oct", "12:45&ndash;13:15", "11.3 m (37 ft)", "Vivaldi facing &rarr; m
    "&ldquo;How much time is between each of the pulses? I see it on the spectrogram. I just don't see labels.&rdquo; (12:51)",
    "&ldquo;spike is closed, measure this all yourself.&rdquo; (12:57)",
    "&ldquo;Given that we're measuring about -20 dBm and that we have 14 dB of attenuation that's at that range, what is the actual power level that we are receiving from the furuno to the Vivaldi?&rdquo; (13:06)",
-   "Sorin&rsquo;s Spike exports: <code>data/furuno_characterization/14db8G_11meters_100khzrbw.csv</code> and <code>14db8G_11meters_3mhzrbw.csv</code>."],
+   "Sorin&rsquo;s Spike exports: <code>radar_test/furuno_characterization/14db8G_11meters_100khzrbw.csv</code> and <code>14db8G_11meters_3mhzrbw.csv</code>."],
   ["One setup, read three ways: Spike 100 kHz RBW &minus;40.7 dBm and 3 MHz RBW &minus;21.5 dBm (Claude, screenshots); Sorin&rsquo;s exports 100 kHz &minus;44.7 dBm at 9403.008 MHz and 3 MHz &minus;20.5 dBm at 9403.594 MHz; Claude&rsquo;s I/Q captures (6.25 and 50 MS/s) &minus;22 dBm."],
   ["Vivaldi output &asymp; &minus;21 + 14 = &minus;7 dBm (cable loss not included). EIRP through the foam (8 dBi Vivaldi assumed): &minus;6.5 &minus; 8 + 72.97 = +58.5 dBm.",
    "Pulse and timing from the I/Q captures: 680 ns at half power; rise 40 ns (20&ndash;120); carrier 9402.6 MHz; bandwidth 1.3 / 2.2 / 7.8 MHz at &minus;3 / &minus;10 / &minus;20 dB; 16 staggered spacings 1606.5&ndash;1706.5 &micro;s (mean 1655 &micro;s, 604 pulses/s); rotation 2.5885 s; second harmonic not seen. Leakage does not change these. Full plots further down this tab.",

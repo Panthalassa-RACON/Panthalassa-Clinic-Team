@@ -51,17 +51,16 @@ Several people take data on different computers, many with their own Claude. Bef
 | `antenna/` | Horn and R120 Vivaldi antenna tests on the HP 8720ES (procedure, 8 Dec 2026, not run yet) and a draft design note on the JACON antenna options. See its `README.md`. |
 | `adf5355/` | ADF5355 synthesizer box (bought 2021): register calculator, probing scripts, Spike screenshots. See its `README.md`. |
 | `lo_buffer_test/` | LO buffer amp ZX60-14012L-S+: gain, compression, output with no input. |
-| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots. |
+| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots; the first hand test of 16 Sep in `first_test_16sep/` (from `data/`, 9 Dec 2026). |
 | `pd_opamp_fpga_adc/` | OPA2356 op-amp stage after the phase detector, the Icepi Zero's ADC and DAC, and the VCO drive. See its `README.md`. |
 | `vco_rise_time/` | VCO step response with the Syscomp CGR-201 and the oscilloscope. Drivers `cgr201.py` and `sds.py`. Raw captures in `data/`. |
-| `measurements/` | Earlier hand measurements of the VCO. |
+| `vco/` | VCO (CVCO55BE) start page: hand readings of 4 Oct, absolute accuracy, and links to the VCO data elsewhere (moved from `measurements/vco/` and `data/` on 9 Dec 2026). |
 
 ### Radar and racon tests
 
 | Folder | What is in it |
 |---|---|
-| `radar_test/` | Furuno radar tests over the air, with a test log (`test_log.md`); the racon recordings of 9 Nov in `racon/`. |
-| `data/` | Early hand-recorded tests (Sept–Oct) and `plotPhaseDetectorTest.m`. |
+| `radar_test/` | Furuno radar tests over the air, with a test log (`test_log.md`); the racon recordings of 9 Nov in `racon/`; Sorin's Spike exports in `furuno_characterization/` (from `data/`, 9 Dec 2026). |
 | `cad/` | Foam enclosure: SolidWorks part, drawings, cut plan and the script that makes them. |
 
 ### Test equipment

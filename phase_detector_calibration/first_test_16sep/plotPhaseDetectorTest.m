@@ -1,11 +1,11 @@
 %% Phase Detector Test (9/16/26) - compare output vs. frequency across TX power levels
-% Reads the side-by-side blocks in "Phase Detector Test  9_16_26.csv" and
+% Reads the side-by-side blocks in "pd_hand_readings_20260916.csv" and
 % overlays one line per TX power / attenuation setting.
 
 clear; close all;
 
 csvPath = fullfile(fileparts(mfilename('fullpath')), ...      % the CSV sits next to this script (data/)
-                   'Phase Detector Test  9_16_26.csv');
+                   'pd_hand_readings_20260916.csv');
 
 raw = readcell(csvPath, 'Delimiter', ',');
 isText = @(c) ischar(c) || isstring(c);

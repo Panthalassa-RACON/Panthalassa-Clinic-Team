@@ -360,7 +360,7 @@ Reading error alone: 48 % of replies within ±1.5 MHz at 2.35 MHz rms, 79 % at 1
 
 ## Sources
 
-- Our data: `radar_test/test_log.md`, `radar_test/racon/data/stats_*_replies.csv`, `pd_opamp_fpga_adc/README.md`, `adf5355/README.md`, `measurements/vco/VCO_absolute_accuracy_corrected.csv`,
+- Our data: `radar_test/test_log.md`, `radar_test/racon/data/stats_*_replies.csv`, `pd_opamp_fpga_adc/README.md`, `adf5355/README.md`, `vco/VCO_absolute_accuracy_corrected.csv`,
   `envelope_detector/ED-TEST-RESULTS.md`, `comparator/COMPARATOR-TEST-C-SOFIA.md`, `keying_switch/KS-BENCH-NOTES-SOFIA.md`, and the part tabs on the website.
 - Drawing: `documentation/racon_draft_design01b_drawing.pdf`. Datasheets: `datasheets/`. SeaBeacon 2: `documentation/racon_docs/SeaBeacon2_System6_key_specs_and_wiring.md`.
 - Standard: [Recommendation ITU-R M.824-4 (02/2013), Technical parameters of radar beacons](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.824-4-201302-I!!PDF-E.pdf), Annex 1.

@@ -120,8 +120,8 @@ def tabs():
                 "Older calibration and exploration files in the phase detector folder that had no section: the first calibration (0.05 V and 0.02 V tuning steps), the Pluto calibration at &minus;36 dBm, the 1 Nov Pluto exploration, the 13 Nov baseline and cable-E coarse sweeps, the SM200B reading on 13 Nov, and the partial open-tee stub test.",
                 pngs=["phase_detector_calibration*.png", "pluto_explore*.png", "pluto_calibration_1nov*.png", "partial_open_tee*.png", "pd_cable_13nov*.png", "pd_kitty*.png"],
                 files=["phase_detector_calibration*.csv", "pluto_calibration_1nov*.csv", "pluto_explore_1nov.csv", "pd_cable_13nov*", "pd_kitty_13nov*", "partial_open_tee*", "BAD_amps_off*"]),
-        dataset("dx-pd-first", "First phase detector test by hand (16 Sept)", "data",
-                "The first phase detector readings, typed in by hand.", pngs=["Phase*.png"], files=["Phase Detector Test*"]),
+        dataset("dx-pd-first", "First phase detector test by hand (16 Sept)", "phase_detector_calibration/first_test_16sep",
+                "The first phase detector readings, typed in by hand.", pngs=["*hand_readings*.png"], files=["*hand_readings*"]),
     )
     T["tab-env"] = _tab(dataset("dx-env", "Envelope detector bench data (26 Oct and 1 Nov): sweeps, band edges, ripple and pulses", "envelope_detector/data",
                                 "ADL5511 envelope detector on the bench: level sweeps at 1.0, 1.1 and 1.2 GHz, 10 us and 100 us pulses at 1.10 GHz, ripple captures, and band edges. "
@@ -134,9 +134,10 @@ def tabs():
                                "IN&minus; held by a second CGR-201, outputs read on the Siglent. Write-up: <code>comparator/COMPARATOR-TEST-B-SOFIA.md</code>. "
                                "Emmy&rsquo;s raw data (2&ndash;9 Nov) is not on GitHub; her plots are in <code>comparator/plots_cmp/</code>."))
     T["tab-vco"] = _tab(
-        dataset("dx-vco-acc", "VCO absolute accuracy (4 Oct)", "measurements/vco",
-                "Frequency of the VCO at each tuning voltage against the value expected, raw and corrected for the spectrum analyzer reading."),
-        dataset("dx-vco-hand", "VCO tests typed in by hand (4 Oct)", "data", "Hand-entered VCO absolute accuracy readings (source of the table above).", pngs=["VCO*.png"], files=["VCO tests*"]),
+        dataset("dx-vco-acc", "VCO absolute accuracy (4 Oct)", "vco",
+                "Frequency of the VCO at each tuning voltage against the value expected, raw and corrected for the spectrum analyzer reading.",
+                pngs=["*absolute_accuracy*.png", "*tuning_and_uncertainty*.png"], files=["*absolute_accuracy*", "plot_vco_accuracy.py"]),
+        dataset("dx-vco-hand", "VCO tests typed in by hand (4 Oct)", "vco", "Hand-entered VCO absolute accuracy readings (source of the table above).", pngs=["*hand_readings*.png"], files=["*hand_readings*"]),
         dataset("dx-vco-rise", "VCO rise time captures and static tuning (10 Oct)", "vco_rise_time/data",
                 "Tuning-voltage steps from 0.75&ndash;3 V with the VCO output through a frequency discriminator on the scope, several shots per step; the static tuning curve; and two exploratory steps.",
                 pngs=["**/*.png"]),

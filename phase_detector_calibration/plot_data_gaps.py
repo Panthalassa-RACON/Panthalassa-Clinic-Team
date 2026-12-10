@@ -64,7 +64,7 @@ def furuno_iq():
 
 
 def pd_first():
-    rows = list(csv.reader(open(ROOT / "data" / "Phase Detector Test  9_16_26.csv")))
+    rows = list(csv.reader(open(ROOT / "phase_detector_calibration" / "first_test_16sep" / "pd_hand_readings_20260916.csv")))
     powers = [c for c in rows[1] if c.startswith("TX")]
     cols = [i for i, c in enumerate(rows[3]) if c.startswith("Input Frequency")]
     fig, ax = plt.subplots(figsize=(11, 5))
@@ -82,14 +82,14 @@ def pd_first():
            title="First phase detector test by hand, 16 Sept: multimeter reading against frequency at four Pluto levels")
     ax.grid(alpha=0.3)
     ax.legend()
-    setup_note(fig, "as written in the file: Pluto SDR -> splitter -> mixer -> BNC -> split cables -> multimeter. Data: data/Phase Detector Test  9_16_26.csv.")
+    setup_note(fig, "as written in the file: Pluto SDR -> splitter -> mixer -> BNC -> split cables -> multimeter. Data: phase_detector_calibration/first_test_16sep/pd_hand_readings_20260916.csv.")
     fig.tight_layout(rect=(0, 0.05, 1, 1))
-    fig.savefig(ROOT / "data" / "Phase_Detector_Test_9_16_26.png", dpi=90)
+    fig.savefig(ROOT / "phase_detector_calibration" / "first_test_16sep" / "pd_hand_readings_20260916.png", dpi=90)
     plt.close(fig)
 
 
 def vco_hand():
-    rows = [r for r in csv.reader(open(ROOT / "data" / "VCO tests - absolute accuracy 10_4_2026.csv")) if len(r) > 5 and r[1].replace(".", "").isdigit()]
+    rows = [r for r in csv.reader(open(ROOT / "vco" / "vco_hand_readings_20261004.csv")) if len(r) > 5 and r[1].replace(".", "").isdigit()]
     v = np.array([float(r[1]) for r in rows])
     f0, f10, pr = (np.array([float(r[k]) for r in rows]) for k in (2, 3, 4))
     fig, ax = plt.subplots(2, 1, figsize=(10, 8))
@@ -103,9 +103,9 @@ def vco_hand():
     for a in ax:
         a.grid(alpha=0.3)
         a.legend()
-    setup_note(fig, "bench supply -> VCO tuning pin; VCO output -> spectrum analyzer, read by hand. Data: data/VCO tests - absolute accuracy 10_4_2026.csv.")
+    setup_note(fig, "bench supply -> VCO tuning pin; VCO output -> spectrum analyzer, read by hand. Data: vco/vco_hand_readings_20261004.csv.")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(ROOT / "data" / "VCO_tests_absolute_accuracy_10_4_2026.png", dpi=90)
+    fig.savefig(ROOT / "vco" / "vco_hand_readings_20261004.png", dpi=90)
     plt.close(fig)
 
 
