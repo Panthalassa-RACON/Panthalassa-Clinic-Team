@@ -101,7 +101,8 @@ What the evaluation board has (datasheet Table 5), which is the circuit we teste
 
 ## 9. Open questions
 
-- The strongest and weakest real signal at the detector, and so the size of the pad.
+- The strongest and weakest real signal at the detector, and so the size of the pad. Estimate for the weakest (a −50 dBm radar, one ZX60-P162LN+, no pad before the LNA): about −21 dBm,
+  or 22 mV at 1.0 GHz and 17 mV at 1.2 GHz, right at the +20 mV threshold. Not measured; see `design/cross_block_pcb_rules.md`.
 - Real radar pulses (50 ns to 1.2 µs): not tested. Our sources' edges were about 0.5 µs, the CGR-201 is also too slow, and the chip's 4 ns rise was never seen.
 - Where the 0.45 µs after RF off comes from.
 - Above 0 dBm: not tested.

@@ -37,7 +37,8 @@ Voltages are IN+ minus IN−. CGR-201 readings are good to a few mV; absolute le
 
 1. **Set the threshold from the detector's idle level, not a fixed voltage.** It idles near 1.14 V and drifts about 10 mV. +20 mV above idle worked.
 2. **Keep the threshold away from half the supply** (1.65 V at 3.3 V): the chip's input stage changes over there. Near 1.16 V is fine.
-3. **Margin is tight.** Our estimate is that the weakest wanted radar raises VENV by only about 26–36 mV, and threshold margin plus switching band must fit inside that.
+3. **Margin is very tight.** A −50 dBm radar raises VENV by only about **22 mV** at 1.0 GHz and **17 mV** at 1.2 GHz (calculated 9 Dec with the measured 1.7 dB limiter loss, one ZX60-P162LN+ and no pad before the LNA; our
+   earlier estimate was 26–36 mV). That is right at a +20 mV threshold, and any pad before the LNA lowers it. Two IF amplifiers would fix it: `design/DRAFT_pre_pcb_review_20261209.md`, section 5.
 4. **Plan a minimum-pulse-width filter in the FPGA** (section 5, edge spikes).
 
 ## 4. Differences from the datasheet
@@ -106,7 +107,7 @@ Voltages are IN+ minus IN−. CGR-201 readings are good to a few mV; absolute le
 
 - Which chip: ADCMP604, 605 or 600.
 - How much hysteresis, and how to add it.
-- Pulses as short as a radar's (50 ns to 1.2 µs): not tested.
+- Pulses as short as a radar's (50 ns to 1.2 µs in the drawing, up to 2 µs in the racon standard): not tested.
 - What happens inside the 9 mV band: slow noise or fast oscillation. The CGR-201 is too slow to tell.
 - The LVDS link to the FPGA: not tested.
 - How the threshold is made on the board.

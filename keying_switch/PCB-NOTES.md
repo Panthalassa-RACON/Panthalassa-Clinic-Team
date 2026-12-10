@@ -33,7 +33,8 @@ All at VDD 2.5 V, about −5 dBm or less into the switch.
 
 1. **CTRL must never be above VDD** (2.5 V). A 3.3 V FPGA pin needs a 2.5 V bank or a divider: 1 kΩ / 2.2 kΩ gives 2.3 V, about 1 V above the threshold.
 2. **CTRL must never float.** FPGA pins may float or be pulled up during start-up, so plan a pull-down that keeps the switch off. *Unverified: what the ECP5 does at power-up.*
-3. **Put a pad between the VCO and the switch.** The limit is +7 dBm with no DC on the RF line, and the VCO gave +4.8 to +7.4 dBm. 3 dB is enough.
+3. **Put a pad between the VCO and the switch.** The limit is +7 dBm with no DC on the RF line, and our VCO gave +4.8 to +7.4 dBm,
+   so 3 dB is enough for **our** VCO. Its datasheet allows up to +12 dBm, so plan **5 dB or more**. A bigger pad also keeps the VCO's frequency steadier when the switch changes its load.
 4. **Decide the isolation the racon needs** before choosing the package. When "off", the tone is only about 31 dB weaker, not gone.
 
 ## 4. Differences from the datasheet
@@ -87,6 +88,6 @@ Notes: `KS-BENCH-NOTES-SOFIA.md`; summary: `README.md`.
 
 ## 9. Open questions
 
-- How much isolation the racon needs. Nobody has set the number.
+- How much isolation the racon needs. Nobody has set the number; a first estimate is in `design/DRAFT_pre_pcb_review_20261209.md`, section 3C.
 - Not tested: switching speed (datasheet 3.6 ns on, 5.8 ns off), the voltage spike when CTRL changes (datasheet 2.5 mV peak to peak), match, and the switch driven by the FPGA.
 - The VCO's DC level on its RF output.

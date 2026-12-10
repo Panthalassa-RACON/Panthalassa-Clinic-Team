@@ -11,7 +11,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | You want to | Go to |
 |---|---|
 | See the results | The website: one tab per part |
-| Design the PCB | `design/`, then each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
+| Design the PCB | Start with [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md) (what to test and decide first), then the rest of `design/` and each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
 | See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
 | Know what is open and who is doing what | `REPO-STATUS.md` |
@@ -35,7 +35,7 @@ Several people take data on different computers, many with their own Claude. Bef
 
 | Folder | What is in it |
 |---|---|
-| `design/` | For designing the PCB. `part_writeup_guide.md`: what each part's write-up contains (proposed, 9 Dec 2026). `cross_block_pcb_rules.md`: draft, to review, PCB rules that apply to several blocks (was `PCB-DESIGN-NOTES.md`). `repo_map_20261209.svg`: map of the repository. |
+| `design/` | For designing the PCB. `DRAFT_pre_pcb_review_20261209.md`: review of every part, the tests still needed and what doesn't add up. `part_writeup_guide.md`: what each part's write-up contains (proposed, 9 Dec 2026). `cross_block_pcb_rules.md`: draft, to review, PCB rules that apply to several blocks (was `PCB-DESIGN-NOTES.md`). `repo_map_20261209.svg`: map of the repository. |
 | `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
 | `documentation/` | Block diagrams, component power ratings, datasheet excerpts (signal levels there come from the simulations, not measurements); the drawing `racon_draft_design01b_drawing.pdf`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
 | `simulations/` | ⚠️ **Outdated / to review.** LTspice and GNU Radio models, 12 Oct 2026. Several inputs no longer match the bench (PLL level, VCO tuning and others): see its `README.md` before using a number. |

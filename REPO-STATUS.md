@@ -64,6 +64,10 @@ done: who, what, date.
 | S14 | What a part's write-up contains: `design/part_writeup_guide.md` | 🚩 proposed, to review: Sorin and Emmy |
 | S15 | Simulations (`simulations/`) are from 12 Oct, before most bench tests | 🚩 outdated, to review; not rerun |
 | S16 | `limiter/`, `amplifiers/`, `mixers/`, `splitters/`, `image_filter/` (9 Dec): READMEs with the website's text copied word for word. No data moved, no result changed | 🚩 headers to check: Sorin |
+| S17 | Two READMEs are behind the bench: `adf5355/` says the PLL box can't be retuned, but the site shows 8.3 GHz on 31 Oct; `pd_opamp_fpga_adc/` has its status from 3 Dec, before the 4 to 6 Dec tests | 🔜 Sorin |
+| S18 | Review of every part before the PCB: `design/DRAFT_pre_pcb_review_20261209.md` (Sofia's Claude, 9 Dec). Lists 9 decisions, tests per part, chains to test first | 🚩 draft, to review: Sofia, Sorin, Emmy; the decisions also need the Prof |
+| S19 | LO too weak: about −6 dBm at each 9 GHz mixer (31 Oct reading, pads added back); they need +7 to +10 dBm. Details: `design/cross_block_pcb_rules.md` | 🚩 needs a bench test of the LO chain and probably a second amplifier; no owner yet |
+| S20 | The weakest radar (−50 dBm) raises the detector by only about 17–22 mV, against a 20 mV threshold (calculated). Details: `design/cross_block_pcb_rules.md` | 🚩 needs a decision on a second IF amplifier, then a bench test; no owner yet |
 | C4 | Two sets of Pluto transmit limits: `sdr/pluto_cw.py` and `comparator/test_c_30nov/pluto_guard.py` | ⏸️ left on purpose |
 
 ## Decisions, 3 Dec 2026 (Sofia and Sorin)

@@ -36,5 +36,23 @@ and the file it comes from; mark guesses as *Unverified: …*), then add the fol
 5. **The ADG901 keying switch's control pin takes at most VDD (≤ 2.75 V):** 3.3 V logic needs a divider or a 2.5 V pin. (Datasheet
    limit. On 7 Dec the switch worked with 2.5 V on CTRL; the divider itself has not been tested.)
 
+## Known signal-level problems (9 Dec 2026, both open)
+
+**1. The LO is too weak for the two 9 GHz mixers.**
+- Have: about **−6 dBm** at each mixer. Read by Sorin on 31 Oct: PLL → 10 dB pad → buffer → LO splitter → 20 dB pad → SM200B showed −36 dBm at 8.3 GHz; −36 + 20 + 10 = −6.
+  It may be a few dB off: the pads are rated only to 8 GHz, and no screenshot was saved.
+- Need: **+7 to +10 dBm** (ZX05-14LH-S+ datasheet; +7 dBm costs only about 0.4 dB more loss than +10). So at least 13 dB is missing.
+- Effect: the mixer loses much more signal than its datasheet says. On 31 Oct it looked like about 30 dB instead of 7.7 dB (a rough test).
+- Possible fix, not tested: a second buffer amplifier (about +6.5 dBm, calculated, so borderline), a stronger PLL output, or both.
+
+**2. The weakest radar barely trips the comparator.**
+- A −50 dBm radar raises the detector's output by about **22 mV at 1.0 GHz and 17 mV at 1.2 GHz**; the threshold used on 30 Nov is **20 mV**.
+- Calculated, not measured: limiter −1.7 dB (measured), LNA +22, RX mixer −7.7 (with a strong LO), one ZX60-P162LN+ +22.5 (21.1 at 1.2 GHz), IF splitter −6 (datasheets) give −20.9 dBm
+  at the detector at 1.0 GHz; the detector's 26 Oct curve turns that into millivolts.
+- A pad before the LNA makes it worse: about 13 mV left with 3 dB, about 3 mV with 10 dB (at 1.0 GHz). Problem 1 makes it worse too.
+- Possible fix, not tested: a second IF amplifier before the detector. With a ZX60-P103LN+ added: about 180 mV with no pad, about 50 mV with a 10 dB pad.
+
+Full calculation, and the tests that would settle both (chains A, B and F): `design/DRAFT_pre_pcb_review_20261209.md`.
+
 **Don't use signal levels from `simulations/` or `documentation/` for the PCB.** They assume +3 dBm from the PLL (we estimate about −16 dBm) and
 6 to 9.5 V of VCO tuning (measured: 4.8 to 7.8 V). Full list: `simulations/README.md`.
