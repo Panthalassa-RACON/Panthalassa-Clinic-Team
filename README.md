@@ -1,119 +1,89 @@
 # JACON racon: bench tests, data and engineering notes
 
-Harvey Mudd College clinic project. This repository holds the bench measurements, the scripts that took and
-analysed them, and the engineering notes website.
+Harvey Mudd College clinic project. The JACON is a racon: it receives a 9.3 to 9.5 GHz ship radar pulse, measures its frequency, and
+replies on the same frequency with Morse `. - .`. This repository holds the bench measurements, the scripts that took and analysed
+them, and the engineering notes website. The next goal is one PCB.
+
+**Website:** https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/
+
+## Where to start
+
+| You want to | Go to |
+|---|---|
+| See the results | The website: one tab per part |
+| Design the PCB | `design/`, then each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
+| Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
+| See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
+| Know what is open and who is doing what | `REPO-STATUS.md` |
+| Change the website | `site/README.md` |
 
 ## Working in this repository
 
 Several people take data on different computers, many with their own Claude. Before changing anything:
 
 - **`CLAUDE.md`**: the team's rules (git, folders and names, raw data, the website, bench safety). Claude loads it
-  automatically; other agents are pointed to it by `AGENTS.md`. Each part folder has its own `CLAUDE.md` with that part's
-  safety limits, and a `README.md` (who, when, setup, which script made which file, where raw data lives).
+  automatically; other agents are pointed to it by `AGENTS.md`. Some part folders have their own `CLAUDE.md` with that part's
+  safety limits. Every part folder should have a `README.md` (who, when, setup, which script made which file, where raw data lives).
 - **`REPO-STATUS.md`**: open items, decisions, and the "In progress" list of who is changing what right now.
 - `git pull --rebase` before you start and before you push; stage files by name; one commit per finished result.
 - Raw data: `<part>/raw_data/<YYYYMMDD>_<test_name>/` with a README and checksums; the data itself stays off GitHub.
 - Personal paths, serial ports and Python environments: `CLAUDE.local.md` (git-ignored).
 
-## The website
-
-- Source: `site/`. Built page served by GitHub Pages: `docs/index.html`, with exactly the images it uses in `docs/img/`.
-- Address: https://panthalassa-racon.github.io/Panthalassa-Clinic-Team/ (the repository moved to the Panthalassa-RACON
-  organization on 8 Dec 2026; the old `sorin-jayaweera.github.io` address no longer works).
-- GitHub Pages: Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
-- `docs/` is generated **by the site Action** (`.github/workflows/site.yml`) on every push to `main`: never edit or commit it by
-  hand (the one exception is `docs/human_notes.html`).
-
-### How the source is laid out
-
-| Path | What it is |
-|---|---|
-| `site/build_site.py` | Builds the page: schematic, look-up tables, the list of tabs (`TABS`), and the output step |
-| `site/content.py` | Shared helpers (`fig`, `table`, `item`, …) and the image rule below |
-| `site/tabs/` | One module per tab or group of tabs (table below) |
-| `site/parts/` | `style.css`, `app.js`, `plots.js`, `review.js`: look and page behaviour |
-| `site/images/` | Photos, drawings and screenshots that have no other home in the repository |
-| `site/images.json` | Older plots by their published name, pointing at the original file next to its data |
-| `site/stars.json` | Shared starred plots for the All plots tab |
-
-| Tab(s) | Module in `site/tabs/` | Text comes from |
-|---|---|---|
-| Part info, VCO, splitter, phase detector, gear, tests, errors | `content.py` (in `site/`) and `content_parts.py` | the module |
-| Limiter, LNA, RX mixer, IF amp | `content_parts.py` | the module |
-| LO buffer, image filter | `content_more.py` | the module |
-| Phase detector cable work | `content_pd_cable.py` | the module, `phase_detector_calibration/pd_x_uncertainty_table.json` |
-| Envelope detector, Comparator | `content_env.py`, with `content_comp_emmy.py` and `content_comp_sofia.py` | `comparator/COMPARATOR-TEST-*.md` (Markdown, rendered at build) |
-| PCB notes (draft) | `content_pcb.py` | `PCB-DESIGN-NOTES.md` and each `<folder>/PCB-NOTES.md` |
-| Pluto | `content_pluto.py`, `content_pluto_night.py`, `content_pluto_night2.py` | `pluto_characterization/summary.json`, `overnight_summary.json` |
-| Radar | `content_radar.py`, `content_radar_tests.py` | `radar_test/` CSVs and `test_log.md` |
-| Racon | `content_racon.py`, `setups_racon_view.py` | `radar_test/racon/data/` |
-| More data sets (end of several tabs) | `content_data_index.py` | found by folder; plots not shown elsewhere |
-| Code library, File locations | `content_code_index.py`, `content_files.py` | the repository itself |
-| Gold hand-written notes | `human_notes.py` | `docs/human_notes.html` |
-
-### Images: one rule
-
-- In a module, show an image with `fig(path, caption)`.
-  - `fig("comparator/data/my_plot.png", "...")`: a path from the repository root. **Preferred for plots**: the plot stays next to the data and script that made it.
-  - `fig("photo.jpg", "...")`: a bare name means `site/images/photo.jpg` (or an older plot listed in `site/images.json`).
-- Modules never copy images. The build copies exactly the images the page uses into `docs/img/` (emptied first) and **stops with a list if any is missing**.
-
-### Build
-
-```
-python3 site/build_site.py                      # writes docs/ only; needs Python 3 with numpy
-python3 site/build_site.py --backup ~/JACON     # also: one-file copy with every image inside, and FILE_LOCATIONS.html, in that folder
-```
-
-The build writes nothing outside `docs/` unless `--backup` names a folder (for example a Dropbox or USB folder on your own computer).
-Run it locally only to preview: push the source change without `docs/`, and the site Action rebuilds and publishes the page
-(a few minutes). Two tabs, File locations and Look-up tables, still need files from Sorin's computer; until those are committed
-the Action carries them over unchanged under a flag (`CARRY_OVER` in `site/build_site.py`, REPO-STATUS D2).
-
-With Claude Code: open this repository and ask for the change. The rule the site follows is on the page itself:
-one tab per part, and each part has Specs, Expected behavior, Test plan and Results. Numbers and how they were
-calculated, no filler. Every part tab follows `part_tab(title, subtitle, id, specs, expected, plan, results)` in `site/tabs/content_parts.py`.
-
-## Review notes: marking text as validated or under question, and commenting
-
-On the GitHub Pages site, press **Edit**, select some text, and choose Validated, Under question, Comment or Suggest a change.
-GitHub opens a new issue with the quote filled in; submit it with your own GitHub account. The page then highlights that text
-for everyone, and lists the note under the "Review notes" tab. A GitHub Action copies all notes into the `review/` folder
-(`validated.md`, `under_question.md`, `comments.md`, `suggested_changes.md`, `resolved.md`) within about a minute.
-Close the issue to withdraw or resolve a note.
-
-Because the Action commits to `main`, run `git pull --rebase` before you push.
-
 ## Folders
+
+### For the PCB design
 
 | Folder | What is in it |
 |---|---|
-| `site/` | Website source (see "The website" above). |
-| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots. |
-| `vco_rise_time/` | VCO step response with the Syscomp CGR-201 and the oscilloscope. Drivers `cgr201.py` and `sds.py`. Raw captures in `data/`. |
-| `lo_buffer_test/` | LO buffer amp ZX60-14012L-S+: gain, compression, output with no input. |
+| `design/` | For designing the PCB. `part_writeup_guide.md`: what each part's write-up contains (proposed, 9 Dec 2026). `cross_block_pcb_rules.md`: draft, to review, PCB rules that apply to several blocks (was `PCB-DESIGN-NOTES.md`). `repo_map_20261209.svg`: map of the repository. |
+| `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
+| `documentation/` | Block diagrams, component power ratings, datasheet excerpts (signal levels there come from the simulations, not measurements); the drawing `racon_draft_design01b_drawing.pdf`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
+| `simulations/` | ⚠️ **Outdated / to review.** LTspice and GNU Radio models, 12 Oct 2026. Several inputs no longer match the bench (PLL level, VCO tuning and others): see its `README.md` before using a number. |
+
+### One part each
+
+| Folder | What is in it |
+|---|---|
 | `envelope_detector/` | Envelope detector ADL5511 bench test: `ed_sweep.py` steps the Pluto and reads VENV on the CGR-201 scope, `plot_ed_sweep.py`, data in `data/`, part limits, procedure, results and wiring drawings. |
 | `comparator/` | Comparator ADCMP604 bench tests (moved out of `envelope_detector/` on 1 Dec 2026; see its `README.md`). Emmy's tests (`COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-PROCEDURE.md`, 2–9 Nov; plots in `plots_cmp/`) Sofia's Test C (`COMPARATOR-TEST-C-SOFIA.md`, 30 Nov, envelope detector → comparator; scripts in `test_c_30nov/`) and Test B (`COMPARATOR-TEST-B-SOFIA.md`, 18–24 Nov; `cmp_sweep.py` steps IN+ with a CGR-201 through `cgr_guard.py` and reads the Siglent). Data in `data/`, photos in `photos_cmp_sofia/`. CGR-201 driver and guard in `instruments/`. |
-| `instruments/` | Shared instrument drivers and safety guards: CGR-201 driver `cgr201_termios.py`, `cgr_guard.py` (the only way to set a CGR-201 level) and its calibration `cgr_dc_cal.json`, WB-SG1 `wbsg1.py`. |
-| `keying_switch/` | ADG901 keying switch: test plan (16 Nov 2026), not run yet. |
+| `keying_switch/` | ADG901 keying switch, tested alone on 7 Dec 2026 (loss, isolation, keying, CTRL threshold): results, test plan, bench log. |
+| `limiter/`, `amplifiers/`, `mixers/`, `splitters/`, `image_filter/` | One page each for the RF parts that had no folder: where their data is, and the website's text copied word for word. No data was moved. |
 | `antenna/` | Horn and R120 Vivaldi antenna tests on the HP 8720ES (procedure, 8 Dec 2026, not run yet) and a draft design note on the JACON antenna options. See its `README.md`. |
+| `adf5355/` | ADF5355 synthesizer box (bought 2021): register calculator, probing scripts, Spike screenshots. See its `README.md`. |
+| `lo_buffer_test/` | LO buffer amp ZX60-14012L-S+: gain, compression, output with no input. |
+| `phase_detector_calibration/` | VCO tuning curve, splitter and mixer (phase detector) calibration, step response, noise, drift, deconvolution. Data, scripts, plots. |
+| `pd_opamp_fpga_adc/` | OPA2356 op-amp stage after the phase detector, the Icepi Zero's ADC and DAC, and the VCO drive. See its `README.md`. |
+| `vco_rise_time/` | VCO step response with the Syscomp CGR-201 and the oscilloscope. Drivers `cgr201.py` and `sds.py`. Raw captures in `data/`. |
+| `measurements/` | Earlier hand measurements of the VCO. |
+
+### Radar and racon tests
+
+| Folder | What is in it |
+|---|---|
+| `radar_test/` | Furuno radar tests over the air, with a test log (`test_log.md`); the racon recordings of 9 Nov in `racon/`. |
+| `data/` | Early hand-recorded tests (Sept–Oct) and `plotPhaseDetectorTest.m`. |
+| `cad/` | Foam enclosure: SolidWorks part, drawings, cut plan and the script that makes them. |
+
+### Test equipment
+
+| Folder | What is in it |
+|---|---|
+| `instruments/` | Shared instrument drivers and safety guards: CGR-201 driver `cgr201_termios.py`, `cgr_guard.py` (the only way to set a CGR-201 level) and its calibration `cgr_dc_cal.json`, WB-SG1 `wbsg1.py`. |
 | `pluto_characterization/` | ADALM-Pluto TX output measured straight into the spectrum analyzer: level against attenuation setting, frequency, tone scale; spectra; drift. `pluto_tx_calibration.csv` is the setting-to-dBm table. |
 | `sdr/` | `pluto_cw.py`: Pluto tone control with a hard power limit. `pluto_safe_tx.grc`: GNU Radio flowgraph with the same limit. |
 | `signal_hound/` | Python wrapper for the Signal Hound SM200B. |
-| `documentation/` | Block diagrams, component power ratings, datasheet excerpts; the drawing `racon_draft_design01b_drawing.pdf`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
-| `PCB-DESIGN-NOTES.md` | Draft, to review: what the bench taught us for the PCB, block by block (details in each folder's `PCB-NOTES.md`). |
-| `measurements/` | Earlier hand measurements of the VCO. |
-| `simulations/` | LTspice and GNU Radio simulations. |
-| `animations/` | Racon Morse animation. |
-| `adf5355/` | ADF5355 synthesizer box (bought 2021): register calculator, probing scripts, Spike screenshots. See its `README.md`. |
-| `cad/` | Foam enclosure: SolidWorks part, drawings, cut plan and the script that makes them. |
-| `presentations/` | Colloquium presentation (29 Sep 2026). |
-| `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |
-| `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
-| `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
-| `tools/` | `build_review.py`, which builds `review/` from the issues. |
+
+### Website and the rest
+
+| Folder | What is in it |
+|---|---|
+| `site/` | Source code of the website: how it is laid out, images, building it, and review notes are in its `README.md`. |
 | `docs/` | Built website for GitHub Pages, written by the site Action. Do not edit or commit by hand (except `docs/human_notes.html`). |
-| `data/` | Early hand-recorded tests (Sept–Oct) and `plotPhaseDetectorTest.m`. |
+| `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
+| `tools/` | `build_review.py` builds `review/` from the issues; `check_tidy.py` lists folders that still need a README or fixes (reads only). |
+| `presentations/` | Colloquium presentation (29 Sep 2026). |
+| `animations/` | Racon Morse animation. |
+| `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |
 
 ## Instruments the scripts talk to
 
