@@ -5,7 +5,7 @@ clinic Windows computer, loaner Macs), each often with their own Claude. These r
 compatible. Agreed by Sofia and Sorin on 3 Dec 2026. Other agent tools read `AGENTS.md`, which points here.
 
 Read these first:
-- `README.md`: what is where, how the website is built.
+- `README.md`: what is where. How the website is built: `site/README.md`.
 - `REPO-STATUS.md`: open items, decisions, and **who is working on what right now**.
 - The `CLAUDE.md` of the folder you work in, if it has one (part-specific safety limits and setup).
 

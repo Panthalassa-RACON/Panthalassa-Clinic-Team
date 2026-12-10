@@ -46,4 +46,4 @@ site's schematic and the parts used on the bench. Save new PDFs in this folder, 
 | FPGA | `icepi_zero_v1.3_schematic`, `ECP5`, `ECP5_hardware_checklist`, `ECP5_sysIO_usage_guide` |
 | Bench only | `VLM-33-S+` (limiter), `CGR201` (instrument) |
 
-This is the only datasheet folder. The copies in `documentation/datasheets/` were removed on 9 Dec 2026, after a byte-for-byte check.
+There is no raw data here. This is the only datasheet folder. The copies in `documentation/datasheets/` were removed on 9 Dec 2026, after a byte-for-byte check.
