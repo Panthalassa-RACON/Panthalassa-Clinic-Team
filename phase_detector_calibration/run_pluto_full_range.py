@@ -49,7 +49,7 @@ def plan(f_mhz):
 
 
 def setup_scope(s, ch, vdiv):
-    for c in (f"C{ch}:TRA ON", f"C{ch}:ATTN 1", f"C{ch}:CPL D1M", f"BWL C{ch},ON", f"C{ch}:VDIV {vdiv:.2E}V", f"C{ch}:OFST 0V"):
+    for c in ("BUZZ OFF", f"C{ch}:TRA ON", f"C{ch}:ATTN 1", f"C{ch}:CPL D1M", f"BWL C{ch},ON", f"C{ch}:VDIV {vdiv:.2E}V", f"C{ch}:OFST 0V"):
         s.write(c)
     s.write("TDIV 1.00E-03S")
     s.write("TRMD AUTO")

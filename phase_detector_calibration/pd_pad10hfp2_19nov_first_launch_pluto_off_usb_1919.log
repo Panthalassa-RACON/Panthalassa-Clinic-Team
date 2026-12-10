@@ -1,0 +1,81 @@
+=== pads-10dB-zoom H and B+F, 2 x P103 ahead, eight levels launch 19:19:16
+19:19:17 STAGE off rep 701: tone off before pad10hfp2, 12 points (from 0)
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 67, in _attr
+    return _attr_ctx(args)
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 50, in _attr_ctx
+    _ctx = _load_iio().Context(URI)
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 1328, in __init__
+    self._context = _new_uri(_context.encode("ascii"))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 56, in _check_null
+    raise OSError(err, _strerror(err))
+OSError: [Errno 0] No error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\phase_detector_calibration\run_pd_overnight.py", line 287, in main
+    tone_off()
+    ~~~~~~~~^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 91, in tone_off
+    _attr("-c", "-o", "ad9361-phy", "voltage0", "hardwaregain", "-89.75")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 72, in _attr
+    raise RuntimeError(f"libiio context {URI} failed: {e}")
+RuntimeError: libiio context ip:192.168.2.1 failed: [Errno 0] No error
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 67, in _attr
+    return _attr_ctx(args)
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 50, in _attr_ctx
+    _ctx = _load_iio().Context(URI)
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 1328, in __init__
+    self._context = _new_uri(_context.encode("ascii"))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 56, in _check_null
+    raise OSError(err, _strerror(err))
+OSError: [Errno 0] No error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\phase_detector_calibration\run_pd_overnight.py", line 287, in main
+    tone_off()
+    ~~~~~~~~^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 91, in tone_off
+    _attr("-c", "-o", "ad9361-phy", "voltage0", "hardwaregain", "-89.75")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 72, in _attr
+    raise RuntimeError(f"libiio context {URI} failed: {e}")
+RuntimeError: libiio context ip:192.168.2.1 failed: [Errno 0] No error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 67, in _attr
+    return _attr_ctx(args)
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 50, in _attr_ctx
+    _ctx = _load_iio().Context(URI)
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 1328, in __init__
+    self._context = _new_uri(_context.encode("ascii"))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sorin\radioconda\Lib\site-packages\iio.py", line 56, in _check_null
+    raise OSError(err, _strerror(err))
+OSError: [Errno 0] No error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\phase_detector_calibration\run_pd_overnight.py", line 321, in <module>
+    main()
+    ~~~~^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\phase_detector_calibration\run_pd_overnight.py", line 315, in main
+    tone_off()
+    ~~~~~~~~^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 91, in tone_off
+    _attr("-c", "-o", "ad9361-phy", "voltage0", "hardwaregain", "-89.75")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ThatFamily Dropbox\Sorin Jayaweera\allSaves\mudd\senior\clinic\claude\sdr\pluto_cw.py", line 72, in _attr
+    raise RuntimeError(f"libiio context {URI} failed: {e}")
+RuntimeError: libiio context ip:192.168.2.1 failed: [Errno 0] No error
+=== pads-10dB-zoom H and B+F, 2 x P103 ahead, eight levels wrapper ended 19:19:27
