@@ -162,14 +162,43 @@ locations tab. Do this only if the files can be recovered; otherwise say so ther
 
 ## Report (fill in)
 
-- Done:
+Filled in by Sorin's Claude, 9 Dec 2026.
+
+- Done: tasks 1–8 in order, one commit each, each pushed after its checks: 1 `e55bc5f` (phase detector README), 2 `5161826` (ADF5355),
+  3 `4ab7f7d` (radar_test), 4 `0effadc` (`data/` and `measurements/` dissolved), 5 `dcc90e4` (VCO), 6 `7fd42e6` (names, duplicates, old
+  `site/` path), 7 `d4eec82` (both frozen tabs rebuilt; `CARRY_OVER` empty), 8 `aceb735` (four READMEs, op-amp status). Before them, from the
+  "Ask Sorin first" answers: his uncommitted work (`3bde215`, `e7ed883`) and the root loose files and `backup/` (`028978f`, "Commit all of them").
+  `check_tidy.py` on the twelve folders prints `Tidy.`; the whole repository has 2 left (below). Site: 516 images (518 before): only the
+  two duplicate copies are gone, the kept figures still show. Every rerun plot is byte-identical to the committed one. Site Action green.
 - Not done, and why:
-- Questions Sorin could not answer:
+  - `pluto_characterization/analyze_*.py` and `lo_buffer_test/plot_lo_buffer.py` still also write into the old
+    `phase_detector_calibration/site/img/`: task 8 says README only in those folders.
+  - The old `phase_detector_calibration/site/` folder (373 MB, untracked) is still on the clinic computer: deleting it needs Sorin.
+  - Whole-repository check, outside this round: `presentations/20260929 Colloquium presentation - JACON.pptx` (space in the name) and
+    `instruments/README.md` (does not say where raw data is).
+- Questions Sorin could not answer (written "not known" in the READMEs):
+  - ADF5355 box: do the settings survive a power cycle? Was anything else changed with the buttons?
+  - Why the 1 Nov PLL-off scope shots were marked bad (named `furuno_detector_1nov_PLL-OFF_do-not-use/` after your example; the PLL-off
+    set to use is `furuno_detector_1nov_pll_off_deliberate/`).
+  - Scripts not in the repository: the one that drew the four run-3 plots (were `GOOD_*`), the one that drew `lo_buffer_compression.png`, and
+    the LO buffer capture script.
 - Anything in the data that looked wrong:
+  - **Commit message `e7ed883` is wrong** (no rewrite allowed, so corrected here): it says the newer `lut_p162x4_mixer.csv` moves by "at most
+    a few tenths of a mV"; the median column changed by up to 2.0 mV, in 55 of 61 rows. The Look-up tables tab built from it is identical
+    to the frozen copy that was on the page.
+  - **CVCO55BE datasheet revision:** `datasheets/CVCO55BE-0800-1600.pdf` is Rev J (17 Sep 2025). The clinic computer had a Rev K copy (not
+    byte-identical); not committed, kept in `clinic\backup_before_tidy_20261209\`. The differences were not checked.
+  - **VCO against the drawing and datasheet:** this unit needs 4.8–7.9 V for 1.0–1.2 GHz (4 Oct and 7 Dec agree within 0.1 V); the drawing
+    says 6–9.5 V. It tunes at 68 MHz/V against 60 typical (1323 MHz at 9.5 V, typical curve 1232 MHz). The datasheet gives 47 pF on Vt.
+    The VCO tab still says "The Crystek datasheet itself has not been read" (Sorin's tab, not changed).
+  - The 7 Dec VCO power readings (−12 to −22 dBm above 5 V) are not output power: the tone was spread over a few MHz (guess, not measured).
+  - File locations tab: the "USB backup" column says `E:\Panthalassa_backup`; the READMEs and Sorin's notes say `D:\Panthalassa Backup`
+    (probably the drive letter on different computers; not changed).
+  - The meaning of "13 ft" in the old name `limiter_in_13ft_raw_20261025_164428.npz` is not recorded; the README says only that the limiter was in.
 
 ## Round log
 
 | Round | Who | Date | Result |
 |---|---|---|---|
-| 1 | Sorin's Claude | | |
+| 1 | Sorin's Claude | 9 Dec 2026 | Tasks 1–8 done and pushed (`e55bc5f` to `aceb735`); twelve folders `Tidy.`; see the Report |
 | 1 review | Sofia's Claude | | |

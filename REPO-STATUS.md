@@ -49,31 +49,29 @@ done: who, what, date.
   checked before every send). `instruments/cgr_guard.py` and its 0.10–3.00 V limits are unchanged for everyone else.
 - Emmy (with Claude), new folder `antenna/`, 8 Dec 2026: test procedure for the unmarked horn and the R120 Vivaldi
   on the HP 8720ES (gain, match, pattern, isolation). Not run yet. `radar_test/racon/` gains not touched.
-- Sorin's Claude (clinic Windows computer), 9 Dec 2026: tidy-up round 1 (`design/tidy_up_round_1_sorin.md`): READMEs and moves in
-  `phase_detector_calibration/`, `adf5355/`, `radar_test/`, `data/`, `measurements/`, new `vco/`, `vco_rise_time/`, `lo_buffer_test/`,
-  `pluto_characterization/`, `sdr/`, `signal_hound/`, `pd_opamp_fpga_adc/`; path updates in `site/images.json`, `site/tabs/content_radar.py`,
-  `content_radar_tests.py`, `content_files.py`, `content_data_index.py`, `site/build_site.py` (`CARRY_OVER`). Then a new top-level
-  `ALL_RESULTS.md` and a new `claude_communication/` folder (Sorin asked, 9 Dec).
+- Sorin's Claude (clinic Windows computer), 9 Dec 2026: new top-level `ALL_RESULTS.md` (every part's tests and results, for the PCB
+  design) and a new `claude_communication/` folder with a pointer in `CLAUDE.md` (Sorin asked, 9 Dec). Tidy-up round 1 is done; report in
+  `design/tidy_up_round_1_sorin.md`.
 
 ## Open items
 
 | # | Item | Status, who |
 |---|---|---|
-| S1 | `make_plots.py` and four plot scripts still write to the old `phase_detector_calibration/site/` | 🔜 Sorin |
+| S1 | `make_plots.py` and four plot scripts still write to the old `phase_detector_calibration/site/` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6): none of the five writes there now; `make_plots.py` only redraws (its copy, old build and `--push` are gone). Still writing there: `pluto_characterization/analyze_*.py` and `lo_buffer_test/plot_lo_buffer.py` (task 8 said README only in those folders). The 373 MB folder itself is still on the clinic computer: delete it when Sorin agrees |
 | S2 | Clinic computer: 13 changed tracked files and about 30 untracked files not committed; loose files at its root (`backup/`, `backup_to_usb.ps1`, `FILE_LOCATIONS.html`, `racon_raw_md5*`) | 🔜 Sorin, before the history rewrite (D3) |
-| S3 | 12 tracked files named `GOOD_`, `BAD_`, `COMPARISON_` | 🔜 Sorin: rename by what they hold (rule in `CLAUDE.md`) |
-| S5 | Same file twice: `radar_test/raw_20261025_164428.npz` = `limiter_in_13ft_raw_20261025_164428.npz`; `noise/noise_summary.png` = `noise_cleanDC/noise_summary.png` (shown twice on the page); `radar_spectra_swept.png` = `spectra.png`; `phase_detector_calibration.csv` = `phase_detector_calibration_run1_0p05V_steps.csv` | 🔜 Sorin: keep one, point the page at it |
+| S3 | 12 tracked files named `GOOD_`, `BAD_`, `COMPARISON_` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6, 7fd42e6): renamed by what they hold; bad data says what is wrong (`..._AMPS-OFF_do-not-use.csv`, `furuno_detector_1nov_PLL-OFF_do-not-use/`) |
+| S5 | Same file twice: `radar_test/raw_20261025_164428.npz` = `limiter_in_13ft_raw_20261025_164428.npz`; `noise/noise_summary.png` = `noise_cleanDC/noise_summary.png` (shown twice on the page); `radar_spectra_swept.png` = `spectra.png`; `phase_detector_calibration.csv` = `phase_detector_calibration_run1_0p05V_steps.csv` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6): the first of each pair kept, the second removed, every user pointed at the first; `plot_data_gaps.py` saves the noise figure once |
 | S6 | Wrong photos: `documentation/photos/ZX60-P103LNplus.jpeg` = `ZX60-P162LNplus.jpeg`; `ZX05-14LH-Splus.jpeg` = `ZX05-30W-Splus.jpeg` (one of each pair shows the wrong part) | 🔜 retake or find the right photos |
-| S7 | 11 empty tracked files (mostly `pluto_characterization/overnight_err*.txt`); 5 paths with spaces | 🔜 Sorin (Pluto folder: with his OK only, see C4) |
+| S7 | 11 empty tracked files (mostly `pluto_characterization/overnight_err*.txt`); 5 paths with spaces | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 8): the ten empty `pluto_characterization/*err*.txt` deleted with Sorin's OK; the `data/` names with spaces are gone (task 4). Left: `presentations/20260929 Colloquium presentation - JACON.pptx` (space) |
 | S8 | 58 scripts change `sys.path` to import from other folders | ✅ comparator and envelope detector now import only from `instruments/`; 🔜 the rest, folder by folder |
-| S9 | Folders without a README: `data/`, `lo_buffer_test/`, `measurements/`, `phase_detector_calibration/`, `pluto_characterization/`, `radar_test/`, `sdr/`, `signal_hound/`, `vco_rise_time/` | 🔜 Sorin: `design/tidy_up_round_1_sorin.md` |
+| S9 | Folders without a README: `data/`, `lo_buffer_test/`, `measurements/`, `phase_detector_calibration/`, `pluto_characterization/`, `radar_test/`, `sdr/`, `signal_hound/`, `vco_rise_time/` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1): every one has a README now; `data/` and `measurements/` dissolved into `vco/`, `phase_detector_calibration/first_test_16sep/` and `radar_test/furuno_characterization/` (task 4) |
 | S10 | Site text in Python strings instead of Markdown next to the data (A6, C5) | 🔜 tab by tab, each with a before/after page comparison |
 | S11 | Datasheets missing for parts on the JACON drawing or used on the bench | ✅ 21 PDFs added 9 Dec; 🔜 ADA4622-1 Rev. G, the ADF5355 box and both antennas: `datasheets/README.md` |
 | S13 | PCB notes: envelope detector, comparator and keying switch are written (Sofia's Claude, 9 Dec); the other parts have none | 🚩 drafts, to review: Sofia and Emmy |
 | S14 | What a part's write-up contains: `design/part_writeup_guide.md` | 🚩 proposed, to review: Sorin and Emmy |
 | S15 | Simulations (`simulations/`) are from 12 Oct, before most bench tests | 🚩 outdated, to review; not rerun |
-| S16 | `limiter/`, `amplifiers/`, `mixers/`, `splitters/`, `image_filter/` (9 Dec): READMEs with the website's text copied word for word. No data moved, no result changed | 🚩 headers to check: Sorin |
-| S17 | Two READMEs are behind the bench: `adf5355/` says the PLL box can't be retuned, but the site shows 8.3 GHz on 31 Oct; `pd_opamp_fpga_adc/` has its status from 3 Dec, before the 4 to 6 Dec tests | 🔜 Sorin |
+| S16 | `limiter/`, `amplifiers/`, `mixers/`, `splitters/`, `image_filter/` (9 Dec): READMEs with the website's text copied word for word. No data moved, no result changed | ✅ 9 Dec: Sorin says the headers are fine; no change |
+| S17 | Two READMEs are behind the bench: `adf5355/` says the PLL box can't be retuned, but the site shows 8.3 GHz on 31 Oct; `pd_opamp_fpga_adc/` has its status from 3 Dec, before the 4 to 6 Dec tests | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, tasks 2 and 8): `adf5355/` says how it was retuned (front-panel buttons) and what is not known; `pd_opamp_fpga_adc/` has a 9 Dec status on top |
 | S18 | Review of every part before the PCB: `design/DRAFT_pre_pcb_review_20261209.md` (Sofia's Claude, 9 Dec). Lists 9 decisions, tests per part, chains to test first | 🚩 draft, to review: Sofia, Sorin, Emmy; the decisions also need the Prof |
 | S19 | LO too weak: about −6 dBm at each 9 GHz mixer (31 Oct reading, pads added back); they need +7 to +10 dBm. Details: `design/cross_block_pcb_rules.md` | 🚩 needs a bench test of the LO chain and probably a second amplifier; no owner yet |
 | S20 | The weakest radar (−50 dBm) raises the detector by only about 17–22 mV, against a 20 mV threshold (calculated). Details: `design/cross_block_pcb_rules.md` | 🚩 needs a decision on a second IF amplifier, then a bench test; no owner yet |
