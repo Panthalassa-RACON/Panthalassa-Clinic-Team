@@ -45,6 +45,11 @@ done: who, what, date.
   checked before every send). `instruments/cgr_guard.py` and its 0.10–3.00 V limits are unchanged for everyone else.
 - Emmy (with Claude), new folder `antenna/`, 8 Dec 2026: test procedure for the unmarked horn and the R120 Vivaldi
   on the HP 8720ES (gain, match, pattern, isolation). Not run yet. `radar_test/racon/` gains not touched.
+- Sorin's Claude (clinic Windows computer), 9 Dec 2026: tidy-up round 1 (`design/tidy_up_round_1_sorin.md`): READMEs and moves in
+  `phase_detector_calibration/`, `adf5355/`, `radar_test/`, `data/`, `measurements/`, new `vco/`, `vco_rise_time/`, `lo_buffer_test/`,
+  `pluto_characterization/`, `sdr/`, `signal_hound/`, `pd_opamp_fpga_adc/`; path updates in `site/images.json`, `site/tabs/content_radar.py`,
+  `content_radar_tests.py`, `content_files.py`, `content_data_index.py`, `site/build_site.py` (`CARRY_OVER`). Then a new top-level
+  `ALL_RESULTS.md` and a new `claude_communication/` folder (Sorin asked, 9 Dec).
 
 ## Open items
 
