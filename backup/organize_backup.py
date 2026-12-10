@@ -50,7 +50,7 @@ RULES = [  # (regex, destination under the backup, description key)
     (PD + r"pluto_full_range_1nov", P + "three_amp_P103LN_setup_1nov/full_range_50-6000MHz/{name}", "pd_3amp"),
     (PD + r"furuno_detector_1nov_[a-z_]*\.png$", P + "with_furuno_radar_1nov/plots/{name}", "pd_furuno"),
     (PD + r"pd_ifs_vs_long_15nov", P + "delay_line_sweeps/configurations_14-18nov/plots/{name}", "pd_dither"),
-    (PD + r"(GOOD_|BAD_open_stub|COMPARISON_good)", P + "{name}", None),
+    (PD + r"(GOOD_|BAD_open_stub|COMPARISON_good|[a-z_]*tee_terminated_10oct|vco_mixer_and_power_vs_frequency_open|vco_frequency_and_mixer_output_tee_terminated_vs_open|vco_frequency_vs_tuning_voltage_run3)", P + "{name}", None),
     (PD + r"tone_off_p162x4", P + "delay_line_sweeps/first_setup_cable_C_1nov/{name}", "pd_1nov"),
     (RT + r"(plots/|pulse_wiggles_raw|radar_power_table|radar_signal_table)", F + "analysis_across_captures_25oct/{name}", "radar_analysis"),
     (PD + r"make_plots_watch\.log$|/site/stars\.json$", "code/tool_logs_and_state/{name}", None),
@@ -123,7 +123,13 @@ RENAME = {"GOOD_mixer_voltage_vs_frequency.png": "vco_tuning_calibration_10oct/p
           "GOOD_power_at_analyzer_vs_frequency.png": "vco_tuning_calibration_10oct/plots/power_at_spectrum_analyzer_vs_frequency_tee_terminated_10oct.png",
           "GOOD_power_repeatability.png": "vco_tuning_calibration_10oct/plots/power_repeatability_tee_terminated_10oct.png",
           "BAD_open_stub_partial_sweep.png": "open_tee_stub_10oct/plots/vco_mixer_and_power_vs_frequency_open_unterminated_tee_stub_partial_15_points_10oct.png",
-          "COMPARISON_good_vs_bad_setup.png": "plots_across_tests/vco_frequency_and_mixer_output_tee_terminated_vs_open_tee_stub_0-0.7V_10oct.png"}
+          "COMPARISON_good_vs_bad_setup.png": "plots_across_tests/vco_frequency_and_mixer_output_tee_terminated_vs_open_tee_stub_0-0.7V_10oct.png",
+          "mixer_voltage_vs_frequency_tee_terminated_10oct.png": "vco_tuning_calibration_10oct/plots/mixer_voltage_vs_frequency_tee_terminated_10oct.png",
+          "mixer_voltage_vs_tuning_voltage_tee_terminated_10oct.png": "vco_tuning_calibration_10oct/plots/mixer_voltage_vs_tuning_voltage_tee_terminated_10oct.png",
+          "power_at_spectrum_analyzer_vs_frequency_tee_terminated_10oct.png": "vco_tuning_calibration_10oct/plots/power_at_spectrum_analyzer_vs_frequency_tee_terminated_10oct.png",
+          "power_repeatability_tee_terminated_10oct.png": "vco_tuning_calibration_10oct/plots/power_repeatability_tee_terminated_10oct.png",
+          "vco_mixer_and_power_vs_frequency_open_unterminated_tee_stub_partial_15_points_10oct.png": "open_tee_stub_10oct/plots/vco_mixer_and_power_vs_frequency_open_unterminated_tee_stub_partial_15_points_10oct.png",
+          "vco_frequency_and_mixer_output_tee_terminated_vs_open_tee_stub_0_to_0p7v_10oct.png": "plots_across_tests/vco_frequency_and_mixer_output_tee_terminated_vs_open_tee_stub_0-0.7V_10oct.png"}  # new names (9 Dec 2026) go to the same places
 
 TOPIC = [("claude/radar_test/racon", "racon"), ("claude/radar_test", "furuno_radar"), ("claude/phase_detector_calibration/site", "website_source"),
          ("claude/phase_detector_calibration", "phase_detector"), ("claude/pluto_characterization", "pluto_sdr"), ("claude/envelope_detector", "envelope_detector"),
@@ -138,7 +144,7 @@ def place(rel, ext):
         if not m or (dst.startswith("data/") and ext in CODE):
             continue
         if rel.rsplit("/", 1)[-1] in RENAME and dst == P + "{name}":
-            return P + RENAME[rel.rsplit("/", 1)[-1]], ("pd_vco_cal" if "GOOD" in rel else "pd_tee")
+            return P + RENAME[rel.rsplit("/", 1)[-1]], ("pd_vco_cal" if "GOOD" in rel or "tee_terminated_10oct" in rel and "open" not in rel else "pd_tee")
         g = m.groups() + ("", "")
         d = dst.format(rel=rel, name=rel.rsplit("/", 1)[-1], rest=rel[m.end():] or rel.rsplit("/", 1)[-1], g1=g[0], g2=g[1])
         if ext in IMG and d.startswith("data/") and "/plots/" not in d and not d.startswith((F + "receive_chain", "data/adf5355")):

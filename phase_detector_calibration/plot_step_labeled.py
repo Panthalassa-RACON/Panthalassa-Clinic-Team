@@ -67,7 +67,6 @@ for edge in ("rise", "fall"):
              f"The number at the {where} of each curve is its {'final' if rising else 'starting'} value."]
     fig.suptitle(chr(10).join(lines), fontsize=11, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 0.94, 0.985))
-    for out in (RUN / f"step_response_{edge}.png", HERE / "site" / "img" / f"step_{edge}.png"):
-        fig.savefig(out, dpi=125)
+    fig.savefig(RUN / f"step_response_{edge}.png", dpi=125)
     plt.close(fig)
 print("done")

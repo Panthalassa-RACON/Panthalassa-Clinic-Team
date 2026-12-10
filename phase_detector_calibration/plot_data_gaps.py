@@ -37,8 +37,7 @@ def noise():
     setup_note(fig, "VCO (tuning voltage from the bench supply; second run from a clean DC source) -> splitter -> delay arm -> ZX05-30W-S+ phase detector -> SDS1104X-E, "
                     "700k samples at 500 MS/s per voltage; an open scope channel recorded at the same time gives the scope floor. Data: phase_detector_calibration/noise*/noise_summary.csv.")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    for d in ("noise", "noise_cleanDC"):
-        fig.savefig(PD / d / "noise_summary.png", dpi=90)
+    fig.savefig(PD / "noise" / "noise_summary.png", dpi=90)   # compares both runs; saved once
     plt.close(fig)
 
 

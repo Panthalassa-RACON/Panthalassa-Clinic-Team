@@ -43,7 +43,7 @@ SETS = [
      "Step: Vt 0.2&ndash;1.15 V, three shots per step. Noise: CH2 AC coupled 1 mV/div, CH3 open as the scope floor, Vt 0.1&ndash;1.1 V."),
     ("Phase detector", "Detector with the Furuno radar 1 Nov (PLL on, PLL off on purpose, and a bad PLL-off run)",
      ["claude/phase_detector_calibration/furuno_detector_1nov_pll_on", "claude/phase_detector_calibration/furuno_detector_1nov_pll_off_deliberate",
-      "claude/phase_detector_calibration/BAD_furuno_detector_1nov_pll_off"],
+      "claude/phase_detector_calibration/furuno_detector_1nov_PLL-OFF_do-not-use"],
      "Radar received over the air, receive chain to the 1.105 GHz IF, detector output on the scope triggered on the radar.",
      SM_IQ + " at the 1.105 GHz IF and at 21 MHz baseband; SSA3021X sweeps 0.1&ndash;2100 MHz and 0.1&ndash;50 MHz."),
     ("Pluto", "Pluto characterization 12&ndash;13 Oct and overnight runs (levels, spurs, traces)",
@@ -54,8 +54,7 @@ SETS = [
      ["claude/radar_test/pulses_20261025_125851", "claude/radar_test/pulses_20261025_130030", "claude/radar_test/pulses_20261025_130207_dec8",
       "claude/radar_test/pulses_20261025_130555_dec8", "claude/radar_test/pulses_20261025_163002_dec8", "claude/radar_test/pulses_20261025_163509_dec8",
       "claude/radar_test/pulses_20261025_164250_dec8", "claude/radar_test/pulses_20261025_164400_dec8", "claude/radar_test/spectra_20261025_130335",
-      "claude/radar_test/scans", "claude/radar_test/raw_20261025_130811.npz", "claude/radar_test/raw_20261025_164428.npz",
-      "claude/radar_test/limiter_in_13ft_raw_20261025_164428.npz"],
+      "claude/radar_test/scans", "claude/radar_test/raw_20261025_130811.npz", "claude/radar_test/raw_20261025_164428.npz"],
      "Furuno 1722C/NT (12.1 V, 6.35 A transmitting) with AN-72 foam &rarr; air, 11.3 m &rarr; Vivaldi R120 &rarr; 14 dB of X-band pads &rarr; SM200B. "
      "The 13 ft capture goes through the limiter.",
      SM_IQ + " (the <code>_dec8</code> captures decimated by 8); internal attenuator 30 dB, reference +20 dBm for protection; sweeps 0&ndash;20 GHz."),

@@ -1,4 +1,4 @@
-"""Charts for phase_detector_calibration.csv."""
+"""Charts for phase_detector_calibration_run1_0p05V_steps.csv (calibration run 1, 10 Oct)."""
 from pathlib import Path
 
 import matplotlib
@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = Path(__file__).parent
-d = np.genfromtxt(HERE / "phase_detector_calibration.csv", delimiter=",", names=True, dtype=None, encoding="utf-8")
+d = np.genfromtxt(HERE / "phase_detector_calibration_run1_0p05V_steps.csv", delimiter=",", names=True, dtype=None, encoding="utf-8")
 up, down = d[d["direction"] == "up"], d[d["direction"] == "down"]
 
 

@@ -119,7 +119,7 @@ def tabs():
         dataset("dx-pd-early", "Early phase detector calibration files (Sept&ndash;Oct and 1 Nov)", "phase_detector_calibration",
                 "Older calibration and exploration files in the phase detector folder that had no section: the first calibration (0.05 V and 0.02 V tuning steps), the Pluto calibration at &minus;36 dBm, the 1 Nov Pluto exploration, the 13 Nov baseline and cable-E coarse sweeps, the SM200B reading on 13 Nov, and the partial open-tee stub test.",
                 pngs=["phase_detector_calibration*.png", "pluto_explore*.png", "pluto_calibration_1nov*.png", "partial_open_tee*.png", "pd_cable_13nov*.png", "pd_kitty*.png"],
-                files=["phase_detector_calibration*.csv", "pluto_calibration_1nov*.csv", "pluto_explore_1nov.csv", "pd_cable_13nov*", "pd_kitty_13nov*", "partial_open_tee*", "BAD_amps_off*"]),
+                files=["phase_detector_calibration*.csv", "pluto_calibration_1nov*.csv", "pluto_explore_1nov.csv", "pd_cable_13nov*", "pd_kitty_13nov*", "partial_open_tee*", "*AMPS-OFF*"]),
         dataset("dx-pd-first", "First phase detector test by hand (16 Sept)", "phase_detector_calibration/first_test_16sep",
                 "The first phase detector readings, typed in by hand.", pngs=["*hand_readings*.png"], files=["*hand_readings*"]),
     )
@@ -149,7 +149,7 @@ def tabs():
                 "Spectra from 0&ndash;20 GHz, 5&ndash;9 GHz, 9&ndash;10.8 GHz, 10.8&ndash;13 GHz, the pulse at 9.37&ndash;9.44 GHz at three RBWs, and the second harmonic at 18.7&ndash;18.9 GHz."),
         dataset("dx-radar-pulses", "Radar test 25 Oct: captured pulses (eight captures)", "radar_test",
                 "Each capture folder holds the pulse list, a 10 us envelope and short I/Q snippets around each pulse; one has the beam profile. Also the monitor logs and the 13 ft raw capture through the limiter.",
-                pngs=["pulses_2026*/*.png"], files=["pulses_2026*/*", "monitor_2026*.csv", "raw_2026*.npz", "limiter_in_13ft*"]),
+                pngs=["pulses_2026*/*.png"], files=["pulses_2026*/*", "monitor_2026*.csv", "raw_2026*.npz"]),
         dataset("dx-radar-screens", "Scope and spectrum analyzer screens, 31 Oct and 1 Nov (receive chain tests 29&ndash;43)", "radar_test/spike_screens",
                 "Screenshots and exported traces from the receive-chain bench tests: Vivaldi into the limiter and LNA, load on the limiter, the receive mixer IF and LO/RF feedthrough, and the detector output."),
     )

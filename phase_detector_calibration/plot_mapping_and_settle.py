@@ -67,8 +67,7 @@ for x in ax:
     x.grid(alpha=0.3)
 fig.suptitle("Mixer output voltage to VCO frequency look up table (run 3, 10 Oct: clean DC on Vt, Vt 0 to 1.2 V)", fontweight="bold")
 fig.tight_layout()
-for out in (HERE / "MAPPING_mixer_voltage_to_frequency.png", HERE / "site" / "img" / "mapping.png"):
-    fig.savefig(out, dpi=125)
+fig.savefig(HERE / "MAPPING_mixer_voltage_to_frequency.png", dpi=125)
 plt.close(fig)
 print("usable range: %.1f-%.1f MHz, %.1f-%.1f mV; slope min %.2f max %.2f mV/MHz" % (cf.min(), cf.max(), cv.min(), cv.max(), slope.min(), slope.max()))
 # how rough is the lookup: each point against a line through its two neighbours

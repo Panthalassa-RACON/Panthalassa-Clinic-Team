@@ -10,7 +10,7 @@ import openpyxl
 
 HERE = Path(__file__).resolve().parent
 NOTES = Path(r"C:\Users\Sorin\Downloads\Engineering notes-20261010T221011Z-1-001\Engineering notes\Experimental Data")
-OUT = HERE / "site" / "img"
+OUT = HERE
 BAND = (1000, 1200)  # MHz, the IF band the design wants
 
 run3 = np.genfromtxt(HERE / "phase_detector_calibration_run3_cleanDC_0p02V_steps.csv", delimiter=",", names=True, dtype=None, encoding="utf-8")

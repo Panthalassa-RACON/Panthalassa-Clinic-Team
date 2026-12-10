@@ -18,5 +18,4 @@ ax.set(xlabel="Tuning voltage Vt (V)", ylabel="VCO output frequency (MHz)",
 ax.grid(alpha=0.3)
 ax.legend()
 fig.tight_layout()
-for out in (HERE / "GOOD_vco_frequency_vs_voltage.png", HERE / "site" / "img" / "vco_f_vs_v.png"):
-    fig.savefig(out, dpi=125)
+fig.savefig(HERE / "vco_frequency_vs_tuning_voltage_run3_clean_dc_10oct.png", dpi=125)

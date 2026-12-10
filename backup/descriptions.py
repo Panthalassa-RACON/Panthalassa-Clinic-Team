@@ -33,7 +33,7 @@ DESC = {
     "pd_1nov": dict(title="Delay-line phase detector, first setup 1 Nov (right arm cable D, left arm cable B + C, no pads)",
                     setup="Pluto TX -> 4 x ZX60-P162LN+ (KUAIQU supply, then Agilent E3630A 3.94 V) -> ZFRSC-42-S+ -> right arm cable D, left arm cable B + C (C about 12 cm), no pads -> "
                           "ZX05-30W-S+ -> IF to SDS1104X-E CH1 (1 Mohm) and, through pads, the SM200B (SM200B run only).",
-                    notes="BAD_amps_off file: the amplifiers were unpowered by mistake; do not use as data."),
+                    notes="p162x4_sm200b_1nov_AMPS-OFF_do-not-use.csv (was BAD_amps_off_p162x4_sm200b_1nov.csv): the amplifiers were unpowered by mistake; do not use as data."),
     "pd_full_range": dict(title="Phase detector DC output over the whole Pluto range, 1 Nov",
                           setup="From run_pluto_full_range.py: Pluto -> 3 x ZX60-P103LN+ -> ZFRSC-42-S+ -> 4.5 in delay -> ZX05-30W-S+ -> IF -> scope (1 Mohm) and SM200B."),
     "pd_3amp": dict(title="Phase detector with three ZX60-P103LN+ amplifiers, 1 Nov (Pluto level calibration, explore passes, map runs, IF leak check, 50-6000 MHz range)",

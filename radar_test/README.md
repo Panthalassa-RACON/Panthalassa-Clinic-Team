@@ -35,8 +35,8 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | `test_log.md` | Every test, 25 Oct–9 Nov, with wiring, pads, readings and who read them |
 | `radar_signal_table.csv`, `radar_power_table.csv` | The radar's signal (frequency, pulse, rate, rotation) and power at each point of the path (25 Oct) |
 | `radar_pulses.py` → `pulses_20261025_*/` | SM200B I/Q pulse captures: every pulse (`pulses.csv`), 10 µs envelope, 40 µs snippets of the strongest, `summary.json`; `_dec8` = decimated by 8 for long captures |
-| `radar_spectra.py` → `spectra_20261025_130335/` | Swept spectra 0–20 GHz, X band, the pulse at 30 k / 300 k / 3 MHz RBW, the 2nd harmonic |
-| `capture_raw.py`, `plot_raw.py`, `plot_raw_iq_all.py` → `raw_20261025_130811.npz`, `raw_20261025_130811_strongest_pulse.csv`, `limiter_in_13ft_raw_20261025_164428.npz` | Raw I/Q of 25 Oct (the 16:44 capture was taken with the limiter in, at 13 ft) |
+| `radar_spectra.py` → `spectra_20261025_130335/` | Swept spectra 0–20 GHz, X band, the pulse at 30 k / 300 k / 3 MHz RBW, the 2nd harmonic. Its swept-spectra figure is `plots/spectra_swept.png` (the copy in the folder was removed on 9 Dec) |
+| `capture_raw.py`, `plot_raw.py`, `plot_raw_iq_all.py` → `raw_20261025_130811.npz`, `raw_20261025_130811_strongest_pulse.csv`, `raw_20261025_164428.npz` | Raw I/Q of 25 Oct. **The 16:44 capture, `raw_20261025_164428.npz`, was taken with the limiter in**; until 9 Dec it also had a byte-identical copy named `limiter_in_13ft_raw_20261025_164428.npz` |
 | `sm200b_monitor.py` → `monitor_20261025_*.csv`, `monitor_live.txt` | Peak power against time while the radar ran |
 | `sm200b_scan.py` → `scans/` | Baseline and look scans, wide and X band (25 Oct) |
 | `plot_stats.py`, `plot_pulse_wiggles.py` (`pulse_wiggles_raw.csv`), `plot_load_vs_antenna.py`, `plot_spike_exports.py` → `plots/` | Pulse statistics, the pulse top's ripple, load against antenna readings, Spike exports |
