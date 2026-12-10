@@ -11,6 +11,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | You want to | Go to |
 |---|---|
 | See the results | The website: one tab per part |
+| Every result in one file (for the PCB design) | [`ALL_RESULTS.md`](ALL_RESULTS.md): every part, every test, lookup tables, theory against measurement, links to the data and plots (9 Dec 2026) |
 | Design the PCB | Start with [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md) (what to test and decide first), then the rest of `design/` and each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
 | See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
@@ -79,7 +80,7 @@ Several people take data on different computers, many with their own Claude. Bef
 | `site/` | Source code of the website: how it is laid out, images, building it, and review notes are in its `README.md`. |
 | `docs/` | Built website for GitHub Pages, written by the site Action. Do not edit or commit by hand (except `docs/human_notes.html`). |
 | `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
-| `tools/` | `build_review.py` builds `review/` from the issues; `check_tidy.py` lists folders that still need a README or fixes (reads only). |
+| `tools/` | `build_review.py` builds `review/` from the issues; `check_tidy.py` lists folders that still need a README or fixes (reads only); `make_all_results_plot_index.py` regenerates the plot index at the end of `ALL_RESULTS.md`. |
 | `presentations/` | Colloquium presentation (29 Sep 2026). |
 | `animations/` | Racon Morse animation. |
 | `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |

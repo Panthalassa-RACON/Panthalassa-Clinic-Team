@@ -211,6 +211,16 @@ def lut_tab():
     return "".join([
         "<h2>Look up tables</h2>",
         C.p("VCO tuning voltage Vt to VCO output frequency, and detector output voltage to frequency, for the mixer on its own and after 4 x ZX60-P162LN+. Each is valid only for the wiring and power it was measured with. Pluto output levels are on the Pluto tab."),
+        C.item("lut-pd-setups", "Phase detector: one lookup table per cable setup, 1 to 20 Nov (newest first: use pad10hfp2)",
+               C.fig("phase_detector_calibration/lut_per_setup/pd_lut_every_setup_detector_mv_vs_frequency_1nov_20nov2026.png",
+                     "Phase detector lookup curve for every bench setup: each level's median, the lookup curve and the longest window with total width up to 4 MHz, with the wiring"),
+               C.p("Lookup curve: at each frequency the median of every reading of every Pluto level down to &minus;58 dBm (railed). Window: the longest stretch where the top and the "
+                   "lowest railed level, both looked up on that curve, differ by at most 4 MHz (Sorin&rsquo;s method, 19 Nov). Made by <code>phase_detector_calibration/export_pd_luts.py</code> "
+                   "from <code>pd_dither_14nov.csv</code> and <code>p162x4_fine_1nov.csv</code>; one CSV per setup in <code>phase_detector_calibration/lut_per_setup/</code> "
+                   "(frequency, lookup curve, each level&rsquo;s median, blank where not measured). The phase detector read on the Icepi Zero ADC (5&ndash;6 Dec) is on the Icepi Zero tab."),
+               C.table(["Setup", "RF &minus; LO arm (cm)", "Pads", "Levels (dBm)", "Range (MHz)", "Window &le;4 MHz (railed levels)", "Table"],
+                       [[r["tag"], r["rf_minus_lo_arm_cm"], r["pads"], r["pluto_levels_dbm"], r["freq_range_mhz"], r["longest_window_total_width_le_4mhz_railed_levels"] or "one level",
+                         f"<code>{r['lut_file']}</code>"] for r in csv.DictReader(open(ROOT / "phase_detector_calibration" / "lut_per_setup" / "index.csv"))][::-1], cls="lut", left=(0, 2))),
         C.item("lut-vco", "VCO: tuning voltage Vt to output frequency, 0 to 3.5 V",
                C.fig("vco_f_vs_v.png", "VCO output frequency against tuning voltage Vt, 0 to 3.5 V"),
                C.h("Conditions"), C.ul(["Measured 10 Oct. Vcc 11.5 V.", "VCO output connected to a tee: one side to the spectrum analyzer, the other to the splitter and mixer.",
