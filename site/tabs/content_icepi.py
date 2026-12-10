@@ -12,13 +12,15 @@ VCO2 = F + "vco_cvco55be_frequency_vs_icepi_dac_code_ssa3021x_rerun_5_passes_5de
 PD = F + "pd_pluto_levels_1080_1380mhz_opa2356_icepi_adc_codes_5dec2026.png"
 BLK = F + "pd_pluto_icepi_adc_noise_spectrum_averaging_ripple_level_and_freq_fine_steps_6dec2026.png"
 RIP = F + "pd_ripple_spectrum_stage_input_output_sds1104x_and_icepi_adc_6dec2026.png"
+LUT = F + "lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png"
+VCOH = F + "vco_cvco55be_frequency_vs_vt_0_to_12v_bench_supply_ssa3021x_7dec2026.png"
 
 
 def figure(path, alt):
     return fig(path, alt) if (ROOT / path).exists() else p("<em>Pending: the run is under way or still to come.</em>")
 
 
-STATUS = item("icepi-status", "Status, methods and open issues (6 Dec 2026)", ul([
+STATUS = item("icepi-status", "Status, methods and open issues (7 Dec 2026)", ul([
     "<b>Goal:</b> read the phase detector on the FPGA (through the OPA2356 stage) instead of the scope, and later drive the VCO from the DAC. "
     "For both, the converters must be known in volts: ADC volts &rarr; code, DAC code &rarr; volts. "
     "End goal (5 Dec): a look-up table from the phase detector reading to the VCO setting for the same frequency.",
@@ -43,10 +45,16 @@ STATUS = item("icepi-status", "Status, methods and open issues (6 Dec 2026)", ul
     "A comb of lines 71.7 kHz apart, strongest at 1.178 and 1.250 MHz (16 and 14 mV at the stage input, 1.5 V peak to peak at its output), is already on the "
     "stage input and does not change with the Pluto LO, the tone or its level: it is not a beat with the Pluto LO. "
     "Over one 680 ns pulse (17 samples) the reading scatters by 2.35 MHz rms at &minus;45 dBm; over 6.8 &micro;s by 0.28 MHz.",
+    "<b>Known (7 Dec):</b> lookup tables (below): the phase detector reads 1089&ndash;1291 MHz on ADC codes 67&ndash;183; the DAC tunes the VCO over 758&ndash;940 MHz only, "
+    "so combined they do not overlap and the loop cannot close until the VCO&rsquo;s Vt drive reaches the band. "
+    "With a bench supply turned by hand, the VCO covers that band at Vt 6.3&ndash;9.2 V (scope), 72&ndash;67 MHz/V there: the Vt drive must map the DAC&rsquo;s "
+    "&minus;3.9 to +3.9 V onto about 6.0&ndash;9.5 V.",
     "<b>Open:</b> the DAC&rsquo;s linearity outside codes 92&ndash;163 needs a meter (the scope&rsquo;s own errors there are &plusmn;15 mV); "
     "DAC settling into the VCO&rsquo;s tuning input; an amplified, level-shifted Vt drive to reach the 1130&ndash;1330 MHz band (planned, Sorin); "
     "the source of the 1.18/1.25 MHz comb (guess, not measured: a switching regulator or a ground loop on the bench; test by switching supplies off one "
-    "at a time); the window 1295&ndash;1330 MHz is lost at the stage&rsquo;s rail (less gain or a wider swing); the overnight drift (temperature not logged).",
+    "at a time); the window 1295&ndash;1330 MHz is lost at the stage&rsquo;s rail (less gain or a wider swing); the overnight drift (temperature not logged); "
+    "with the bench supply on Vt the tone moved a few MHz at a held Vt and was 20&ndash;25 dB weaker above 5 V than on 5 Dec (guess, not measured: supply noise on Vt). "
+    "The final VCO table must come from a DAC sweep through the real Vt drive.",
     "<b>Pitfalls:</b> (1) On this laptop the FTDI ports (Icepi COM7, CGR-201 COM8) work for one program after a USB replug; "
     "the next program&rsquo;s first write can hang inside Windows. Attaching the board to WSL and detaching it resets the port. "
     "NoMachine&rsquo;s USB filter driver (nxusbf) on every USB device is a suspect, not tested. "
@@ -175,6 +183,42 @@ PD_ITEM = item("icepi-pd-pluto", "Phase detector from the Pluto, read on the Ice
         "so the change is in the chain (cause not measured). The repeated passes show the drift.",
         "A bump near 1238 MHz at &minus;68 to &minus;81 dBm, the same in every one of those levels: cause not known (guess, not measured: a Pluto spur)."]), open_=True)
 
+LUT_ITEM = item("icepi-lut-7dec", "Lookup tables: phase detector &rarr; ADC code, DAC code &rarr; VCO frequency, and the two combined (7 Dec)",
+    figure(LUT, "Frequency against ADC code and against DAC code on one axis, resolution of each table, the combined ADC code to DAC code and frequency in to frequency out, both setups"),
+    table(["Table", "Built from", "Range", "Resolution", "File (in <code>pd_opamp_fpga_adc/</code>)"],
+          [["Phase detector frequency &rarr; ADC code", "Overnight sweep, 19 passes, every Pluto level from &minus;58 to &minus;36 dBm: median of 34 313 readings",
+            "Readable 1089&ndash;1291 MHz (ADC codes 67&ndash;183); flat above, where the stage output sits on its +2.4 V rail",
+            "1.5&ndash;2 MHz per code in the middle; readings spread 0.6&ndash;1 MHz (1 sd); one 680 ns pulse 2.35 MHz rms (6 Dec)",
+            "<code>lut_icepi_adc_code_to_pd_frequency_5dec2026.csv</code>"],
+           ["DAC code &rarr; VCO frequency", "5 Dec rerun, 5 up/down passes, SSA3021X", "758&ndash;940 MHz (codes 144&ndash;255, Vt 0.50&ndash;3.91 V)",
+            "1.25&ndash;1.96 MHz per code; passes within 4 kHz rms", "<code>lut_icepi_dac_code_to_vco_frequency_5dec2026.csv</code>"],
+           ["Combined: ADC code &rarr; DAC code", "The two above, nearest DAC code", "None: every readable frequency is above the VCO&rsquo;s 940 MHz, so all 117 codes pin at DAC 255",
+            "Out &minus; in &minus;350 to &minus;150 MHz", "<code>lut_icepi_adc_code_to_dac_code_combined_7dec2026.csv</code>"]]),
+    ul(["Readable stretch: where the ADC code still rises at least half its centre slope. The combined table looks up each ADC code&rsquo;s frequency in the VCO table "
+        "and rounds to the nearest DAC code; outside the VCO&rsquo;s range it clamps to the end code. Row in <code>stage_runs.ICEPI_LUT_RUNS</code>; script "
+        "<code>plot_lookup_tables_icepi_adc_and_dac_vco.py</code> (writes the figure and the three CSV files).",
+        "To close the loop the VCO must reach the readable band: a Vt drive with an offset and a gain that put the DAC&rsquo;s codes on that band only "
+        "(200 MHz over 256 codes would be about 0.8 MHz per code). The Vt the VCO needs for 1089&ndash;1291 MHz: 6.3&ndash;9.2 V, measured 7 Dec with a bench supply (next item).",
+        "Not measured yet: the loop&rsquo;s timing end to end (comparator &rarr; FPGA &rarr; ADC average &rarr; table &rarr; DAC &rarr; VCO settled), "
+        "the up-conversion and the transmitted reply."]), open_=True)
+
+VCOH_ITEM = item("icepi-vco-vt-by-hand-7dec", "VCO from 0 to 12 V on Vt, bench supply turned by hand: the Vt for the phase detector&rsquo;s band (7 Dec)",
+    figure(VCOH, "VCO frequency against Vt from 0 to 12 V with the 5 Dec DAC curve and the phase detector's band, output power, Vt through the run, setup"),
+    ul(["Setup: NICE-POWER bench supply on the CVCO55BE&rsquo;s Vt IN (CEVAL-055), current limit 10 mA, turned by hand by Sorin from 0 to 12.1 V and back "
+        "(datasheet range 0.5&ndash;19.0 V); Vcc 11.002 V at 0.020 A; RF OUT into the SSA3021X. SDS1104X-E CH4 (&times;10 probe, 1 M&Omega; DC, 20 MHz limit) "
+        "on the supply-to-Vt joint. Nothing was sent to the supply or the VCO: the script only reads.",
+        "Each reading: the scope&rsquo;s mean of Vt, a 600&ndash;1500 MHz sweep, a 4 MHz sweep on the tone, the scope&rsquo;s mean again; readings where the "
+        "two means agree within 10 mV are &ldquo;still&rdquo;. 670 readings, 19:22&ndash;19:37, about 1.3 s each.",
+        "Result: the phase detector&rsquo;s 1089&ndash;1290 MHz needs Vt 6.3&ndash;9.2 V, 72&ndash;67 MHz/V there (quadratic through the still readings; "
+        "4.0 MHz rms about it). Up and down sweeps agree. Below 4 V it lies on the 5 Dec curve from the DAC.",
+        "Vt is the scope&rsquo;s reading, which is 2.4 % above the supply&rsquo;s display (1.065 against 1.05 V, 5.14 against 5.03 V); Sorin trusts the scope.",
+        "Unexplained: at a held Vt the tone still moved a few MHz (5.14 V: 1010&ndash;1016 MHz) and read &minus;12 to &minus;22 dBm above 5 V, against +5 dBm "
+        "from the DAC on 5 Dec. Guess, not measured: noise from the bench supply on Vt spreads the tone. So this curve sets the Vt drive&rsquo;s range only; "
+        "the table itself must come from the DAC through that drive.",
+        "Row in <code>stage_runs.VCO_VT_SUPPLY_RUNS</code>; scripts <code>capture_vco_vt_by_hand_scope_ssa3021x.py</code>, "
+        "<code>plot_vco_vt_by_hand_ssa3021x.py</code> (<code>--live</code> redraws while the run is taken). Data: "
+        "<code>claude/pd_opamp_fpga_adc/raw_data/20261207_vco_vt_by_hand_nice_power_supply_scope_ch4_ssa3021x/</code> on the clinic computer (README, SHA256SUMS)."]), open_=True)
+
 PDX_ITEM = item("icepi-pd-noise-6dec", "Phase detector into the ADC: ripple, averaging, limiting and 0.1 MHz steps (6 Dec)",
     figure(BLK, "ADC spectra tone off and on, tone off at each Pluto LO, noise against averaging time, ADC against level in 1 dB steps, ADC against frequency in 0.1 MHz steps, setup"),
     table(["Question", "Measured (6 Dec, 11:22&ndash;11:32)"],
@@ -240,5 +284,9 @@ ICEPI = part_tab(
         ["D", "VCO from the DAC", "DAC OUT &rarr; VCO Vt; VCO RF &rarr; SSA3021X", "E3632A 11.0 V on VCO Vcc", "dac_vt.sv: codes 144&ndash;255 up and down", "&plusmn;2 MHz or better", "done 5 Dec"],
         ["E", "Phase detector into the ADC", "Pluto &rarr; amps &rarr; splitter &rarr; cables &rarr; mixer &rarr; stage &rarr; ADC", "scope CH1, CH2 on the stage", "dac_vt_capture.sv: 1080&ndash;1380 MHz at 13 Pluto levels", "monotonic in the window", "done 5&ndash;6 Dec, 19 passes"],
         ["F", "Noise and ripple of the phase detector reading", "as E", "none", "25 MS/s spectra, Allan deviation, 1 dB and 0.1 MHz steps, scope on the stage input and output",
-         "&plusmn;1 MHz per pulse", "done 6 Dec: ripple enters before the stage"]]),
-    PDX_ITEM + PD_ITEM + VCO_ITEM + PHOTOS + RESULTS, top=STATUS)
+         "&plusmn;1 MHz per pulse", "done 6 Dec: ripple enters before the stage"],
+        ["G", "Lookup tables, phase detector &rarr; ADC &rarr; DAC &rarr; VCO", "from E and D", "none", "median and mean tables, combined by nearest code",
+         "out = in &plusmn;2 MHz", "done 7 Dec: VCO below the band (needs a Vt drive)"],
+        ["H", "Vt for the phase detector&rsquo;s band", "bench supply &rarr; VCO Vt (scope CH4); VCO RF &rarr; SSA3021X", "NICE-POWER on Vt, 10 mA limit",
+         "turned by hand 0&ndash;12 V; scope mean and SSA3021X tone logged", "Vt range for 1089&ndash;1290 MHz", "done 7 Dec: 6.3&ndash;9.2 V"]]),
+    LUT_ITEM + VCOH_ITEM + PDX_ITEM + PD_ITEM + VCO_ITEM + PHOTOS + RESULTS, top=STATUS)

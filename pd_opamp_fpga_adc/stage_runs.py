@@ -33,6 +33,14 @@ ICEPI_VCO_RUNS = [dict(tag="20261205_vco_vt_from_icepi_dac_ssa3021x", day="5 Dec
                                "VCO RF OUT", "SSA3021X\nRF IN"],
                        png="vco_cvco55be_frequency_vs_icepi_dac_code_ssa3021x_rerun_5_passes_5dec2026.png")]
 
+# VCO Vt from a bench supply turned by hand (Sorin), to find the Vt for the phase detector's band (above the DAC's 3.91 V):
+# scope CH<ch> reads Vt (x10 probe, vdiv / ofst in volts at the tip), the SSA3021X the tone; logged until STOP or `minutes`
+VCO_VT_SUPPLY_RUNS = [dict(tag="20261207_vco_vt_by_hand_nice_power_supply_scope_ch4_ssa3021x", day="7 Dec 2026", ch=4, vdiv=2.0, ofst=-6.0,
+                           vmax=12.0, vcc=11.0, minutes=45,
+                           wiring=["NICE-POWER supply\nby hand, 0–12 V, 10 mA", "CVCO55BE Vt IN (CEVAL-055)\nscope CH4\nVcc 11.0 V, 0.02 A",
+                                   "VCO RF OUT", "SSA3021X\nRF IN"],
+                           png="vco_cvco55be_frequency_vs_vt_0_to_12v_bench_supply_ssa3021x_7dec2026.png")]
+
 # Phase detector driven by the Pluto, read by the Icepi Zero ADC through the OPA2356 stage (fpga/dac_vt_capture.sv, DAC held at
 # code vt on the VCO). Every pass: tone off, then each Pluto level (dBm, by the Pluto table) over f0..f1 MHz in `step` (direction
 # alternating), ADC record of 16384 codes at 25 MS/s / 2^d per point; scope: (input ch, output ch) read as a cross-check
@@ -65,6 +73,16 @@ ICEPI_PD_RIPPLE_RUNS = [dict(tag="20261206_pd_ripple_stage_input_output_scope_an
                              wiring=["Pluto TX", "2 x ZX60-P103LN+ 5.00 V\n4 x ZX60-P162LN+ 4.00 V", "ZFRSC-42-S+\nB + F | H, 10 dB pads",
                                      "ZX05-30W-S+ IF\nscope CH2 (×10)", "OPA2356 stage\n±2.49 V, scope CH1 (×10)", "Icepi Zero ADC\n25 MS/s"],
                              png="pd_ripple_spectrum_stage_input_output_sds1104x_and_icepi_adc_6dec2026.png")]
+
+# The closed loop's two lookup tables, built from the runs above: pd = the ICEPI_PD_RUNS row (every pass and every Pluto level
+# from `floor` dBm up, where the amplifier chain limits), vco = the ICEPI_VCO_RUNS row; readable = the stretch where the ADC
+# code still rises at least `keep` times its centre slope; csv = (ADC code -> frequency, DAC code -> VCO frequency, the two
+# combined: ADC code -> DAC code -> frequency out)
+ICEPI_LUT_RUNS = [dict(tag="20261207_lut_icepi_adc_code_and_dac_code_to_frequency", day="7 Dec 2026", floor=-58, keep=0.5,
+                       pd="20261205_pd_pluto_levels_opa2356_icepi_adc", vco="20261205_vco_vt_from_icepi_dac_ssa3021x_rerun_5_passes",
+                       csv=("lut_icepi_adc_code_to_pd_frequency_5dec2026.csv", "lut_icepi_dac_code_to_vco_frequency_5dec2026.csv",
+                            "lut_icepi_adc_code_to_dac_code_combined_7dec2026.csv"),
+                       png="lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png")]
 
 # lo, hi: CGR volts (calibrated) swept up then down in steps of `step` codes; rail: measured supply (offset = -rail Rf/Ro)
 RUNS = [dict(tag="20261204_opa2356_transfer_cgr201", day="4 Dec 2026", lo=-0.30, hi=0.35, step=2, ch_in=2, ch_out=1, probe=10, rail=2.55,
