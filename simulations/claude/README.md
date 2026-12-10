@@ -1,6 +1,10 @@
 # JACON simulations (Claude)
 
-Simulation package for `../../racon_draft_design01b_drawing.pdf`: receive a ~9.4 GHz radar pulse, measure its frequency, and reply at the same frequency with Morse `. - .`.
+> ⚠️ **OUTDATED / TO REVIEW (note added 9 Dec 2026, Sofia with Claude; below, only the link to the drawing was changed).** Made on 12 Oct, before most bench tests.
+> Some values no longer match the bench, for example the PLL level (+3 dBm) and the limiter.
+> See `simulations/README.md` before using any number.
+
+Simulation package for `../../documentation/racon_draft_design01b_drawing.pdf`: receive a ~9.4 GHz radar pulse, measure its frequency, and reply at the same frequency with Morse `. - .`.
 
 | folder | what | start here |
 |---|---|---|

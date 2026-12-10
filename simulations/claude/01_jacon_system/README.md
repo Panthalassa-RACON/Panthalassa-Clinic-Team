@@ -1,5 +1,8 @@
 # 01 – JACON full-system LTspice model
 
+> ⚠️ **OUTDATED / TO REVIEW (note added 9 Dec 2026, Sofia with Claude; the text below is unchanged).** The PLL level, the VCO tuning
+> voltage, the switch isolation and the limiter differ from what we measured. Which tests are affected: `simulations/README.md`.
+
 Behavioral model of every block in `racon_draft_design01b_drawing.pdf`, from the 9.4 GHz radar echo to the Morse `. - .` reply at the same frequency.
 
 ![schematic overview](plots/JACON_schematic_overview.png)

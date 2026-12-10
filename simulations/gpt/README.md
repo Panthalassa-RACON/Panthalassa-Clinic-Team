@@ -1,5 +1,8 @@
 # JACON / RACON LTspice and Pluto SDR Simulations
 
+> ⚠️ **OUTDATED / TO REVIEW (note added 9 Dec 2026, Sofia with Claude; the text below is unchanged).** The VCO tuning and the LO level
+> differ from what we measured. See `simulations/README.md`.
+
 Generated from `clinic/racon_draft_design01b_drawing.pdf`.
 
 The design target is a RACON-style receive/respond chain:
