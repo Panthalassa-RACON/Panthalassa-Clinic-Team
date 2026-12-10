@@ -2,6 +2,19 @@
 
 **Goal (Sorin, 3 Dec 2026):** read the phase detector's DC output on the FPGA's ADC instead of the scope. This sets up the real calibration: sweep the input frequency, record the FPGA's ADC codes, and use them as the look-up table.
 
+## Status (9 Dec 2026, from the 4–7 Dec measurements below; written in the tidy-up)
+
+- **Done:** stage built by Sorin (4 Dec): gain 19.06 V/V, offset −0.657 V, linear for −97 to +167 mV in. Icepi Zero DAC (30.71 mV/code,
+  −3.92 to +3.91 V) and ADC calibrated. Phase detector (pad10hfp2) read through the stage on the ADC overnight, 19 passes: readable
+  1089–1291 MHz (codes 67–183), 0.58 code/MHz (1.7 MHz per code), the same from −36 to −63 dBm, repeats within 0.47 code. Lookup tables of 7 Dec.
+- **The loop cannot close yet:** the DAC drives the VCO only to 940 MHz (Vt up to 3.9 V); the phase detector's band needs Vt 6.3–9.2 V
+  (measured 7 Dec). An amplified, level-shifted Vt drive is planned, not built.
+- **Open:** the stage's ±2.4 V output limit cuts the window at about 1295 MHz (full-band version, gain 9.2, not built); a 1.178/1.250 MHz
+  ripple comb already on the stage input (source not known); readings 1.5 codes higher after the laptop's standby (cause not measured);
+  DAC linearity needs a meter.
+- **Raw data:** every `raw_data/<YYYYMMDD>_<test>/` folder has its README and SHA256SUMS on GitHub; the data itself (points.csv, .npz, .npy)
+  is on the clinic Windows computer only, in this folder. Copies on `D:\Panthalassa Backup`, which Sorin says (9 Dec) is behind.
+
 ## The chain
 
 ```
@@ -52,7 +65,7 @@ Run in this order, each with `[window|full]` (default window). Tools: KiCad 9.0.
 | `opa2356_pd_to_icepi_adc_window_build_sheet_kicad_fritzing_3dec2026.png` | The build sheet, window version |
 | `kicad/opa2356_pd_to_icepi_adc_window.kicad_sch` (and `.pdf`) | The schematic, opens in KiCad |
 | `fritzing/opa2356_pd_to_icepi_adc_window_breadboard.fzz` | The breadboard, opens in Fritzing |
-| `draw_opa2356_pd_to_adc_schematic_breadboard.py`, `..._gain19.2_schematic_breadboard_3dec2026.png` | Superseded hand-drawn matplotlib version (Sorin, 3 Dec: use real circuit tools) |
+| `draw_opa2356_pd_to_adc_schematic_breadboard.py`, `opa2356_pd_to_icepi_adc_window_gain19.2_schematic_breadboard_3dec2026.png` | Superseded hand-drawn matplotlib version (Sorin, 3 Dec: use real circuit tools) |
 | `stage_runs.py` | Run table for bench tests of the built stage: one row per run (sweep range, channels, probe, rails, wiring) |
 | `cgr201_dc_windows.py` | DC-only CGR-201 control from Windows for this stage, −0.35 to +0.40 V (Sorin's exception, 4 Dec; see `CLAUDE.md` here and `REPO-STATUS.md`) |
 | `sweep_opa2356_transfer.py` | Steps the CGR-201 over a run row, up then down, reading input (CH2) and output (CH1) from the same scope frame → `raw_data/<tag>/` |
@@ -127,7 +140,7 @@ Extra tests right after it, same wiring:
 - Limiting: within 1 code of the −58 dBm reading down to −61 dBm at 1130–1330 MHz.
 - 0.1 MHz steps, 1200–1210 MHz at −45 dBm: 0.618 code per MHz, records within 0.13 MHz rms of a line (worst 0.45 MHz).
 
-## Status (3 Dec 2026)
+## Status (3 Dec 2026; superseded by the status at the top)
 
 - **Done:**
   - Circuit designed; drawn in KiCad (ERC clean, netlist matches), simulated in LTspice, laid out in Fritzing (strip check passes).
