@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1687" width="1500" height="1687" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="30.0" y="44.0" font-size="25" fill="#1f2733" font-weight="700" text-anchor="start">Panthalassa-Clinic-Team: what is in the repository, 9 Dec 2026</text>
+<text x="30.0" y="68.0" font-size="14" fill="#4a5463" font-weight="400" text-anchor="start">About 2,560 files, 2.26 GB. Color shows how easy a folder is to use, not how good the data is.</text>
+<rect x="30" y="82" width="14" height="14" rx="3" fill="#2e7d4f"/>
+<text x="50.0" y="94.0" font-size="13" fill="#1f2733" font-weight="400" text-anchor="start">Good: clear, has an up-to-date README</text>
+<rect x="323.5" y="82" width="14" height="14" rx="3" fill="#b7791f"/>
+<text x="343.5" y="94.0" font-size="13" fill="#1f2733" font-weight="400" text-anchor="start">Tidy up: usable, needs small fixes</text>
+<rect x="595.7" y="82" width="14" height="14" rx="3" fill="#b83232"/>
+<text x="615.7" y="94.0" font-size="13" fill="#1f2733" font-weight="400" text-anchor="start">Messy: hard to find or trust the result</text>
+<rect x="903.4000000000001" y="82" width="14" height="14" rx="3" fill="#5b6472"/>
+<text x="923.4" y="94.0" font-size="13" fill="#1f2733" font-weight="400" text-anchor="start">Missing: does not exist yet</text>
+<rect x="30" y="112" width="1440" height="170" rx="10" fill="#eaf1f8"/>
+<text x="44.0" y="139.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">1. Start here</text>
+<text x="182.8" y="139.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">rules and entry points, at the root</text>
+<rect x="42.0" y="154" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="154" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="57.0" y="175.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">README.md</text>
+<text x="305.0" y="192.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="57.0" y="192.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">108 lines</text>
+<text x="57.0" y="211.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">What the project is, where to start,</text>
+<text x="57.0" y="228.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">every folder</text>
+<rect x="328.0" y="154" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="154" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="343.0" y="175.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">CLAUDE.md + AGENTS.md</text>
+<text x="591.0" y="192.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="343.0" y="192.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">101 lines</text>
+<text x="343.0" y="211.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Rules: git, names, raw data, safety</text>
+<text x="343.0" y="233.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">CGR-201 rule doesn’t mention the</text>
+<text x="343.0" y="250.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">OPA2356 exception</text>
+<rect x="614.0" y="154" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="154" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="629.0" y="175.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">REPO-STATUS.md</text>
+<text x="877.0" y="192.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="629.0" y="192.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">83 lines</text>
+<text x="629.0" y="211.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Open items and decisions</text>
+<text x="629.0" y="233.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">Finished items are in documentation/</text>
+<rect x="30" y="296" width="1440" height="187" rx="10" fill="#eaf1f8"/>
+<text x="44.0" y="323.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">2. System design</text>
+<text x="211.6" y="323.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">what the PCB work starts from</text>
+<rect x="42.0" y="338" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="338" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="57.0" y="359.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">design/</text>
+<text x="305.0" y="376.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="57.0" y="376.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new</text>
+<text x="57.0" y="395.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Guide for part write-ups; PCB rules</text>
+<text x="57.0" y="412.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">that apply across blocks (draft)</text>
+<text x="57.0" y="434.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">System files still to write</text>
+<rect x="328.0" y="338" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="338" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="343.0" y="359.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">simulations/</text>
+<text x="591.0" y="376.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="343.0" y="376.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">123 files, 5 MB, README</text>
+<text x="343.0" y="395.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">LTspice models of the whole racon</text>
+<text x="343.0" y="412.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">(Oct), 11 findings</text>
+<text x="343.0" y="434.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Outdated / to review. Don’t use its</text>
+<text x="343.0" y="451.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">numbers</text>
+<rect x="614.0" y="338" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="338" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="629.0" y="359.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">documentation/</text>
+<text x="877.0" y="376.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="629.0" y="376.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">54 files, 11 MB, README</text>
+<text x="629.0" y="395.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">JACON drawing, power ratings, SeaBeacon</text>
+<text x="629.0" y="412.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">wiring, reports</text>
+<text x="629.0" y="434.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">2 part photos are wrong; signal levels</text>
+<text x="629.0" y="451.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">are simulated</text>
+<rect x="900.0" y="338" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="338" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="915.0" y="359.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">datasheets/</text>
+<text x="1163.0" y="376.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="915.0" y="376.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">35 PDFs</text>
+<text x="915.0" y="395.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Datasheets for the parts</text>
+<text x="915.0" y="417.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Missing: antennas, our ADF5355 box</text>
+<rect x="30" y="497" width="1440" height="452" rx="10" fill="#f1f5ec"/>
+<text x="44.0" y="524.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">3. Part folders</text>
+<text x="202.0" y="524.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">one part each</text>
+<rect x="42.0" y="539" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="539" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="57.0" y="560.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">comparator/</text>
+<text x="305.0" y="577.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="57.0" y="577.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">152 files, 11 MB, README</text>
+<text x="57.0" y="596.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">ADCMP604: Emmy’s tests, Tests B and C</text>
+<text x="57.0" y="618.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">The best example. PCB notes: draft to</text>
+<text x="57.0" y="635.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">review</text>
+<rect x="328.0" y="539" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="539" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="343.0" y="560.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">envelope_detector/</text>
+<text x="591.0" y="577.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="343.0" y="577.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">32 files, 6 MB, README</text>
+<text x="343.0" y="596.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">ADL5511: curve, band edges, pulses</text>
+<text x="343.0" y="618.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">PCB notes: draft to review</text>
+<rect x="614.0" y="539" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="539" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="629.0" y="560.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">keying_switch/</text>
+<text x="877.0" y="577.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="629.0" y="577.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">22 files, 1 MB, README</text>
+<text x="629.0" y="596.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">ADG901: works alone; chain test is next</text>
+<text x="629.0" y="618.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">PCB notes: draft to review</text>
+<rect x="900.0" y="539" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="539" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="915.0" y="560.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">limiter/</text>
+<text x="1163.0" y="577.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="915.0" y="577.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new, README only</text>
+<text x="915.0" y="596.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">HLM-20P: text copied from the website</text>
+<text x="915.0" y="618.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">Data stays in radar_test/</text>
+<rect x="1186.0" y="539" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="1186.0" y="539" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="1201.0" y="560.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">amplifiers/</text>
+<text x="1449.0" y="577.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="1201.0" y="577.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new, README only</text>
+<text x="1201.0" y="596.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">LNA and IF amp: text copied from the</text>
+<text x="1201.0" y="613.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">website</text>
+<text x="1201.0" y="635.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">IF amp not tested on its own</text>
+<rect x="42.0" y="663" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="663" width="6" height="129" rx="3" fill="#2e7d4f"/>
+<text x="57.0" y="684.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">mixers/</text>
+<text x="305.0" y="701.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="57.0" y="701.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new, README only</text>
+<text x="57.0" y="720.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">RX and TX mixer: text copied from the</text>
+<text x="57.0" y="737.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">website</text>
+<text x="57.0" y="759.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">Not tested on its own</text>
+<rect x="328.0" y="663" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="663" width="6" height="129" rx="3" fill="#2e7d4f"/>
+<text x="343.0" y="684.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">splitters/</text>
+<text x="591.0" y="701.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="343.0" y="701.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new, README only</text>
+<text x="343.0" y="720.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">ZFRSC-42-S+: text copied from the</text>
+<text x="343.0" y="737.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">website</text>
+<rect x="614.0" y="663" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="663" width="6" height="129" rx="3" fill="#2e7d4f"/>
+<text x="629.0" y="684.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">image_filter/</text>
+<text x="877.0" y="701.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="629.0" y="701.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">new, README only</text>
+<text x="629.0" y="720.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">VHF-8400+: text copied from the website</text>
+<text x="629.0" y="742.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">Not tested</text>
+<rect x="900.0" y="663" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="663" width="6" height="129" rx="3" fill="#2e7d4f"/>
+<text x="915.0" y="684.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">antenna/</text>
+<text x="1163.0" y="701.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="915.0" y="701.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">3 files, README</text>
+<text x="915.0" y="720.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Test procedure and design options</text>
+<text x="915.0" y="742.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">No measurements yet</text>
+<rect x="1186.0" y="663" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="1186.0" y="663" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="1201.0" y="684.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">adf5355/</text>
+<text x="1449.0" y="701.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="1201.0" y="701.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">10 files, 6 MB, README</text>
+<text x="1201.0" y="720.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">PLL box: output at 8.0 GHz, USB</text>
+<text x="1201.0" y="737.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">attempts</text>
+<text x="1201.0" y="759.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">README says it can’t be retuned; site</text>
+<text x="1201.0" y="776.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">shows 8.3 GHz on 31 Oct</text>
+<rect x="42.0" y="804" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="804" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="57.0" y="825.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">pd_opamp_fpga_adc/</text>
+<text x="305.0" y="842.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="57.0" y="842.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">92 files, 10 MB, README</text>
+<text x="57.0" y="861.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Op-amp stage, Icepi Zero ADC/DAC, VCO</text>
+<text x="57.0" y="878.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">drive</text>
+<text x="57.0" y="900.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Three topics in one. Status says not</text>
+<text x="57.0" y="917.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">built, but it was tested 4–6 Dec</text>
+<rect x="328.0" y="804" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="804" width="6" height="129" rx="3" fill="#b7791f"/>
+<text x="343.0" y="825.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">lo_buffer_test/</text>
+<text x="591.0" y="842.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="343.0" y="842.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">10 files, no README</text>
+<text x="343.0" y="861.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">ZX60-14012L: gain, compression</text>
+<text x="343.0" y="883.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Conclusions only on the site</text>
+<rect x="614.0" y="804" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="804" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="629.0" y="825.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">vco_rise_time/</text>
+<text x="877.0" y="842.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="629.0" y="842.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">124 files, 65 MB, no README</text>
+<text x="629.0" y="861.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">VCO step response</text>
+<text x="629.0" y="883.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">VCO data is spread over 5 folders</text>
+<rect x="900.0" y="804" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="804" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="915.0" y="825.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">measurements/</text>
+<text x="1163.0" y="842.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="915.0" y="842.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">5 files, no README</text>
+<text x="915.0" y="861.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">VCO accuracy (4 Oct)</text>
+<text x="915.0" y="883.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">Belongs with the VCO</text>
+<rect x="1186.0" y="804" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="1186.0" y="804" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="1201.0" y="825.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">phase_detector_calibration/</text>
+<text x="1449.0" y="842.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="1201.0" y="842.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">392 files, 178 MB, no README</text>
+<text x="1201.0" y="861.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Phase detector, VCO, splitter,</text>
+<text x="1201.0" y="878.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">amplifiers</text>
+<text x="1201.0" y="900.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">264 loose files; GOOD_/BAD_ names.</text>
+<text x="1201.0" y="917.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">Sorin is to reorganize (D4)</text>
+<rect x="30" y="963" width="1440" height="187" rx="10" fill="#f1f5ec"/>
+<text x="44.0" y="990.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">4. System tests</text>
+<text x="202.0" y="990.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">radar and racon recordings</text>
+<rect x="42.0" y="1005" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="1005" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="57.0" y="1026.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">radar_test/</text>
+<text x="305.0" y="1043.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="57.0" y="1043.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">457 files, 1.46 GB, no README</text>
+<text x="57.0" y="1062.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Furuno radar and racon tests, with a</text>
+<text x="57.0" y="1079.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">test log</text>
+<text x="57.0" y="1101.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">1.07 GB is one raw recording kept on</text>
+<text x="57.0" y="1118.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">purpose; a 22 MB file is there twice</text>
+<rect x="328.0" y="1005" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="1005" width="6" height="129" rx="3" fill="#b83232"/>
+<text x="343.0" y="1026.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">data/</text>
+<text x="591.0" y="1043.0" font-size="11.5" fill="#b83232" font-weight="700" text-anchor="end">Messy</text>
+<text x="343.0" y="1043.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">7 files, no README</text>
+<text x="343.0" y="1062.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Hand records, Sept to Oct</text>
+<text x="343.0" y="1084.0" font-size="12.5" fill="#8a2b2b" font-weight="400" text-anchor="start">Vague name; spaces in names</text>
+<rect x="614.0" y="1005" width="272.0" height="129" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="1005" width="6" height="129" rx="3" fill="#2e7d4f"/>
+<text x="629.0" y="1026.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">cad/</text>
+<text x="877.0" y="1043.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="629.0" y="1043.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">10 files, README</text>
+<text x="629.0" y="1062.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Foam enclosure for the radar</text>
+<rect x="30" y="1164" width="1440" height="170" rx="10" fill="#f6f3ea"/>
+<text x="44.0" y="1191.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">5. Equipment</text>
+<text x="173.2" y="1191.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">drivers and calibration, not needed for the PCB</text>
+<rect x="42.0" y="1206" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="1206" width="6" height="112" rx="3" fill="#2e7d4f"/>
+<text x="57.0" y="1227.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">instruments/</text>
+<text x="305.0" y="1244.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="57.0" y="1244.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">7 files, README</text>
+<text x="57.0" y="1263.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Shared drivers and the CGR-201 guard</text>
+<text x="57.0" y="1285.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">Limits to move to the parts (planned)</text>
+<rect x="328.0" y="1206" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="1206" width="6" height="112" rx="3" fill="#b7791f"/>
+<text x="343.0" y="1227.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">pluto_characterization/</text>
+<text x="591.0" y="1244.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="343.0" y="1244.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">309 files, 9 MB, no README</text>
+<text x="343.0" y="1263.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Pluto output calibration</text>
+<text x="343.0" y="1285.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">10 empty log files</text>
+<rect x="614.0" y="1206" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="1206" width="6" height="112" rx="3" fill="#b7791f"/>
+<text x="629.0" y="1227.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">sdr/</text>
+<text x="877.0" y="1244.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="629.0" y="1244.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">5 files, no README</text>
+<text x="629.0" y="1263.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Pluto control</text>
+<text x="629.0" y="1285.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Different Pluto limits from the</text>
+<text x="629.0" y="1302.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">comparator’s</text>
+<rect x="900.0" y="1206" width="272.0" height="112" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="1206" width="6" height="112" rx="3" fill="#b7791f"/>
+<text x="915.0" y="1227.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">signal_hound/</text>
+<text x="1163.0" y="1244.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="915.0" y="1244.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">4 files, no README</text>
+<text x="915.0" y="1263.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">SM200B wrapper</text>
+<text x="915.0" y="1285.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Needs a short README</text>
+<rect x="30" y="1348" width="1440" height="153" rx="10" fill="#f6f3ea"/>
+<text x="44.0" y="1375.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">6. Website and the rest</text>
+<text x="278.8" y="1375.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">generated or supporting</text>
+<rect x="42.0" y="1390" width="272.0" height="95" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="1390" width="6" height="95" rx="3" fill="#b7791f"/>
+<text x="57.0" y="1411.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">site/</text>
+<text x="305.0" y="1428.0" font-size="11.5" fill="#b7791f" font-weight="700" text-anchor="end">Tidy up</text>
+<text x="57.0" y="1428.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">77 files, 36 MB</text>
+<text x="57.0" y="1447.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Source code of the website. It works</text>
+<text x="57.0" y="1469.0" font-size="12.5" fill="#7a5210" font-weight="400" text-anchor="start">Some results are written only in here</text>
+<rect x="328.0" y="1390" width="272.0" height="95" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="1390" width="6" height="95" rx="3" fill="#2e7d4f"/>
+<text x="343.0" y="1411.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">docs/</text>
+<text x="591.0" y="1428.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="343.0" y="1428.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">622 files, 449 MB</text>
+<text x="343.0" y="1447.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">The built page. Never edit</text>
+<text x="343.0" y="1469.0" font-size="12.5" fill="#4a5463" font-weight="400" text-anchor="start">216 MB is the I/Q viewer</text>
+<rect x="614.0" y="1390" width="272.0" height="95" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="1390" width="6" height="95" rx="3" fill="#2e7d4f"/>
+<text x="629.0" y="1411.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">review/, tools/, .github/</text>
+<text x="877.0" y="1428.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="629.0" y="1428.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">10 files</text>
+<text x="629.0" y="1447.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Review notes and the site Action</text>
+<rect x="900.0" y="1390" width="272.0" height="95" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="1390" width="6" height="95" rx="3" fill="#2e7d4f"/>
+<text x="915.0" y="1411.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">presentations/, animations/</text>
+<text x="1163.0" y="1428.0" font-size="11.5" fill="#2e7d4f" font-weight="700" text-anchor="end">Good</text>
+<text x="915.0" y="1428.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">3 files, 4 MB</text>
+<text x="915.0" y="1447.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Colloquium slides, Morse animation</text>
+<rect x="30" y="1515" width="1440" height="148" rx="10" fill="#eef0f3"/>
+<text x="44.0" y="1542.0" font-size="17" fill="#1f2733" font-weight="700" text-anchor="start">7. What is missing</text>
+<text x="230.8" y="1542.0" font-size="13" fill="#4a5463" font-weight="400" text-anchor="start">for an agent to design the PCB</text>
+<rect x="42.0" y="1557" width="272.0" height="90" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="42.0" y="1557" width="6" height="90" rx="3" fill="#5b6472"/>
+<text x="57.0" y="1578.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">PCB notes</text>
+<text x="305.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="700" text-anchor="end">Missing</text>
+<text x="57.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">3 of 23 blocks</text>
+<text x="57.0" y="1614.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Only the envelope detector, comparator</text>
+<text x="57.0" y="1631.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">and keying switch have them</text>
+<rect x="328.0" y="1557" width="272.0" height="90" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="328.0" y="1557" width="6" height="90" rx="3" fill="#5b6472"/>
+<text x="343.0" y="1578.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">System files</text>
+<text x="591.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="700" text-anchor="end">Missing</text>
+<text x="343.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">none written</text>
+<text x="343.0" y="1614.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">How it works, connections, rough</text>
+<text x="343.0" y="1631.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">requirements, block list</text>
+<rect x="614.0" y="1557" width="272.0" height="90" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="614.0" y="1557" width="6" height="90" rx="3" fill="#5b6472"/>
+<text x="629.0" y="1578.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">Not chosen</text>
+<text x="877.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="700" text-anchor="end">Missing</text>
+<text x="629.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">parts</text>
+<text x="629.0" y="1614.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Power amp, comparator DAC, chip</text>
+<text x="629.0" y="1631.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">versions of the connectorized parts</text>
+<rect x="900.0" y="1557" width="272.0" height="90" rx="7" fill="#fff" stroke="#c9d0da"/><rect x="900.0" y="1557" width="6" height="90" rx="3" fill="#5b6472"/>
+<text x="915.0" y="1578.0" font-size="13.5" fill="#1f2733" font-weight="700" text-anchor="start">Not tested</text>
+<text x="1163.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="700" text-anchor="end">Missing</text>
+<text x="915.0" y="1595.0" font-size="11.5" fill="#5b6472" font-weight="400" text-anchor="start">by us, per the site</text>
+<text x="915.0" y="1614.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">Image filter, sample and hold, power</text>
+<text x="915.0" y="1631.0" font-size="12.5" fill="#1f2733" font-weight="400" text-anchor="start">amp. LNA, mixer and IF amp only in part</text></svg>

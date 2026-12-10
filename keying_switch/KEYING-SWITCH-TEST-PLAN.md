@@ -1,7 +1,10 @@
 # Keying switch (ADG901 on EVAL-ADG901EBZ): bench-test plan
 
 Sofia (with Claude). First draft 16 Nov 2026; **rewritten 6 Dec 2026** after the envelope detector (ED) and comparator
-results (Test C, 30 Nov), the Pluto output check on our unit, and the Icepi Zero work. Not run yet: no data.
+results (Test C, 30 Nov), the Pluto output check on our unit, and the Icepi Zero work.
+
+**Status, 9 Dec 2026: M0–M3 and K4 were run on 7 Dec. All pass** (M2 against the corrected limit below). Next: K8, the chain.
+Still to run: K1–K3, K6, K7. Results: `README.md`; every reading: `KS-BENCH-NOTES-SOFIA.md`.
 
 What changed from the 16 Nov draft:
 - **A short minimum (M0–M3) comes first: the switch on its own,** all that is needed before it goes into the
@@ -14,9 +17,11 @@ What changed from the 16 Nov draft:
   the minimum at all (changed 7 Dec: the ED was M3's detector in the 6 Dec version). No VNA is needed for the minimum.
 - **No extra pull-down resistor on the bench** (removed 6 Dec): whatever drives CTRL (the supply in M0–M2, the CGR-201 output in M3) holds it.
 - **Guards for the switch's input side** are listed in one place (below). Output-side guards wait for M1–M3 data.
-- Datasheet numbers are from the ADG901/902 Rev. B datasheet as recorded in `../envelope_detector/LIMITS-AND-TEST-PLAN.md`.
-  They are for the chip; the eval board adds connectors and traces. Re-check isolation and loss against the datasheet
-  plots before using them as pass limits.
+- Datasheet numbers were first taken from the ADG901/902 Rev. B datasheet as recorded in
+  `../envelope_detector/LIMITS-AND-TEST-PLAN.md`. They are for the chip; the eval board adds connectors and traces.
+- **Corrected 9 Dec 2026 against Rev. D (`datasheets/ADG901.pdf`, page 3):** isolation at 1 GHz depends on the package. Our
+  MSOP: 31 dB minimum, 37 dB typical. LFCSP: 34 dB minimum, 40 dB typical. The 38–40 dB used before was not for our package,
+  so the M2 and K2 limits of 35 dB were too strict.
 
 ## What the part does and where it sits
 
@@ -26,7 +31,7 @@ are terminated in 50 Ω inside the chip (absorptive).
 In the JACON the switch passes the **VCO's steady tone** to the TX mixer only while the FPGA holds CTRL high, so the
 FPGA's timing on CTRL is what turns the tone into Morse `. - .` (R). The ED → comparator path does not go through the
 switch: it ends at the FPGA as a logic signal. (Drawing `documentation/racon_draft_design01b_drawing.pdf`;
-sim `simulations/claude/01_jacon_system/`, block [9].)
+sim `simulations/claude/01_jacon_system/`, block [9]; the sim assumes 40 dB isolation, we measured 31.8 dB.)
 
 ## Limits (read before connecting anything)
 
@@ -71,8 +76,17 @@ Wiring and step-by-step for each test are in the diagrams below the table.
 |---|---|---|---|---|
 | M0 | Power-up | VDD 2.5 V, 5 mA limit. CTRL to GND by a jumper, no RF. Then CTRL to VDD | Supply current; nothing warm | reads ≈ 0 mA in both states |
 | M1 | On-state loss | Pluto 1.1 GHz CW at −5 dB → cable A → thru → cable B → SSA3021X (reference); then the switch in place of the thru, CTRL jumper to VDD (2.5 V) | Tone level, reference and through the switch | loss ≤ ~1.5 dB (chip 0.8 dB + board) |
-| M2 | Off-state isolation | Same as M1, CTRL jumper to GND; analyzer reference level −20 dBm, RBW 1 kHz | Reference level minus off level; the floor with the Pluto off | ≥ ~35 dB (datasheet 38–40 dB) |
+| M2 | Off-state isolation | Same as M1, CTRL jumper to GND; analyzer reference level −20 dBm, RBW 1 kHz | Reference level minus off level; the floor with the Pluto off | ≥ 31 dB at 1.0 GHz (datasheet minimum, MSOP); record at 1.1 and 1.2 GHz. Was ≥ ~35 dB until 9 Dec |
 | M3 | Keying | As M2 (Pluto CW at −5 dB → J1, J2 → SSA3021X, J3 terminated), CTRL (J6) from the CGR-201 generator output: first 0.10 V and 2.50 V held by hand, then toggled 0.10 ↔ 2.50 V every 10 ms (≈ 50 Hz). SSA3021X in zero span at 1.1 GHz, RBW 30 kHz, attenuation 30 dB fixed, sweep 100 ms | On and off levels; in 20 sweeps, the number of on/off levels against the number of CTRL changes the script logged; level after stopping at 0.10 V | on and off within ±1 dB of the M2 on/off reading (−10 / −41 dBm), every level fully on or fully off, one RF step per CTRL change, RF off after the stop |
+
+**Results, 7 Dec 2026:**
+
+| # | Result | Verdict |
+|---|---|---|
+| M0 | 0.00 A in both states, at times 0.01 A (display steps of 10 mA) | pass |
+| M1 | 1.00 dB at 1.1 GHz | pass |
+| M2 | 31.8 dB at 1.1 GHz; about 33 dB at 1.0 GHz | pass against the corrected limit |
+| M3 | 20/20 and 200/200 sweeps | pass |
 
 | What | Drawing (click to open) |
 |---|---|
@@ -110,8 +124,8 @@ After M0–M3 pass, the chain step is K8 below.
 
 | # | Test | Setup | Measure | Expected (datasheet) | Pass |
 |---|---|---|---|---|---|
-| K1 | Insertion loss over frequency | VNA S21 with CTRL = VDD, 0.5–2.5 GHz | S21 | 0.8 dB at 1 GHz | ≤ 1.2 dB at 1.0–1.2 GHz including the board |
-| K2 | Isolation over frequency | VNA S21 with CTRL = GND, 0.5–2.5 GHz (M2 already covers 1.0–1.2 GHz on the SSA3021X) | S21 | about 38–40 dB at 1 GHz | ≥ 35 dB at 1.0–1.2 GHz |
+| K1 | Insertion loss over frequency (one point done 7 Dec in M1: 1.00 dB at 1.1 GHz) | VNA S21 with CTRL = VDD, 0.5–2.5 GHz | S21 | 0.8 dB at 1 GHz | ≤ 1.2 dB at 1.0–1.2 GHz including the board |
+| K2 | Isolation over frequency | VNA S21 with CTRL = GND, 0.5–2.5 GHz (M2 already covers 1.0–1.2 GHz on the SSA3021X) | S21 | MSOP at 1 GHz: 31 dB min, 37 dB typ | ≥ 31 dB at 1.0 GHz; record to 1.2 GHz |
 | K3 | Match, both states | VNA S11 and S22, on and off | Return loss | absorptive: good in both states | ≥ 15 dB at 1.0–1.2 GHz |
 | K4 | Control threshold (**done 7 Dec on the SSA3021X: on/off between 1.20 and 1.25 V both ways, no chatter**) | CW through the switch into the ED; raise CTRL slowly 0 → 2.5 V (pot from VDD) | CTRL voltage where VENV jumps | between 0.7 and 1.7 V | switches once, no chatter |
 | K6 | Keying, fast | Pluto CW → switch → ED; SDS1104X-E ch 1 = CTRL, ch 2 = VENV (probe ≤ 10 pF, the ED's load limit), fast CTRL edge | Delay CTRL → VENV 50 %, rise and fall | 3.6 ns / 5.8 ns, plus 2–4 ns from the ED | under 15 ns total; record |
@@ -124,9 +138,9 @@ After M0–M3 pass, the chain step is K8 below.
 
 - **M3 revised 7 Dec** (note under the M0–M3 table); run on 7 Dec: pass (20/20 sweeps; `KS-BENCH-NOTES-SOFIA.md`).
 
-- **Eval-board details:** connector names, how VDD and CTRL come in, whether CTRL has a 50 Ω termination, whether
-  there is a calibration thru line. Photo of both sides needed.
-- **VDD source:** the switch draws < 1 µA, so it does not need a supply of its own. Options: a free 2.5 V-capable
+- **Eval-board details: answered 7 Dec.** J1 RFC, J2 RF1, J3 RF2, J4–J5 calibration line, J6 CTRL, J7 VDD, all SMA. Still to
+  check with an ohmmeter: whether CTRL has a 50 Ω termination (R1 looks empty). Photos are on Sofia's Mac.
+- **VDD source in the chain** (on 7 Dec: the E3630A's 0–6 V output at 2.50 V)**:** the switch draws < 1 µA, so it does not need a supply of its own. Options: a free 2.5 V-capable
   output (for example the E3630A's 0–6 V output, if not used), sharing an existing +2.5 V rail, or a 2.5 V regulator
   from the 5 V rail. Whatever is shared, VDD must be up before CTRL and RF and go down after them.
 - **What drives CTRL in the chain:** the FPGA's 3.3 V GPIO through a divider (or a 2.5 V bank).

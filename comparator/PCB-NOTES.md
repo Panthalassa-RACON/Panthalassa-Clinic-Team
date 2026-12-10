@@ -1,58 +1,112 @@
 # Comparator (ADCMP604): what the bench taught us for the PCB
 
-> **⚠️ DRAFT: TO REVIEW AND REWRITE LATER.** Written by Claude on 1 Dec 2026 from the bench write-ups, during the repo cleanup, without review by the team. Not design guidance yet: check every point against its source before using it.
+> **⚠️ DRAFT: TO REVIEW.** Written by Claude for Sofia on 1 Dec 2026; rearranged on 9 Dec 2026 to follow `design/part_writeup_guide.md`, with each number checked against the bench notes and the datasheet. Not yet reviewed by the team.
 
-Each point says what to do on the board and where the evidence is. Sources: `COMPARATOR-TEST-RESULTS.md` (Emmy, 2–9 Nov),
-`COMPARATOR-TEST-B-SOFIA.md` (18–24 Nov), `COMPARATOR-TEST-C-SOFIA.md` (30 Nov), time-stamped log `COMPARATOR-BENCH-NOTES-SOFIA.md`.
-CGR-201 readings are good to a few mV; DMM readings are used for absolute levels.
+*These results are for the chip on its evaluation board, with its connectors, traces and extra components. The same chip on our PCB may behave differently.*
 
-## Layout around the inputs
+## 1. What it does
 
-1. **Keep IN+ and IN− free of stubs, test points, probe pads and loose wires.**
-   With scope probes, grabber leads and ground clips on the board (Test B), the output oscillated at 44–94 MHz near the threshold,
-   the oscillating band was 40–160 mV wide and moved with the position of the leads, and it could latch. With coax straight into
-   the inputs and no probes (Test C), the band shrank to about 9 mV and never latched.
-   *Unverified: which exact path fed the output back into the inputs; it was never isolated.*
-2. **Route VENV to IN+ as a short, direct trace; no series parts unless they are needed** (Test C used none).
-3. **Decouple the threshold (IN−) right at the pin.** It is a DC level; nothing fast should reach it.
-4. **Keep the LVDS output pair tight and away from the inputs,** with the 100 Ω termination at the receiver.
-   The output edges are what coupled back in Test B.
+Compares the envelope detector's output (VENV, on IN+) with a threshold (on IN−) and tells the FPGA "radar pulse present".
+Datasheet: `datasheets/ADCMP604.pdf` (Rev. C, also covers the ADCMP605).
 
-## Hysteresis
+## 2. PCB decision
 
-5. **Decide on hysteresis before layout.** The ADCMP604 has essentially none (< 0.1 mV), so with a slow-moving input any noise near
-   the threshold toggles the output: ms-scale random toggling inside the ±5 mV band (Test C pulse test). Options: a feedback resistor
-   from the output to IN+ (pads for it are cheap to add even if unpopulated), a small RC on VENV, or a minimum-width filter in the FPGA.
-   Not tested yet on the bench.
+**Not chosen.** All our results are for the first row.
 
-## Threshold and levels
+| Chip | Package | Hysteresis | Output | Status |
+|---|---|---|---|---|
+| ADCMP604 | 6-lead SC70 | none | LVDS pair | tested (ADCMP604BKSZ) |
+| ADCMP605 | 12-lead LFCSP | set by one resistor, up to about 160 mV | LVDS pair | not tested |
+| ADCMP600 | not checked | 2 mV fixed | single CMOS line | in the design drawing, not tested |
 
-6. **Trip point offset ≈ −2 mV** (spec ±5 mV); switching band ≈ 9 mV wide, repeatable to 2–4 mV (Test C, DMM-mapped).
-7. **Set the threshold relative to the measured no-RF VENV, not to a fixed voltage.** VENV idles at ≈ 1.14 V and drifts ≈ 10 mV
-   during warm-up (envelope detector notes). +20 mV above it worked cleanly for 1 kHz pulses at 0.9–2.0 GHz and for every
-   threshold from +6 to +258 mV under a +263 mV pulse top. The threshold must be generated on the board (DAC or divider from a
-   reference that tracks the ED's EREF, if possible).
-8. **Keep the threshold well below the pulse top.** Within ≈ 8 mV of the top the output chatters or misses pulses (Test C, section B).
+## 3. Key findings
 
-## Supplies and power order
+Voltages are IN+ minus IN−. CGR-201 readings are good to a few mV; absolute levels are from a DMM.
 
-9. **VCC 3.3 V** (DMM 3.30 V on the bench); the two output pins sit at ≈ 1.04 V and 1.41 V (DMM), VOD ≈ 380 mV, common mode ≈ 1.23 V, all in spec.
-10. **Power the comparator before the envelope detector, and remove it after.** VENV idles at 1.14 V, above what an unpowered
-    comparator input accepts (−0.5 V to VCC + 0.5 V). On the PCB: sequence the rails, or add series resistance on IN+.
-11. **VENV can reach ≈ 3.4 V at +17 dBm into the ED**: still inside VCC + 0.5 V at 3.3 V, but only just. A pad in front of the ED
-    keeps it well inside (see the envelope detector notes).
+| Finding | Number and conditions | Applies to |
+|---|---|---|
+| Trip point | about −2 mV (30 Nov, DMM) | **PCB** |
+| Switching band | about 9 mV wide (−3 to +6 mV), the same up and down; clean outside it (coax inputs, no probes) | **unknown**: includes the CGR-201's 2–3 mV rms noise, and the CGR-201 cannot see anything faster than about 5 MHz |
+| Latching | none in 36 of 36 checks with coax inputs. With probes and loose leads it latched | **PCB** (layout) |
+| With the detector, 1 kHz pulses | every pulse caught, no extras, for any threshold from +6 to +258 mV under a +263 mV pulse (1.1 GHz, about 0 dBm) | **PCB** for pulses this long |
+| Other carriers | same result at +20 mV from 0.9 to 2.0 GHz | **PCB** |
+| Threshold too near the pulse top | within about 8 mV of the top: extra edges, then missed pulses | **PCB** |
+| 0.45 µs stretch, and spikes at the edges | see section 5 | **unknown** |
 
-## Timing (what the FPGA will see)
+**What this means for the board:**
 
-12. **The output stays HIGH ≈ 0.45 µs after the RF stops** (Pluto source, 30 Nov; 1.05 µs with the WB-SG1 generator, so ≈ 0.6 µs of
-    that was the generator). RF-off gaps of 1 µs are partly filled; 0.5 µs gaps are not seen at all. Not yet split between the
-    detector and the comparator. *Unverified: that the remaining 0.45 µs is the detector's fall time; needs a scope on VENV.*
-13. **Short spikes (≈ 0.1–0.2 µs) at each edge** appeared with the Pluto source at a +20 mV threshold.
-    *Unverified cause: ringing on the Pluto's edges, or comparator chatter while VENV crosses slowly.* Plan for a minimum-width
-    filter in the FPGA either way.
+1. **Set the threshold from the detector's idle level, not a fixed voltage.** It idles near 1.14 V and drifts about 10 mV. +20 mV above idle worked.
+2. **Keep the threshold away from half the supply** (1.65 V at 3.3 V): the chip's input stage changes over there. Near 1.16 V is fine.
+3. **Margin is tight.** Our estimate is that the weakest wanted radar raises VENV by only about 26–36 mV, and threshold margin plus switching band must fit inside that.
+4. **Plan a minimum-pulse-width filter in the FPGA** (section 5, edge spikes).
 
-## Still to test before committing the layout
+## 4. Differences from the datasheet
 
-- Hysteresis value (point 5).
-- Fast pulses (50 ns–1.2 µs radar pulses) with a fast scope: the CGR-201 sees only up to ≈ 5 MHz.
-- The comparator → FPGA LVDS link.
+| | Datasheet | Measured | Conditions |
+|---|---|---|---|
+| Offset | within ±5 mV | about −2 mV | 30 Nov |
+| Supply current | 15 mA typical, 21 mA max | about 12 mA | 3.30 V |
+| Output swing (VOD) | 245–445 mV, 350 typical | 379 mV (DMM, 30 Nov) | 100 Ω load |
+| Output common mode | 1.125–1.375 V | 1.225 V (DMM, 30 Nov); about 1.30 V earlier (scope, 18–23 Nov) | the 80 mV difference is not explained |
+| IN+ bias current | within ±5 µA | about 40 µA (2 Nov), 3.7 µA (23 Nov, same board) | see section 5 |
+| Stability near the trip point | stable without hysteresis, given a good layout | oscillated with probes and loose leads | see section 5 |
+
+## 5. Known failures
+
+**The output oscillated near the threshold.**
+- What happened: whenever IN+ was near IN−, the output oscillated at 27–94 MHz in a zone 40–160 mV wide. Moving a lead changed the zone, and the oscillation could latch and continue 40–100 mV away from the threshold. Emmy saw it on 5–9 Nov (27 MHz, clip leads); Sofia on 19–24 Nov (44–94 MHz, scope probes and grabber leads).
+- Cause: the output reached the inputs through the wiring: IN+ carried 76–254 mV and IN− 100–224 mV at the same frequency. *Unverified: which path; it was never isolated.* The datasheet warns of the same thing with poor bypassing or extra capacitance (page 12).
+- Fix: on 30 Nov, coax straight into the inputs, no probes, no series parts, short resistor leads. All changed at once, so we don't know which one mattered.
+- For the PCB: the layout rules in section 6. Check for it on the first board.
+- Data: `COMPARATOR-TEST-RESULTS.md` (Emmy), `COMPARATOR-TEST-B-SOFIA.md`, `COMPARATOR-TEST-C-SOFIA.md`.
+
+**The IN+ input leaked, then didn't.**
+- What happened: Emmy measured about 40 µA out of IN+ on 2 Nov and concluded the input is faulty. The same test on 23 Nov gave 3.7 µA, which is normal.
+- Cause: unknown.
+- For the PCB: use a new chip, not this one. The numbers here come from one board whose input once looked faulty.
+- Data: `COMPARATOR-TEST-RESULTS.md`, `COMPARATOR-TEST-B-SOFIA.md`.
+
+**The output stays high after the RF stops.**
+- What happened: high for 0.25–0.65 µs (median about 0.45 µs) after RF off with the Pluto, 1.05 µs with the WB-SG1. A 1 µs gap between pulses is partly filled; a 0.5 µs gap is not seen.
+- Cause: *Unverified: the detector, the comparator or the source's own edges.*
+- For the PCB: the FPGA must not rely on gaps shorter than about 1 µs for now.
+- Data: `COMPARATOR-TEST-C-SOFIA.md`, results 3 and 4.
+
+**Short spikes at each edge.**
+- What happened: 1–3 spikes of 0.1–0.2 µs at every edge, with the Pluto and a +20 mV threshold. Not seen with the WB-SG1.
+- Cause: *Unverified: ringing on the Pluto's edges, or the comparator chattering while VENV crosses slowly.*
+- For the PCB: the FPGA filter in section 3.
+- Data: `COMPARATOR-TEST-C-SOFIA.md`, result 4.
+
+## 6. Circuit around the chip
+
+- **Inputs:** short, direct traces. No test points, probe pads, stubs or connectors on IN+ or IN−.
+- **Threshold (IN−):** it is a steady voltage, so put a capacitor to ground right at the pin.
+- **Output pair:** close together, away from the inputs, with 100 Ω across it **at the FPGA end**. The evaluation board has no resistor there (ours was external).
+- **Supply:** several 0.01 µF capacitors right at the supply pin, each with its own vias to a solid ground plane (datasheet, page 10).
+- **Hysteresis: decide before layout,** because it can decide the chip. The ADCMP605 sets it with one resistor. On the ADCMP604 it takes a resistor from the output back to IN+, which the datasheet says can itself cause oscillation. A small filter on VENV is the third way. None has been tested.
+- **Into the FPGA:** the output is LVDS, not 0/3.3 V logic. It needs an LVDS input or a receiver chip, and can't drive the keying switch directly.
+
+## 7. Power
+
+- **3.3 V** (2.5–5.0 V; absolute maximum 6.0 V), about 12 mA. Single supply, VEE to ground.
+- Inputs may go from −0.2 V to the supply + 0.2 V (absolute maximum ±0.5 V beyond the rails).
+- **On before the envelope detector, off after it.** With the supply off, the detector's idle 1.14 V is too much for the input.
+- VENV reaches about 2.7 V at +14 dBm into the detector (fine), and 3.4 V at +17 dBm (right at the 3.5 V limit). The pad in front of the detector keeps it safe.
+
+## 8. Tests done
+
+| Test | Who, when | Setup | Notes |
+|---|---|---|---|
+| DC levels, trip point, RF-off edge counts, detector pulses | Emmy, 2–9 Nov | clip leads, CGR-201, Siglent SDS1104X-E | `COMPARATOR-TEST-RESULTS.md` |
+| Test B: trip point on the scope | Sofia, 18–24 Nov | scope probes and grabber leads; two CGR-201 | `COMPARATOR-TEST-B-SOFIA.md` |
+| Test C: alone, then with the detector | Sofia, 30 Nov | coax inputs, read by CGR-201; WB-SG1, then Pluto | `COMPARATOR-TEST-C-SOFIA.md` |
+
+## 9. Open questions
+
+- Which chip: ADCMP604, 605 or 600.
+- How much hysteresis, and how to add it.
+- Pulses as short as a radar's (50 ns to 1.2 µs): not tested.
+- What happens inside the 9 mV band: slow noise or fast oscillation. The CGR-201 is too slow to tell.
+- The LVDS link to the FPGA: not tested.
+- How the threshold is made on the board.

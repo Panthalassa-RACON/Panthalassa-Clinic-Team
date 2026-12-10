@@ -182,3 +182,13 @@ marker peak, 3 readings each for on, off, on (CTRL 2.50 / 0.10 V).
   missed step. On and off levels within 0.01 / 0.04 dB of the static ones; at most 5 points per sweep between levels.
 - After stopping: 3 sweeps at −40.37 to −40.39 dBm, all off.
 - CGR-201 left at 0.100 V; Pluto at minimum.
+
+## 9 Dec 2026 (desk, no bench work)
+
+**M2 isolation is within the datasheet after all.** The 7 Dec entries compare M2 with a pass limit of about 35 dB and a
+datasheet figure of 38–40 dB. Rev. D of the datasheet (`datasheets/ADG901.pdf`, page 3) gives isolation per package, and ours
+is the 8-lead MSOP: at 1 GHz **31 dB minimum, 37 dB typical** (LFCSP: 34 and 40 dB).
+- At 1.0 GHz we measured 32.1 dB on/off, about 33 dB against a thru: above the minimum, about 4 dB under the typical value.
+- At 1.1 GHz (31.8 dB) and 1.2 GHz (about 30.5 dB) the table has no limit; isolation falls with frequency in the datasheet's curve.
+- Coupling across the eval board may explain part of the 4 dB (unverified). Nothing points to a fault.
+The 7 Dec entries above are left as written.

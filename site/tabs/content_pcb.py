@@ -1,6 +1,6 @@
 """PCB notes tab: what the bench taught us for the board, block by block.
 
-The text is read at every build from Markdown files next to the data: PCB-DESIGN-NOTES.md at the repository root, then each
+The text is read at every build from Markdown files next to the data: design/cross_block_pcb_rules.md, then each
 block's <folder>/PCB-NOTES.md listed in PCB_NOTES. To change this tab, edit those files, not this one.
 An italic sentence starting with "Unverified" is shown highlighted as unverified.
 """
@@ -9,7 +9,8 @@ import re
 import content_comp_emmy as EMMY
 from content import ROOT, item, p
 
-PCB_NOTES = [("envelope_detector", "Envelope detector (ADL5511)"), ("comparator", "Comparator (ADCMP604)")]
+PCB_NOTES = [("envelope_detector", "Envelope detector (ADL5511)"), ("comparator", "Comparator (ADCMP604)"),
+             ("keying_switch", "Keying switch (ADG901)")]
 
 
 def _md(f):
@@ -18,9 +19,9 @@ def _md(f):
 
 
 def tab():
-    top = ROOT / "PCB-DESIGN-NOTES.md"
+    top = ROOT / "design" / "cross_block_pcb_rules.md"
     out = ["<h2>PCB notes (draft: to review and rewrite later)</h2>",
-           _md(top) if top.exists() else p("PCB-DESIGN-NOTES.md not found.")]
+           _md(top) if top.exists() else p("design/cross_block_pcb_rules.md not found.")]
     for i, (folder, title) in enumerate(PCB_NOTES):
         f = ROOT / folder / "PCB-NOTES.md"
         if f.exists():
