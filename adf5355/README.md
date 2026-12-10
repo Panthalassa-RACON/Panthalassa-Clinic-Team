@@ -3,6 +3,30 @@
 Black box, three SMA outputs: Out A+ and Out A− (54 MHz–6.8 GHz) and Out B (6.8–13.6 GHz, the VCO doubled). USB cable.
 Hand-written sticker: "2021-05 microwave synthesizer 5+MHz – 13.6 GHz, 180 bucks AliExpress".
 
+## Current state (9 Dec 2026, from Sorin; supersedes "can't be retuned" below)
+
+Who and when: Sorin (with Claude), 26 Oct 2026 (USB attempts, first look) and 31 Oct 2026 (8.3 GHz LO for the receive chain).
+This top section was added 9 Dec 2026 by Sorin's Claude from Sorin's answers (tidy-up round 1); the text below it is unchanged.
+
+- **How it was retuned to 8.3 GHz:** with the **physical buttons on the box**, which set the frequency (Sorin, 9 Dec). The USB
+  attempts below never worked; the buttons need no computer.
+- **Can it be done again?** Yes: Sorin has the box and its buttons.
+- **Does it keep the setting after a power cycle?** Not known.
+- **Was anything else changed (output power, reference)?** Not known.
+- **How 8.3 GHz was checked:** Out B straight into the SM200B (Spike), then the receive mixer's IF into the SM200B or the
+  SDS1104X-E (Sorin does not remember which). Readings: `spike_screens/LO_8p3GHz_*.png`; the 31 Oct chain readings are on the
+  website's LO buffer tab (`site/tabs/content_more.py`) and in `../radar_test/test_log.md`, tests 35–39.
+- **Level on Out B:** about −8 dBm at 8.000 GHz (26 Oct, SM200B through 19 dB of pads, cable and pad loss not taken out) and
+  about −16 dBm at 8.29995 GHz (31 Oct, worked out from −33.57 dBm after 10 dB pad → LO buffer (12.5 dB, datasheet) → 20 dB pad; an
+  estimate). The ADF5355 datasheet gives about +1 dBm typical on RFoutB, so the box may be set to a lower power, or the pads
+  (rated only to 8 GHz) and cables lose more than assumed: not known which.
+- **What it means for the PCB:** the receive and transmit mixers (ZX05-14LH-S+) need **+7 to +10 dBm** of LO. With this box, the
+  31 Oct reading gives about **−6 dBm at each mixer** even with the 10 dB pad removed (S19 in `../REPO-STATUS.md`,
+  `../design/cross_block_pcb_rules.md`). The receive mixer did work at that level (radar tests 35–39), with an apparent conversion
+  loss of about 30 dB against 7.72 dB in the datasheet at +10 dBm LO (website's RX mixer tab). The LO chain needs more gain or a
+  stronger source, and the line at half the LO frequency (only 6.6 dB down, 26 Oct) needs filtering.
+- **Raw data:** none beyond the screenshots in `spike_screens/` (in git); the SM200B was read on screen, no I/Q was recorded.
+
 ## What is known (26 Oct 2026)
 
 - On USB the box is a Prolific PL2303 USB-serial adapter ("USB-Serial Controller D", driver 3.9.6.0), COM13 on Sorin's laptop.
