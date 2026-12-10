@@ -1,0 +1,25 @@
+NOTES.txt match
+20261109_211913\iq.c64 match
+20261109_211913\meta.json match
+20261109_212012\iq.c64 match
+20261109_212012\meta.json match
+20261109_212124\iq.c64 match
+20261109_212124\meta.json match
+20261109_213227\iq.c64 match
+20261109_213227\meta.json match
+20261109_213227\scan.npy match
+20261109_213542\iq.c64 match
+20261109_213542\meta.json match
+20261109_213625\iq.c64 match
+20261109_213625\meta.json match
+20261109_213716\iq.c64 match
+20261109_213716\meta.json match
+20261109_214452\iq.c64 match
+20261109_214452\meta.json match
+20261109_215120\iq.c64 match
+20261109_215120\meta.json match
+20261109_215332\iq.c64 match
+20261109_215332\meta.json match
+20261109_215716\iq.c64 match
+20261109_215716\meta.json match
+DIFFERENT FILES ON D: 0
