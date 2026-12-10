@@ -24,6 +24,8 @@ feedthrough (K7), and the chain ED → comparator → FPGA → switch (K8).
 - CTRL must not exceed VDD + 0.3 V: with VDD at 2.5 V, a 3.3 V FPGA pin needs a divider or a 2.5 V bank.
 - RF input at most +7 dBm with no DC bias. The VCO measured +4.8 to +7.4 dBm, so a pad is needed.
 - The LFCSP package has better specified isolation at 1 GHz (34 dB minimum, 40 dB typical) than the MSOP we tested.
+- Ground every GND pin well. On the bench J3 was open, then had 50 Ω; the board guide says to ground it for this chip. *Unverified:* this may be
+  part of why isolation was about 4 dB under typical.
 - Open question: how much isolation the racon needs between Morse elements. Nobody has set that number yet.
 
 ## Who and when

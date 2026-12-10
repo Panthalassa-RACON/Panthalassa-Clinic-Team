@@ -191,4 +191,9 @@ is the 8-lead MSOP: at 1 GHz **31 dB minimum, 37 dB typical** (LFCSP: 34 and 40 
 - At 1.0 GHz we measured 32.1 dB on/off, about 33 dB against a thru: above the minimum, about 4 dB under the typical value.
 - At 1.1 GHz (31.8 dB) and 1.2 GHz (about 30.5 dB) the table has no limit; isolation falls with frequency in the datasheet's curve.
 - Coupling across the eval board may explain part of the 4 dB (unverified). Nothing points to a fault.
+
+**J3 should have been grounded.** The board guide (`datasheets/EVAL-ADG901EBZ_user_guide_UG-676.pdf`, page 2) says the port marked RF2
+(our J3) is a ground connection for the ADG901. In M1 and M2 it was open, then had a 50 Ω terminator, which lowered the leak by
+0.56 dB. Whether a direct ground lowers it further is not tested (unverified).
+
 The 7 Dec entries above are left as written.
