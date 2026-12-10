@@ -20,11 +20,15 @@ does not reach the page. Two tabs still depend on it and are frozen as they were
 
 1. **Look-up tables:** commit `phase_detector_calibration/lut_p162x4_mixer.csv` (your newer copy; part of S2), then delete the
    `"tab-lut"` line from `CARRY_OVER` in `site/build_site.py` and push. Check the 900 to 1200 MHz table on the page.
+   ✅ 9 Dec (Sorin's Claude, tidy task 7): CSV committed in e7ed883; line deleted. The tab built fresh is identical to the frozen copy.
 2. **File locations:** it reads your disks (`C:\racon_raw`, the backup drive, the Dropbox folder). Make it read a committed
    inventory file instead (for example `data/file_inventory.csv`: path, size, date, where the copy lives), written by a script
    you run on your computer, then delete the `"tab-files"` line from `CARRY_OVER` and push.
+   ✅ 9 Dec (Sorin's Claude, tidy task 7): the tab reads `site/file_inventory.csv` (path, files, bytes, first and last date, scan date;
+   `data/` no longer exists). Rescan on the clinic computer with `python site/build_site.py --inventory` and commit the CSV. Line deleted.
 3. **Code library:** the `backup/` scripts (`descriptions.py`, `organize_backup.py`, …) are no longer listed because they are
    not in the repository. Commit them if they should be on the page.
+   ✅ 9 Dec (Sorin's Claude): committed in 028978f with `backup/README.md` (Sorin: "Commit all of them").
 4. While S2 is open, your uncommitted files and the raw data on your computer and backup drive are the only copies. After
    graduation they must live somewhere the Prof owns (see the discussion of raw-data storage with the move to the organization).
 5. **Tidy-up before the PCB work:** please have your Claude do `design/tidy_up_round_1_sorin.md`. Sofia's Claude then reviews it and fixes what is

@@ -1,7 +1,9 @@
 """File locations tab: every Panthalassa data set, where it lives (inside and outside Dropbox, and on the USB backup), how big it is,
 and the bench setup and instrument settings it was taken with. standalone() returns the same list as one HTML file; the build writes it
 only with --backup FOLDER. Paths starting "claude/" are inside this repository (the repository folder is called claude on the clinic
-computer); they are shown relative to the repository, never as a full path on the computer that ran the build. One row per data set in SETS; sizes, dates and per-recording tables are computed at each build."""
+computer); they are shown relative to the repository, never as a full path on the computer that ran the build. One row per data set in SETS. Sizes and dates come from site/file_inventory.csv, which the clinic computer rewrites with
+`python site/build_site.py --inventory` (most data sets are only on its disks); per-recording tables are computed at each build."""
+import csv
 import datetime as dt
 import html
 import os
@@ -12,6 +14,7 @@ from content import item, p, table, ul
 
 from content import ROOT             # repository root ("claude" on the clinic computer)
 USB = r"E:\Panthalassa_backup"
+INVENTORY = ROOT / "site" / "file_inventory.csv"
 sys.path[:0] = [str(ROOT / "radar_test" / "racon"), str(ROOT / "phase_detector_calibration")]
 
 PD_CHAIN = ("Pluto TX &rarr; 7 cm &rarr; 4 &times; ZX60-P162LN+ (7 cm between, Agilent E3630A about 4.03 V, 0.23 A) &rarr; 7 cm &rarr; ZFRSC-42-S+ splitter &rarr; "
@@ -120,6 +123,20 @@ def stats(q):
     return len(fs), sum(s.st_size for s in st), day(t[0]), day(t[-1])
 
 
+def write_inventory():
+    """Scan every SETS path on this computer into INVENTORY (run on the clinic computer, then commit the CSV)."""
+    with open(INVENTORY, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["path", "files", "bytes", "first_date", "last_date", "scanned"])
+        w.writerows([rel, *stats(full(rel)), f"{dt.date.today():%d %b %Y}"] for rel in dict.fromkeys(r for s in SETS for r in s[2]))
+    print("wrote", INVENTORY)
+
+
+_ROWS = list(csv.DictReader(INVENTORY.open(encoding="utf-8"))) if INVENTORY.exists() else []
+INV = {r["path"]: (int(r["files"]), int(r["bytes"]), r["first_date"], r["last_date"]) for r in _ROWS}
+SCANNED = _ROWS[0]["scanned"] if _ROWS else "never"
+
+
 def size(b):
     return f"{b / 1e9:.1f} GB" if b > 1e9 else f"{b / 1e6:.1f} MB"
 
@@ -127,11 +144,10 @@ def size(b):
 def loc_rows(paths):
     rows = []
     for rel in paths:
-        q = full(rel)
-        n, b, a, z = stats(q)
+        n, b, a, z = INV.get(rel, (0, 0, "", ""))
         usb = "only meta.json" if rel.startswith(r"C:\racon_raw") else "no (copy of C:\\racon_raw)" if "racon_raw_9nov" in rel else f"{USB}\\clinic\\{rel.replace('/', chr(92))}"
         if not n:
-            rows.append([f"<code>{html.escape(shown(rel))}</code>", "&mdash;", "not on the computer that built this page", "", usb if usb[0] != "E" else f"<code>{html.escape(usb)}</code>"])
+            rows.append([f"<code>{html.escape(shown(rel))}</code>", "&mdash;", "not found when <code>site/file_inventory.csv</code> was last scanned", "", usb if usb[0] != "E" else f"<code>{html.escape(usb)}</code>"])
             continue
         rows.append([f"<code>{html.escape(shown(rel))}</code>", str(n), size(b), f"{a} &ndash; {z}" if a != z else a, f"<code>{html.escape(usb)}</code>" if usb[0] == "E" else usb])
     return rows
@@ -160,7 +176,7 @@ def sections():
 
 
 INTRO = [p("Every Panthalassa data set: where it is on the clinic computer, where its copy is on the USB backup drive, how big it is, and the bench setup and instrument settings it was taken with. "
-           "Sizes and dates are read from the disk at each build of this site. Everything is inside the Dropbox clinic folder "
+           "Sizes and dates are from <code>site/file_inventory.csv</code>, last scanned on the clinic computer on " + SCANNED + " (<code>python site/build_site.py --inventory</code>). Everything is inside the Dropbox clinic folder "
            "<code>C:\\ThatFamily Dropbox\\Sorin Jayaweera\\allSaves\\mudd\\senior\\clinic</code> except the raw racon recordings in <code>C:\\racon_raw</code>."),
          ul([f"USB backup: <code>{USB}</code>, made by <code>clinic\\claude\\backup_to_usb.ps1</code> (re-run any time; it adds and updates, never deletes). "
              "It holds the whole clinic folder except the 276 GB raw racon recordings, which need a drive of 512 GB or more.",

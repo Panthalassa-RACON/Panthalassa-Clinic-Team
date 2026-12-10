@@ -469,12 +469,7 @@ def git_dates():
 # (.github/workflows/site.yml) from the repository alone, where those files are missing. Until their data is committed,
 # these tabs are carried over unchanged from the published docs/index.html, under a visible flag. To lift it for a tab:
 # commit what it reads (or change it to read committed files), remove its line here, rebuild, and check the tab.
-CARRY_OVER = {
-    "tab-files": "it reads the disks of Sorin's Windows computer (C:\\racon_raw, the backup drive, the Dropbox folder). "
-                 "To fix: build it from a committed inventory file (REPO-STATUS D2).",
-    "tab-lut": "its 900 to 1200 MHz table uses a newer <code>phase_detector_calibration/lut_p162x4_mixer.csv</code> that is only on "
-               "Sorin's computer (REPO-STATUS S2). To fix: commit that file.",
-}
+CARRY_OVER = {}   # tab id -> why it is not rebuilt; empty since 9 Dec 2026 (tab-lut: CSV committed; tab-files: site/file_inventory.csv)
 CARRY_START, CARRY_END = "<!--carried-over-->", "<!--/carried-over-->"
 
 
@@ -549,4 +544,11 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description="Build the JACON notes site into docs/. Writes nothing outside the repository unless --backup is given.")
     ap.add_argument("--backup", metavar="FOLDER", help="also write a one-file copy of the site (images inside) and FILE_LOCATIONS.html to FOLDER")
-    main(ap.parse_args().backup)
+    ap.add_argument("--inventory", action="store_true", help="first rescan the File locations data sets on this computer into site/file_inventory.csv (clinic computer)")
+    a = ap.parse_args()
+    if a.inventory:
+        import importlib
+        import content_files as CF
+        CF.write_inventory()
+        importlib.reload(CF)
+    main(a.backup)
