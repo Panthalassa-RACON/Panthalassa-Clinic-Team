@@ -60,7 +60,7 @@ SETS = [
      "The 13 ft capture goes through the limiter.",
      SM_IQ + " (the <code>_dec8</code> captures decimated by 8); internal attenuator 30 dB, reference +20 dBm for protection; sweeps 0&ndash;20 GHz."),
     ("Radar", "Receive chain screens 31 Oct and 1 Nov (Spike, scope), Spike exports",
-     ["claude/radar_test/spike_screens", "data/Furino Characterization", "claude/data/Furino Characterization"],
+     ["claude/radar_test/spike_screens", "data/Furino Characterization", "claude/data/furuno_characterization"],
      "Vivaldi into the limiter and LNA, load on the limiter, receive mixer IF and LO/RF feedthrough, detector output (tests 29&ndash;43, setups on the Radar tab).",
      "Spike 4.0.17 on the SM200B; Spike's export folder is <code>data\\Furino Characterization</code>."),
     ("Racon", "Racon 9 Nov: every raw I/Q sample (outside Dropbox) and its copy",

@@ -1,5 +1,5 @@
 """Plot Sorin's Spike max-hold exports of the Furuno radar (25 Oct 2026, 11 m, 14 dB of 8 GHz pads):
-data/Furino Characterization/14db8G_11meters_100khzrbw.csv and ..._3mhzrbw.csv."""
+data/furuno_characterization/14db8G_11meters_100khzrbw.csv and ..._3mhzrbw.csv."""
 import shutil
 from pathlib import Path
 
@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE.parent / "data" / "Furino Characterization"
+SRC = HERE.parent / "data" / "furuno_characterization"
 NAME = "furuno_spike_maxhold_9370-9430MHz_rbw100kHz_vs_3MHz_11m_14dB_pads"
 IMG = HERE.parent / "phase_detector_calibration" / "site" / "img"
 
