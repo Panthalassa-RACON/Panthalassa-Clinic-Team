@@ -14,7 +14,7 @@
   <h3>Frequency-identification chain (1.0 to 1.2 GHz)</h3>
   <div class="tablewrap"><table>
     <tr><th class="l">Part</th><th>Max in (dBm)</th><th>Max in (mW)</th><th class="l">Loss, worst case in band</th><th class="l">Typical</th><th class="l">We measured</th><th class="l">Doc</th></tr>
-    <tr><td class="l">Splitter<br><span class="src">ZFRSC-42-S+</span></td><td>28.8</td><td>750</td><td class="l">6.5 dB per output<br><span class="src">6.0 split + 0.5 max, 100&ndash;2100 MHz</span></td><td class="l">6.0 dB</td><td class="l">6.7 dB at 1.04 GHz<br><span class="src">6 Oct, with connectors</span></td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZFRSC-42+.pdf">datasheet</a></td></tr>
+    <tr><td class="l">Splitter<br><span class="src">ZFRSC-42-S+</span></td><td>28.8</td><td>750</td><td class="l">6.5 dB per output<br><span class="src">6.0 split + 0.5 max, 100&ndash;2100 MHz</span></td><td class="l">6.0 dB</td><td class="l">6.7 dB at 1.04 GHz<br><span class="src">6 Oct, with connectors</span></td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZFRSC-42-S+.pdf">datasheet</a></td></tr>
     <tr><td class="l">Mixer, RF port<br><span class="src">ZX05-30W-S+</span></td><td>17.0</td><td>50</td><td class="l">9.0 dB conversion loss<br><span class="src">mid-band max, 600&ndash;2000 MHz</span></td><td class="l">6.2 to 6.5 dB<br><span class="src">0.94&ndash;1.27 GHz</span></td><td class="l">not as a mixer.<br>As phase detector: 30 to 146 mV DC</td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZX05-30W-S+.pdf">datasheet</a></td></tr>
     <tr><td class="l">Mixer, LO port</td><td>+7 wanted</td><td>5.0 wanted</td><td class="l">LO&ndash;RF isolation 17 dB min<br>LO&ndash;IF isolation 7 dB min</td><td class="l">35 dB / 16 dB</td><td class="l">it got about +0.6 dBm</td><td class="l"></td></tr>
     <tr><td class="l">VCO output<br><span class="src">CVCO55BE-0800-1600</span></td><td>&mdash;</td><td>&mdash;</td><td class="l">+4 dBm out (2.5 mW)<br><span class="src">listed 6 &plusmn; 2 dBm</span></td><td class="l">+6 dBm (4.0 mW)</td><td class="l">+4.8 to +7.4 dBm<br><span class="src">6 Oct, 1.0&ndash;1.2 GHz</span></td><td class="l"><a class="doc" href="https://www.digikey.com/en/products/detail/crystek-corporation/CVCO55BE-0800-1600/1643988">DigiKey page</a></td></tr>
@@ -94,7 +94,7 @@
         <div class="math">\[ \Delta\phi = 2\pi f \tau \approx 216^\circ\ \text{at}\ 1.1\ \text{GHz} \]</div>
         <p>The drawing asks for 0.2 ns (3 to 4 cm) to sit at 90&deg;.</p></div>
     </div>
-    <div class="links"><a href="https://www.minicircuits.com/pdfs/ZFRSC-42+.pdf">datasheet</a> <a href="#n-splitter">nuances &rarr;</a></div>
+    <div class="links"><a href="https://www.minicircuits.com/pdfs/ZFRSC-42-S+.pdf">datasheet</a> <a href="#n-splitter">nuances &rarr;</a></div>
   </div>
 
   <div class="comp" id="c-phasedet">
@@ -172,7 +172,7 @@
   <h2>Documents</h2>
   <div class="tablewrap"><table>
     <tr><th class="l">What</th><th class="l">Link</th></tr>
-    <tr><td class="l">Splitter ZFRSC-42-S+</td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZFRSC-42+.pdf">datasheet</a></td></tr>
+    <tr><td class="l">Splitter ZFRSC-42-S+</td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZFRSC-42-S+.pdf">datasheet</a></td></tr>
     <tr><td class="l">Mixer ZX05-30W-S+</td><td class="l"><a class="doc" href="https://www.minicircuits.com/pdfs/ZX05-30W-S+.pdf">datasheet</a></td></tr>
     <tr><td class="l">VCO CVCO55BE-0800-1600</td><td class="l"><a class="doc" href="https://www.digikey.com/en/products/detail/crystek-corporation/CVCO55BE-0800-1600/1643988">DigiKey listing</a></td></tr>
     <tr><td class="l">Syscomp CGR-201</td><td class="l"><a class="doc" href="https://www.saelig.com/supplier/syscomp/CGR201-Datasheet.pdf">datasheet</a></td></tr>

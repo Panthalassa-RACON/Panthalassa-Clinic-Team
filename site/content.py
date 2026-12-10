@@ -1,6 +1,6 @@
 """Page content for the JACON notes, as data. build_site.py turns this into docs/index.html.
 
-Images (one rule, see README "How to change the website"):
+Images (one rule, see site/README.md "Images: one rule"):
   fig("comparator/data/plot.png", caption)   a path from the repository root: the plot stays next to its data
   fig("photo.jpg", caption)                  a bare name: the file is in site/images/ (photos and drawings with no other home),
                                              or an older plot listed in site/images.json, which points at its original
@@ -93,7 +93,7 @@ def link(url, text):
 
 
 DS = {
-    "splitter": "https://www.minicircuits.com/pdfs/ZFRSC-42+.pdf",
+    "splitter": "https://www.minicircuits.com/pdfs/ZFRSC-42-S+.pdf",
     "mixer": "https://www.minicircuits.com/pdfs/ZX05-30W-S+.pdf",
     "vco": "https://www.digikey.com/en/products/detail/crystek-corporation/CVCO55BE-0800-1600/1643988",
     "cgr": "https://www.saelig.com/supplier/syscomp/CGR201-Datasheet.pdf",
@@ -154,7 +154,7 @@ PARTS = [
     {"id": "pi-losplit", "cells": ["LO splitter", "Mini-Circuits ZX10-2-1252-S+", "1.8&ndash;12.5 GHz", "32.7", "1850", "9.62", "&minus;4.1 per output at 8.3 GHz (3.0 split + 1.1)", "&minus;4.4 per output (3.0 + 1.4)", "partly: in the LO path, Radar tab tests 35 to 42; own loss not measured",
                                    "isolation 19.9 dB typ, 13 min; phase unbalance 8.1&deg; typ; passes DC up to 0.4 A; the 0.7 dB on the drawing is the 1.8&ndash;3.8 GHz value", "datasheet", link("https://www.minicircuits.com/pdfs/ZX10-2-1252-S+.pdf", "PDF")]},
     {"id": "pi-key", "cells": ["Keying switch", "Analog Devices ADG901 (EVAL-ADG901EBZ)", "DC&ndash;2.5 GHz (&minus;1 dB), &minus;3 dB at 4.5 GHz", "+7 at 0 V DC bias (+16 with 0.5 V bias; +18 abs max)", "5.0", "0.50",
-                               "&minus;0.8 loss at 1 GHz; isolation 37&ndash;40 dB", "&minus;1.25 loss at 1 GHz", "not tested",
+                               "&minus;0.8 loss at 1 GHz; isolation 37 dB (MSOP, the one tested) or 40 dB (LFCSP)", "&minus;1.25 loss at 1 GHz", "1.00 dB loss, 31.8 dB isolation at 1.1 GHz, alone on its evaluation board (7 Dec)",
                                "supply 1.65&ndash;2.75 V (4 V abs max); CTRL must stay at or under VDD, so 3.3 V and 5 V logic need a divider; on 3.6 ns, off 5.8 ns; ESD 1 kV", "datasheet", link("https://www.analog.com/media/en/technical-documentation/data-sheets/ADG901_902.pdf", "PDF")]},
     {"id": "pi-filter", "cells": ["Image reject filter", "Mini-Circuits VHF-8400+", "passband 9.0&ndash;13.0 GHz", "38.5", "7000", "18.7", "&minus;1.4 to &minus;1.6 at 9.3&ndash;9.5 GHz (drawing estimate)", "&minus;3.0 at 9.0&ndash;9.5 GHz", "not tested",
                                   "3 dB point 8.4 GHz; rejection 30 dB typ below 5.7 GHz, 20 dB min below 6.0 GHz; not specified at 7.1&ndash;7.3 GHz (drawing estimate 24&ndash;28 dB)", "datasheet", link(DS["hpf"], "PDF")]},

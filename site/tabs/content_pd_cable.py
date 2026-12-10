@@ -495,7 +495,7 @@ PD_DAY19 = item(
         "&plusmn;2 MHz at &minus;36 to &minus;54 dBm: windows starting 1062&ndash;1231 MHz (LO 8069&ndash;8238 MHz). &plusmn;1 MHz at &minus;36 to &minus;45 dBm: starting 1103&ndash;1154 MHz (LO 8146&ndash;8197 MHz); &minus;36 to &minus;54 dBm just misses &plusmn;1 MHz (worst 2.01 MHz total). "
         "Below &minus;54 dBm no window meets &plusmn;2 MHz (&minus;63 dBm: worst 5.0 MHz). "
         "<b>Proposed LO 8170 MHz &rarr; IF 1130&ndash;1330 MHz: worst total width 1.13 MHz at &minus;36 to &minus;45 dBm and 2.01 MHz at &minus;36 to &minus;54 dBm.</b>",
-        "Parts checked for LO 8170 MHz and IF 1130&ndash;1330 MHz. Datasheets in <code>datasheets/</code> and <code>documentation/datasheets/</code>: "
+        "Parts checked for LO 8170 MHz and IF 1130&ndash;1330 MHz. Datasheets in <code>datasheets/</code>: "
         "CVCO55BE-0800-1600 800&ndash;1600 MHz (makes 1130&ndash;1330 MHz on TX); "
         "VHF-8400+ cut-off 8400 MHz (3 dB), passband 9000&ndash;9500 MHz &le;3 dB, stop band &ge;20 dB DC&ndash;6000 MHz, nothing specified from 6000 to 8400 MHz. "
         "With this LO the TX image moves from 7.1&ndash;7.3 GHz to 6.84&ndash;7.04 GHz and the LO from 8.3 to 8.17 GHz. Both move further below the cut-off, which helps, but neither has a specified rejection. "

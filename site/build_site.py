@@ -383,11 +383,13 @@ def local_datasheets(page, prefix):
     dst = ROOT / "docs" / "datasheets"
     dst.mkdir(parents=True, exist_ok=True)
     have = {}
-    for f in list(src.glob("*.pdf")) + [ROOT / "documentation" / "datasheets" / "CVCO55BE-0800-1600.pdf"]:
-        if f.exists():
-            safe = f.name.replace("+", "")
-            shutil.copy2(f, dst / safe)
-            have[f.name] = safe
+    for f in src.glob("*.pdf"):
+        safe = f.name.replace("+", "")
+        shutil.copy2(f, dst / safe)
+        have[f.name] = safe
+    for f in dst.glob("*.pdf"):                                     # a datasheet removed from datasheets/ also leaves the page
+        if f.name not in have.values():
+            f.unlink()
 
     def swap(m):
         name = m.group(1)
@@ -514,7 +516,7 @@ def main(backup=None):
         + '<details class="item" open><summary>All starred plots (<span id="plot-starred-n">0</span>)</summary><div class="body"><div class="pgrid small" id="plot-starred-all"></div></div></details>'
         + '<div class="pgrid" id="plotgrid"></div>'
         + "<script>window.PLOT_DATES=@@PLOT_DATES@@;window.PLOT_STARS_SHARED=" + _json.dumps(shared) + ";</script>")
-    import content_pcb as CPCB             # PCB-DESIGN-NOTES.md and every <folder>/PCB-NOTES.md
+    import content_pcb as CPCB             # design/cross_block_pcb_rules.md and every <folder>/PCB-NOTES.md
     panels["tab-pcb"] = CPCB.tab()
     import content_code_index as CCI
     panels["tab-code"] = CCI.tab()
