@@ -78,6 +78,12 @@ ICEPI_PD_RIPPLE_RUNS = [dict(tag="20261206_pd_ripple_stage_input_output_scope_an
 # from `floor` dBm up, where the amplifier chain limits), vco = the ICEPI_VCO_RUNS row; readable = the stretch where the ADC
 # code still rises at least `keep` times its centre slope; csv = (ADC code -> frequency, DAC code -> VCO frequency, the two
 # combined: ADC code -> DAC code -> frequency out)
+# Frequency read back through the Icepi Zero ADC (Sorin's 19 Nov method, plot_pd_x_uncertainty): lookup = median of every reading
+# at levels top..floor; each level's median over passes read back on it, minus the Pluto frequency; sets: (top, threshold) dBm
+ICEPI_PD_READBACK_RUNS = [dict(tag="20261210_pd_read_back_through_icepi_adc", day="5–6 Dec 2026", pd="20261205_pd_pluto_levels_opa2356_icepi_adc",
+                               lookup=(-36, -58), keep=0.5, show=(-36, -45, -54, -58, -63, -68), sets=((-36, -54), (-36, -58), (-36, -63)),
+                               png="pd_frequency_read_back_opa2356_icepi_adc_vs_pluto_frequency_pm2mhz_5dec2026.png")]
+
 ICEPI_LUT_RUNS = [dict(tag="20261207_lut_icepi_adc_code_and_dac_code_to_frequency", day="7 Dec 2026", floor=-58, keep=0.5,
                        pd="20261205_pd_pluto_levels_opa2356_icepi_adc", vco="20261205_vco_vt_from_icepi_dac_ssa3021x_rerun_5_passes",
                        csv=("lut_icepi_adc_code_to_pd_frequency_5dec2026.csv", "lut_icepi_dac_code_to_vco_frequency_5dec2026.csv",

@@ -247,6 +247,10 @@ pad10hfp2 setup → OPA2356 stage (gain 19.06) → AD9280 ADC, 19 passes, 13 Plu
 | Median ADC code per Pluto level and frequency (all 13 levels, 301 frequencies, with counts) | 1080–1380 MHz, −36 to −89 dBm | full resolution | [`pd_icepi_adc_code_median_by_pluto_level_and_frequency_5dec2026.csv`](pd_opamp_fpga_adc/pd_icepi_adc_code_median_by_pluto_level_and_frequency_5dec2026.csv) (made by [`export_icepi_pd_adc_median_by_level.py`](pd_opamp_fpga_adc/export_icepi_pd_adc_median_by_level.py); the 6 MB raw `points.csv` stays on the clinic computer) |
 | ADC code → DAC code (combined) | none overlap: VCO from the DAC stops at 940 MHz | — | [`lut_icepi_adc_code_to_dac_code_combined_7dec2026.csv`](pd_opamp_fpga_adc/lut_icepi_adc_code_to_dac_code_combined_7dec2026.csv) |
 
+**Read back through the lookup (plotted 10 Dec):** at −36 to −58 dBm every level reads within ±0.8 MHz of the true frequency over all of 1089–1291 MHz (median over 19 passes, steady tone); including −63 dBm the ±2 MHz test holds only over 1089–1189 MHz [M].
+
+![Phase detector read back through the op-amp and ADC, ±2 MHz](pd_opamp_fpga_adc/pd_frequency_read_back_opa2356_icepi_adc_vs_pluto_frequency_pm2mhz_5dec2026.png)
+
 ![Lookup tables: PD frequency to ADC code, DAC code to VCO frequency](pd_opamp_fpga_adc/lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png)
 
 ![Phase detector on the ADC: 13 levels, 19 passes](pd_opamp_fpga_adc/pd_pluto_levels_1080_1380mhz_opa2356_icepi_adc_codes_5dec2026.png)
@@ -929,10 +933,11 @@ run `python tools/make_all_results_plot_index.py` after adding plots. The per-se
 | [`vco_rise_time/data/20261010_155415/freq_vs_voltage.png`](vco_rise_time/data/20261010_155415/freq_vs_voltage.png) | freq vs voltage |
 | [`vco_rise_time/data/20261010_155415/rise_time_vs_voltage.png`](vco_rise_time/data/20261010_155415/rise_time_vs_voltage.png) | rise time vs voltage |
 
-### Icepi Zero (17)
+### Icepi Zero (18)
 
 | Plot | What it shows |
 |---|---|
+| [`pd_opamp_fpga_adc/pd_frequency_read_back_opa2356_icepi_adc_vs_pluto_frequency_pm2mhz_5dec2026.png`](pd_opamp_fpga_adc/pd_frequency_read_back_opa2356_icepi_adc_vs_pluto_frequency_pm2mhz_5dec2026.png) | Frequency read through the ADC lookup against Pluto frequency with the plus or minus 2 MHz band, error of each Pluto level, total width top level against weakest level, setup |
 | [`pd_opamp_fpga_adc/lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png`](pd_opamp_fpga_adc/lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png) | Frequency against ADC code and against DAC code on one axis, resolution of each table, the combined ADC code to DAC code and frequency in to frequency out, both setups |
 | [`pd_opamp_fpga_adc/vco_cvco55be_frequency_vs_vt_0_to_12v_bench_supply_ssa3021x_7dec2026.png`](pd_opamp_fpga_adc/vco_cvco55be_frequency_vs_vt_0_to_12v_bench_supply_ssa3021x_7dec2026.png) | VCO frequency against Vt from 0 to 12 V with the 5 Dec DAC curve and the phase detector's band, output power, Vt through the run, setup |
 | [`pd_opamp_fpga_adc/pd_pluto_icepi_adc_noise_spectrum_averaging_ripple_level_and_freq_fine_steps_6dec2026.png`](pd_opamp_fpga_adc/pd_pluto_icepi_adc_noise_spectrum_averaging_ripple_level_and_freq_fine_steps_6dec2026.png) | ADC spectra tone off and on, tone off at each Pluto LO, noise against averaging time, ADC against level in 1 dB steps, ADC against frequency in 0.1 MHz steps, setup |

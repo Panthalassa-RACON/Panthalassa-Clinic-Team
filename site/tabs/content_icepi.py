@@ -14,6 +14,7 @@ BLK = F + "pd_pluto_icepi_adc_noise_spectrum_averaging_ripple_level_and_freq_fin
 RIP = F + "pd_ripple_spectrum_stage_input_output_sds1104x_and_icepi_adc_6dec2026.png"
 LUT = F + "lut_pd_frequency_to_icepi_adc_code_and_icepi_dac_code_to_vco_frequency_7dec2026.png"
 VCOH = F + "vco_cvco55be_frequency_vs_vt_0_to_12v_bench_supply_ssa3021x_7dec2026.png"
+RB = F + "pd_frequency_read_back_opa2356_icepi_adc_vs_pluto_frequency_pm2mhz_5dec2026.png"
 
 
 def figure(path, alt):
@@ -202,6 +203,20 @@ LUT_ITEM = item("icepi-lut-7dec", "Lookup tables: phase detector &rarr; ADC code
         "Not measured yet: the loop&rsquo;s timing end to end (comparator &rarr; FPGA &rarr; ADC average &rarr; table &rarr; DAC &rarr; VCO settled), "
         "the up-conversion and the transmitted reply."]), open_=True)
 
+RB_ITEM = item("icepi-pd-read-back", "Phase detector read back through the op-amp and ADC: frequency read against frequency in, &plusmn;2 MHz (5&ndash;6 Dec data, plotted 10 Dec)",
+    figure(RB, "Frequency read through the ADC lookup against Pluto frequency with the plus or minus 2 MHz band, error of each Pluto level, total width top level against weakest level, setup"),
+    ul(["<b>&minus;36 to &minus;58 dBm: every level reads within &plusmn;0.8 MHz of the true frequency over all of 1089&ndash;1291 MHz (202 MHz)</b>; "
+        "worst error 0.38 / 0.67 / 0.34 / 0.78 MHz at &minus;36 / &minus;45 / &minus;54 / &minus;58 dBm. Total width (Sorin&rsquo;s &plusmn;2 MHz test): within 4 MHz "
+        "over the whole readable stretch for &minus;36 to &minus;54 and &minus;36 to &minus;58 dBm; with &minus;63 dBm included only 1089&ndash;1189 MHz (100 MHz).",
+        "Each line is the median over 19 passes, so this is the steady-tone calibration, not one pulse: passes spread about 0.8 MHz (1 sd) and one 680 ns pulse "
+        "reads to 2.35 MHz rms (6 Dec, item below).",
+        "Method: Sorin&rsquo;s of 19 Nov (<code>phase_detector_calibration/plot_pd_x_uncertainty.py</code>, reused). Lookup = median of every reading at &minus;36 to &minus;58 dBm, "
+        "the same table as <code>lut_icepi_adc_code_to_pd_frequency_5dec2026.csv</code>. Only the readable stretch counts: above 1291 MHz the stage output sits on its rail, "
+        "every level gives the same code, and the total width would look small there although no frequency can be read.",
+        "Row <code>stage_runs.ICEPI_PD_READBACK_RUNS</code>; script <code>pd_opamp_fpga_adc/plot_pd_read_back_icepi_adc.py</code>; data "
+        "<code>pd_opamp_fpga_adc/raw_data/20261205_pd_pluto_levels_opa2356_icepi_adc/points.csv</code> (6 MB, clinic computer; per-level medians on GitHub in "
+        "<code>pd_icepi_adc_code_median_by_pluto_level_and_frequency_5dec2026.csv</code>)."]), open_=True)
+
 VCOH_ITEM = item("icepi-vco-vt-by-hand-7dec", "VCO from 0 to 12 V on Vt, bench supply turned by hand: the Vt for the phase detector&rsquo;s band (7 Dec)",
     figure(VCOH, "VCO frequency against Vt from 0 to 12 V with the 5 Dec DAC curve and the phase detector's band, output power, Vt through the run, setup"),
     ul(["Setup: NICE-POWER bench supply on the CVCO55BE&rsquo;s Vt IN (CEVAL-055), current limit 10 mA, turned by hand by Sorin from 0 to 12.1 V and back "
@@ -289,4 +304,4 @@ ICEPI = part_tab(
          "out = in &plusmn;2 MHz", "done 7 Dec: VCO below the band (needs a Vt drive)"],
         ["H", "Vt for the phase detector&rsquo;s band", "bench supply &rarr; VCO Vt (scope CH4); VCO RF &rarr; SSA3021X", "NICE-POWER on Vt, 10 mA limit",
          "turned by hand 0&ndash;12 V; scope mean and SSA3021X tone logged", "Vt range for 1089&ndash;1290 MHz", "done 7 Dec: 6.3&ndash;9.2 V"]]),
-    LUT_ITEM + VCOH_ITEM + PDX_ITEM + PD_ITEM + VCO_ITEM + PHOTOS + RESULTS, top=STATUS)
+    RB_ITEM + LUT_ITEM + VCOH_ITEM + PDX_ITEM + PD_ITEM + VCO_ITEM + PHOTOS + RESULTS, top=STATUS)
