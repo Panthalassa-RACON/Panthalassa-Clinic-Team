@@ -767,7 +767,7 @@ Each blocks a PCB decision (draft section 4 has the full list and the tests that
 | Op-amp, ADC, DAC, VCO 4–7 Dec | lookup CSVs; small `raw_data/*/points.csv` files (added 9 Dec); every `raw_data/` README and SHA256SUMS | 5 Dec `points.csv` (6 MB) and every `.npy`/`.npz` in `pd_opamp_fpga_adc/raw_data/` (clinic computer) |
 | VCO 4–10 Oct | `vco/`, `vco_rise_time/data/`, `phase_detector_calibration/` | 6 Oct power in `Attenuation tracker.xlsx`, 4 Oct in `VCO tests.xlsx` (Sorin's Engineering notes folder, see `vco/README.md`) |
 | Envelope detector, comparator, keying switch | `envelope_detector/data/`, `comparator/data/`, `keying_switch/data/` | none (Sofia's folders say so) |
-| Radar and racon | `radar_test/` tables, plots, 25 Oct captures; one radar rotation of raw I/Q (`radar_test/furuno_raw_iq_one_rotation_9nov_15m/`, 1 GB, on purpose) | `C:\racon_raw` (276 GB) and `clinic\racon_raw_9nov` (copy); racon snippets `radar_test/racon/data/**/*.npz` (≈38 GB) |
+| Radar and racon | `radar_test/` tables, plots, 25 Oct captures; one radar rotation of raw I/Q (`radar_test/furuno_raw_iq_one_rotation_9nov_15m/`, 1 GB, on purpose) | `clinic\racon_raw_9nov` (276 GB; the duplicate `C:\racon_raw` was deleted on 11 Dec 2026 after a SHA256 check of all 24 files on 10 Dec); racon snippets `radar_test/racon/data/**/*.npz` (≈38 GB) |
 | Pluto | `pluto_characterization/` | none |
 | Backup | — | `D:\Panthalassa Backup` (behind, Sorin 9 Dec) |
 

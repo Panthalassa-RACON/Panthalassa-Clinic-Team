@@ -221,8 +221,8 @@ def build():
         item("rac-where", "Data locations (full paths)",
              table(["what", "where"], [
                  ["Raw I/Q, every sample, 9 Nov (complex64, 50 MS/s, 41.5 MHz wide, centre 9408.5 MHz), one folder per recording with iq.c64 + meta.json; NOTES.txt = conditions log",
-                  "<code>C:&#92;racon_raw&#92;</code> (275.9 GB, recording computer)"],
-                 ["Backup of the raw I/Q in Dropbox (complete copy, checked: 24 files, 0 failed)",
+                  "<code>C:&#92;ThatFamily Dropbox&#92;Sorin Jayaweera&#92;allSaves&#92;mudd&#92;senior&#92;clinic&#92;racon_raw_9nov&#92;</code> (275.9 GB)"],
+                 ["Recorded to <code>C:&#92;racon_raw&#92;</code>, an identical copy deleted on 11 Dec 2026 after a SHA256 check of all 24 files on 10 Dec; also on the 4 TB backup drive",
                   "<code>C:&#92;ThatFamily Dropbox&#92;Sorin Jayaweera&#92;allSaves&#92;mudd&#92;senior&#92;clinic&#92;racon_raw_9nov&#92;</code>"],
                  ["Cut-out pulses and replies (raw_&lt;recording&gt;.npz), per-reply CSVs (stats_&lt;recording&gt;_replies.csv), radar CSVs, summary tables, short-block list, edge times",
                   "<code>C:&#92;ThatFamily Dropbox&#92;Sorin Jayaweera&#92;allSaves&#92;mudd&#92;senior&#92;clinic&#92;claude&#92;radar_test&#92;racon&#92;data&#92;</code>"],
@@ -238,8 +238,8 @@ def build():
              p("Everything under <code>claude&#92;</code> except the raw I/Q is also in the GitHub repository at the same relative path."), open_=False),
         item("rac-other", f"Other plots, by recording ({len(other_names())})", other_plots()),
         item("rac-files", "Scripts and recording files",
-             ul(["Raw I/Q, every sample: <code>C:\\racon_raw\\&lt;time&gt;\\iq.c64</code> (complex64, 50 MS/s, 41.5 MHz wide, centre 9408.5 MHz) with <code>meta.json</code>; "
-                 "about 282 GB, backed up to Dropbox. Conditions log: <code>NOTES.txt</code> there.",
+             ul(["Raw I/Q, every sample: <code>clinic\\racon_raw_9nov\\&lt;time&gt;\\iq.c64</code> (complex64, 50 MS/s, 41.5 MHz wide, centre 9408.5 MHz) with <code>meta.json</code>; "
+                 "about 282 GB, in the Dropbox clinic folder (recorded to <code>C:\\racon_raw</code>, deleted 11 Dec 2026 as a duplicate). Conditions log: <code>NOTES.txt</code> there.",
                  "<code>radar_test/racon/</code> in the repository: <code>racon_raw.py</code> (recorder), <code>raw_to_snips.py</code> (cuts each pulse and reply out), "
                  "<code>racon_analyze.py</code> (first pass), <code>racon_stats.py</code> (these statistics and plots), <code>setups_9nov.py</code> (wiring and distances of each recording), "
                  "<code>racon_capture.py</code> (sweeps and 250 MS/s segmented captures).",

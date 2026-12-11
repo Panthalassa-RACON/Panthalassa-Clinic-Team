@@ -62,4 +62,4 @@ GNU Radio: join the parts first (`copy /b iq_part00.c64+iq_part01.c64+...+iq_par
 
 ## Not in git
 
-The full recording (`20261109_211913/iq.c64`, 8.2 GB, about 20 s) and the other 9 Nov recordings are on Sorin's computer only: `C:\racon_raw` and `clinic\racon_raw_9nov`.
+The full recording (`20261109_211913/iq.c64`, 8.2 GB, about 20 s) and the other 9 Nov recordings are in `clinic\racon_raw_9nov` on Sorin's computer (the duplicate `C:\racon_raw` was deleted on 11 Dec 2026 after a SHA256 check of all 24 files on 10 Dec) and on the 4 TB backup drive.

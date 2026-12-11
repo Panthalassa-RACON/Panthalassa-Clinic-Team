@@ -48,7 +48,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 
 ## Raw data
 
-The full 9 Nov streams (complex64, 50 MS/s, a `meta.json` block log each) are on the clinic Windows computer in `C:\racon_raw`
-(276 GB), with a byte-identical copy in the Dropbox clinic folder `racon_raw_9nov` (checksums in `../racon_raw_md5.csv`). The
+The full 9 Nov streams (complex64, 50 MS/s, a `meta.json` block log each) are in the Dropbox clinic folder `racon_raw_9nov`
+(276 GB; the duplicate `C:\racon_raw` was deleted on 11 Dec 2026 after a SHA256 check of all 24 files on 10 Dec, checksums in `../racon_raw_md5.csv`; also on the 4 TB backup drive). The
 racon snippets (`racon/data/**/*.npz`, about 38 GB) are git-ignored and also only on the clinic computer. Copies on
 `D:\Panthalassa Backup`, which Sorin says (9 Dec) is behind. The 25 Oct captures listed above are small and in git.

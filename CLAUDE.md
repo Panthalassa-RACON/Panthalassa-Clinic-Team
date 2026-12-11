@@ -60,7 +60,7 @@ work for prefers otherwise, and then say what you did instead.
   (`D:\Panthalassa Backup`). A small raw set (under about 5 MB) may be added on purpose with `git add -f`.
 - A large one-off data set goes into git only when the team asks for it, with a README and checksums (example:
   `radar_test/furuno_raw_iq_one_rotation_9nov_15m/`, kept on purpose).
-- Raw data already elsewhere (`C:\racon_raw`, `clinic\racon_raw_9nov`, `phase_detector_calibration/amp_chain/`) stays
+- Raw data already elsewhere (`clinic\racon_raw_9nov`, `phase_detector_calibration/amp_chain/`) stays
   where it is; its folder README says where.
 
 ## Results and text

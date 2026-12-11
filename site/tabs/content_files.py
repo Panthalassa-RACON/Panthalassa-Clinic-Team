@@ -65,8 +65,8 @@ SETS = [
      ["claude/radar_test/spike_screens", "data/Furino Characterization", "claude/radar_test/furuno_characterization"],
      "Vivaldi into the limiter and LNA, load on the limiter, receive mixer IF and LO/RF feedthrough, detector output (tests 29&ndash;43, setups on the Radar tab).",
      "Spike 4.0.17 on the SM200B; Spike's export folder is <code>data\\Furino Characterization</code>."),
-    ("Racon", "Racon 9 Nov: every raw I/Q sample (outside Dropbox) and its copy",
-     [r"C:\racon_raw", "racon_raw_9nov"],
+    ("Racon", "Racon 9 Nov: every raw I/Q sample (Dropbox clinic folder; the copy outside Dropbox, C:\\racon_raw, was deleted 11 Dec 2026)",
+     ["racon_raw_9nov"],
      "Per-recording setup below (from <code>radar_test/racon/setups_9nov.py</code>): antenna &rarr; SMA cable &rarr; Marki limiter &rarr; 20 dB pad &rarr; ZX60-5123LN+ LNA (6 V, about 23 dB) &rarr; 29 dB of pads &rarr; SM200B.",
      "<code>racon_raw.py</code>: " + SM_IQ + ", centre 9408.5 MHz, interleaved float32 I, Q in <code>iq.c64</code>, every block's sample loss and time in <code>meta.json</code>. "
      "276 GB: too large for the 64 GB USB drive, so only <code>meta.json</code> is on it."),
@@ -145,7 +145,7 @@ def loc_rows(paths):
     rows = []
     for rel in paths:
         n, b, a, z = INV.get(rel, (0, 0, "", ""))
-        usb = "only meta.json" if rel.startswith(r"C:\racon_raw") else "no (copy of C:\\racon_raw)" if "racon_raw_9nov" in rel else f"{USB}\\clinic\\{rel.replace('/', chr(92))}"
+        usb = "whole if the drive has room, else meta.json and NOTES.txt" if "racon_raw_9nov" in rel else f"{USB}\\clinic\\{rel.replace('/', chr(92))}"
         if not n:
             rows.append([f"<code>{html.escape(shown(rel))}</code>", "&mdash;", "not found when <code>site/file_inventory.csv</code> was last scanned", "", usb if usb[0] != "E" else f"<code>{html.escape(usb)}</code>"])
             continue
@@ -158,7 +158,7 @@ def extras(title):
     try:
         if title.startswith("Racon 9 Nov: every raw"):
             import setups_9nov as S
-            return [table(["Recording (C:\\racon_raw\\...)", "Setup", "Chain after the antenna", "SM200B reference (dBm)"],
+            return [table(["Recording (racon_raw_9nov\\...)", "Setup", "Chain after the antenna", "SM200B reference (dBm)"],
                           [[k, html.escape(v["LABEL"]), " &rarr; ".join(html.escape(c[0].replace("\n", " ")) for c in v["CHAIN"]), str(S.REF_DBM.get(k, ""))]
                            for k, v in S.SETUPS.items() if k[:4] == "2026"])]
         if title.startswith("Delay-line"):
@@ -177,7 +177,7 @@ def sections():
 
 INTRO = [p("Every Panthalassa data set: where it is on the clinic computer, where its copy is on the USB backup drive, how big it is, and the bench setup and instrument settings it was taken with. "
            "Sizes and dates are from <code>site/file_inventory.csv</code>, last scanned on the clinic computer on " + SCANNED + " (<code>python site/build_site.py --inventory</code>). Everything is inside the Dropbox clinic folder "
-           "<code>C:\\ThatFamily Dropbox\\Sorin Jayaweera\\allSaves\\mudd\\senior\\clinic</code> except the raw racon recordings in <code>C:\\racon_raw</code>."),
+           "<code>C:\\ThatFamily Dropbox\\Sorin Jayaweera\\allSaves\\mudd\\senior\\clinic</code> (the raw racon recordings are in its <code>racon_raw_9nov</code>; their duplicate <code>C:\\racon_raw</code> was deleted on 11 Dec 2026)."),
          ul([f"USB backup: <code>{USB}</code>, made by <code>clinic\\claude\\backup_to_usb.ps1</code> (re-run any time; it adds and updates, never deletes). "
              "It holds the whole clinic folder except the 276 GB raw racon recordings, which need a drive of 512 GB or more.",
              "Build with <code>python site/build_site.py --backup FOLDER</code> to also save this list as one file, <code>FOLDER/FILE_LOCATIONS.html</code> (opens in any browser), for example on the USB drive.",

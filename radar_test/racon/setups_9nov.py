@@ -1,4 +1,4 @@
-"""The bench setup for every raw recording on 9 Nov 2026 (C:/racon_raw/<folder>), from what was said at the bench.
+"""The bench setup for every raw recording on 9 Nov 2026 (recorded to C:/racon_raw/<folder>; now in clinic/racon_raw_9nov/<folder>), from what was said at the bench.
 racon_analyze.py applies the matching entry before analysing, so each plot's wiring strip, chain gain, distances and antenna gain
 are the ones that recording was made with.
 """

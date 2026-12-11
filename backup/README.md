@@ -14,9 +14,9 @@ changes data in the repository.
 | `live_backup_run.log`, `live_backup_top_run.log` | One line per pass of the live backup scripts, 18–20 Nov |
 
 At the repository root, from the same work: `backup_to_usb.ps1` (copies all code and data to `<Drive>:\panthalassa`, data files
-first; skips `racon_raw_9nov`, a copy of `C:\racon_raw`), `FILE_LOCATIONS.html` (every data set: place on the clinic computer,
+first; copies `racon_raw_9nov` whole if the drive has room, otherwise its `meta.json` and `NOTES.txt`), `FILE_LOCATIONS.html` (every data set: place on the clinic computer,
 place on the backup drive, size, setup; written 30 Nov 2026), and `racon_raw_md5.csv`, `racon_raw_md5_D_copy.txt` (MD5 of every
 file in `C:\racon_raw` against `racon_raw_9nov` and against the copy on the D: drive: all identical).
 
-Raw data: these scripts hold none. The raw data they copy is on the clinic Windows computer (`C:\racon_raw`, the clinic folder) and
+Raw data: these scripts hold none. The raw data they copy is on the clinic Windows computer (the clinic folder, which holds the raw racon recordings in `racon_raw_9nov` since the duplicate `C:\racon_raw` was deleted on 11 Dec 2026 after a SHA256 check of all 24 files on 10 Dec), on the 4 TB backup drive, and
 on `D:\Panthalassa Backup`. On 9 Dec 2026 Sorin noted that the backup drive is behind: some recent runs are only on the clinic computer.
