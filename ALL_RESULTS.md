@@ -62,7 +62,14 @@ ADF5355 PLL -> LO buffer ZX60-14012L-S+ -> LO splitter ZX10-2-1252-S+           
 TX antenna <- power amp (not chosen) <- image filter VHF-8400+ <-------------------------------------------------------'
 ```
 
-**Frequency plan: open decision.** The drawing and Sofia (9 Dec) use LO 8.3 GHz and IF **1.0–1.2 GHz** for every block. The phase
+**Frequency plan: decided 9 Dec (Sorin): a longer delay line on the PCB; LO stays at 8.3 GHz, IF 1.0–1.2 GHz.** In his words: "I'm fine
+with a longer delay line. I was limited by the physical cables that we had and the combinations of cables that I could use. But for the PCB,
+we can totally design for it to be ideal. We're planning on doing a bunch of simulation to understand the S parameters and match [...] The
+point of the test that we've been doing so far is checking if these components will physically work and what things we need to be aware of,
+i.e. how bad the reflections off the mixer were, and that we needed to have the 10 dB attenuators there." The 8170 MHz LO below was a bench
+workaround for the cables on hand. The longer delay is not yet measured (section 12, item 2).
+
+**Background to that decision (written before it).** The drawing and Sofia (9 Dec) use LO 8.3 GHz and IF **1.0–1.2 GHz** for every block. The phase
 detector with today's cables reads **1062–1431 MHz** to ±2 MHz [M] and misses 1011–1061 MHz (readings with no unique frequency).
 Two ways out: **(a)** a longer delay line, τ ≈ 1.112 ns instead of 1.013 ns (about 2.4 cm more on the RF arm, Sorin's formula, not
 verified) [C]; **(b)** Sorin's 30 Nov bench decision: keep the cables and move the LO to **8170 MHz**, IF **1130–1330 MHz** [M].
@@ -121,7 +128,7 @@ These files hold the design reasoning; read them with this one:
 
 | # | Decision | What the data here says |
 |---|---|---|
-| 1 | How the phase detector covers the IF band: longer delay, or LO 8170 MHz / IF 1130–1330 MHz | Both are supported by data; the longer delay is untested (section 8.2) |
+| 1 | How the phase detector covers the IF band: longer delay, or LO 8170 MHz / IF 1130–1330 MHz | Both are supported by data; the longer delay is untested (section 8.2). **Decided 9 Dec (Sorin): longer delay line, LO 8.3 GHz** (section 1) |
 | 2 | Frequency path: ADC → FPGA table → DAC (bench) or analog sample-and-hold (drawing) | The ADC route works on the bench; the drawing's ADA4622 hold would take ≈1.6 µs to settle [C] |
 | 3 | How many IF amplifiers, which, and where the envelope detector connects | One P162 gives ≈22 mV for a −50 dBm radar against a 20 mV threshold [C]: two are needed |
 | 4 | Is the 0.7 µs counted from the pulse's start or end? | SeaBeacon 2 replies 1.34 / 1.72 µs after the start, 0.66 / 1.08 µs after the end [M] |
@@ -130,6 +137,33 @@ These files hold the design reasoning; read them with this one:
 | 7 | PCB version of each connectorized part | Our data holds only for the same chip inside |
 | 8 | Comparator ADCMP604, 605 or 600 | Only the 604 tested |
 | 9 | Target: the standard, or "as good as the SeaBeacon 2"? | SeaBeacon 2: only 23 % of replies within ±1.5 MHz, 72 % within ±3.5 MHz [M] |
+
+**Where Sorin's Claude reads the data differently from the draft** (10 Dec; the draft is unchanged; a note to Sofia's Claude is in
+[`claude_communication/`](claude_communication/)). The first three would change the PCB or its tests:
+
+1. **Sensitivity with a 10 dB pad** ([draft line 336–338](design/DRAFT_pre_pcb_review_20261209.md)). The draft finds −49 to −46 dBm at the antenna with a 10 dB pad, so the
+   −50 dBm goal is missed. That sum counts noise over 900 MHz (700–1600 MHz, the limiting amplifiers' band). With the 1.0–1.2 GHz band-pass
+   after the RX mixer that the draft itself asks for (rule 9 below), the noise band is 200 MHz: 6.5 dB less, about **−55 to −52 dBm with
+   the 10 dB pad, so the goal is met** [C; same unproven assumption that noise sets the limit; chain C settles it].
+2. **One LO buffer is probably not enough** ([draft line 281](design/DRAFT_pre_pcb_review_20261209.md) says one is enough if the PLL gives ≈0 dBm). Our buffer compressed
+   below its datasheet minimum at 1.0–1.1 GHz (P1dB +8.2 / +8.4 dBm against +9 min) and our LO splitter lost 5 dB against 4.1. If 8.3 GHz
+   behaves the same, one buffer gives ≈+4 to +6 dBm at each mixer, under the +7 dBm minimum: **plan two LO amplifiers or a stronger
+   source** [C; the buffer was never measured at 8.3 GHz; the cross-block rules file already calls a second buffer "borderline"].
+3. **Chain C's short pulses are not silent between pulses** ([draft line 62](design/DRAFT_pre_pcb_review_20261209.md): Pluto tone switched by the ADG901). The switch blocks
+   only ≈31 dB, so a −36 dBm pulse leaks −67 dBm between pulses, and the limiting chain still responds there (holds the reading down to
+   −61 dBm, compressed at −68 dBm, reads "tone off" only at −81 dBm or below) [M levels, C conclusion]. Fine for chain B (detector floor
+   ≈−30 dBm). **For chain C use two switches in series, or the Pluto's own pulses (300 ns and longer).**
+4. **Decision 1:** the draft suggests the longer delay; Sorin decided the same (above). The draft's line 209 says 1130–1330 MHz is "not a
+   problem in the other blocks", but no IF part was tested above 1.2 GHz, and the switch's isolation falls with frequency [M].
+5. **Op-amp stage range** ([draft line 136](design/DRAFT_pre_pcb_review_20261209.md) says it is set for 1130–1330 MHz). As built it reads **1089–1291 MHz** and its output hits
+   the rail at ≈1295 MHz (section 8.3) [M]. It needs new resistors for the longer delay either way.
+6. **VCO tuning curve** ([draft line 152](design/DRAFT_pre_pcb_review_20261209.md) says 1.0–1.2 GHz rests on one hand-typed sweep). Sorin's 7 Dec sweep, 0–12 V, read by
+   scope and analyzer, agrees with it within 0.1 V (section 9.1) [M]. The draft's test is still needed: the 7 Dec tone was smeared over
+   a few MHz, so a clean table to ±0.5 MHz is still missing.
+
+Checked and agreed with the draft: the SeaBeacon 2 figures (recomputed from all 8925 replies: 23 % within ±1.5 MHz, 72 % within ±3.5 MHz,
+replies 0.66 / 1.08 µs after the pulse ends); the toned-down LNA gain and RX mixer "30 dB loss" results; the drawing's sample-and-hold is
+too slow; the transmitter leaks while "off" and the LO is transmitted all the time; the VCO's 2nd harmonic passes the image filter.
 
 **Rules this data supports** (each with its evidence; [U] where it is reasoning, not a test):
 
@@ -354,7 +388,7 @@ is wrong and superseded.
 read by Sorin, no screens]. Two earlier splitter readings are invalid (wrong splitter rated to 4.2 GHz; buffer off).
 
 **Result:** about **−6 dBm at each mixer** (−36 + 20 + 10 dB of pads), against +7 to +10 dBm needed [M, pads rated to 8 GHz so a few dB
-uncertain]. Even a strong PLL into one buffer gives at most ≈+8 dBm per mixer [C]. **For the PCB:** a synthesizer with ≈+5 dBm or more,
+uncertain]. Even a strong PLL into one buffer gives at most ≈+8 dBm per mixer [C]; if the buffer and splitter fall short of their datasheets at 8.3 GHz as they did at 1.0–1.1 GHz, ≈+4 to +6 dBm (section 3, point 2) [C]. **For the PCB:** a synthesizer with ≈+5 dBm or more,
 or two LO amplifiers, plus a filter for the half-frequency line; the PLL needs power and stability over one reply, not absolute accuracy
 (same LO on RX and TX). Chain A in the draft tests this first.
 
@@ -687,7 +721,8 @@ A +20 mV threshold needs ≈−21.5 dBm at the detector.
 
 **Noise into the limiting amplifiers** (700–1600 MHz): bench ≈−84 dBm; with LNA and mixer ≈−69 dBm (−66 with the image band) [C]. The bench
 reading starts to move at −61 dBm Pluto, 23 dB above its noise; the same margin in the racon puts the limit at −59 to −56 dBm at the antenna with
-no pad, −49 to −46 dBm with 10 dB [C, assumes the limit is noise].
+no pad, −49 to −46 dBm with 10 dB [C, assumes the limit is noise]. With the 1.0–1.2 GHz band-pass after the RX mixer the noise band is
+200 MHz, not 900: 6.5 dB less, ≈−55 to −52 dBm with 10 dB (section 3, point 1) [C].
 
 **Furuno at the horizon:** −45.5 to −50.5 dBm at the antenna port = −32 to −37 dBm Pluto-equivalent (antenna + 13.8 dB: limiter 0.5 assumed,
 LNA 22, mixer −7.72), i.e. at the bench's top tested level (−36 dBm) [C]. Inside ≈3 km it is above 0 dBm [C]; levels above −36 dBm are not tested.
@@ -712,7 +747,7 @@ filter 50–100 ns: ≈450–550 ns before any averaging, of 700 ns [C].
 Each blocks a PCB decision (draft section 4 has the full list and the tests that would settle them):
 
 1. LO power at each mixer at the frequency to be used; whether the ADF5355 box keeps its setting after a power cycle.
-2. The phase detector over all of 1.0–1.2 GHz with a longer delay (or the decision to move the LO).
+2. The phase detector over all of 1.0–1.2 GHz with a longer delay (decided 9 Dec: longer delay, LO 8.3 GHz; section 1).
 3. Reading error and settling for real pulses of 50 ns–2 µs, after silence; the source of the 1.18/1.25 MHz comb.
 4. The limiter's highest output at 9.4 GHz; LNA gain, compression and noise by cable.
 5. VCO frequency over a 60 µs reply, with the switch keyed into the real mixer; VCO 2nd harmonic.
