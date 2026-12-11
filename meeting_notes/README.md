@@ -49,7 +49,9 @@ Not part of the notes above; each one says where it comes from.
   commence with a dash" and sets one dash = three dots. Romeo starts with a dot, so the two documents pull in different directions; not resolved.
 - **Response length.** ITU-R M.824-4: about 20 % of the beacon's maximum range, at most five miles. SeaBeacon 2 sheet: 4–80 µs, scaled
   with the radar's pulse length. The 12 Nov notes report Panthalassa puzzled by the two Romeo lengths we recorded.
-- **Range.** USCG radar beacon page (https://navcen.uscg.gov/radar-beacons, refuses automated download; not saved here): 15 nautical miles.
+- **Range and the US practice.** USCG radar beacon page ([`documentation/standards/uscg_navcen_radar_beacons_page_text_10dec2026.md`](../documentation/standards/uscg_navcen_radar_beacons_page_text_10dec2026.md)):
+  range normally over 15 nautical miles; an about 25 µs reply less than 700 ns after the pulse (the 3 Sep notes: "700 start, + 25 microseconds");
+  Morse starting with a dash; 600 mW radiated; receiver about −35 dBm; on buoys 20 s on, 20 s off.
 - **S band.** The 3 Sep notes say the racon must answer S band (2.9–3.1 GHz) too; the 5 Nov notes say it might not be needed. Open.
 
 ## Links in the notes
