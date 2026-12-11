@@ -12,6 +12,7 @@ Mostly made by Sorin (with Claude), Oct 2026. Datasheets are in `datasheets/`, n
 | `specs.py`, `make_*.py` | Source data and scripts for the files above |
 | `photos/` | Catalog photos of the parts. Two pairs are the same picture, so one of each is wrong: P103LN and P162LN; ZX05-14LH and ZX05-30W |
 | `racon_docs/` | SeaBeacon 2 racon: specs and wiring |
+| `standards/` | The racon standards: ITU-R M.824-4, IMO A.615(15), NAVSAC 16-01 (10 Dec 2026). IALA R0101 still to download |
 | `reports/` | Phase detector calibration and VCO step response, 10 Oct 2026 |
 | `repo_audit_20261201.md` | Finished items moved out of `REPO-STATUS.md`, including the 1 Dec 2026 audit |
 | `old_site_parts/` | Early website pieces, never shown |

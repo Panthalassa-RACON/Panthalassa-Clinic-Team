@@ -46,4 +46,22 @@ site's schematic and the parts used on the bench. Save new PDFs in this folder, 
 | FPGA | `icepi_zero_v1.3_schematic`, `ECP5`, `ECP5_hardware_checklist`, `ECP5_sysIO_usage_guide` |
 | Bench only | `VLM-33-S+` (limiter), `CGR201` (instrument) |
 
+## Added 10 Dec 2026 (Sorin's Claude, at Sorin's request)
+
+| Block | PDF |
+|---|---|
+| The racon we copy | `SeaBeacon2_System6` (Tideland SeaBeacon 2 System 6, datasheet of 14 Jul 2026; Sorin's download). An older copy (Sep 2022) is on the clinic computer in `documentation/racon_docs/` (git-ignored) |
+| Power limiter option in the drawing | `FMLM2013` (Fairview, active, not chosen) |
+
+Racon standards (ITU-R M.824-4, IMO A.615(15), NAVSAC 16-01) are in `documentation/standards/`.
+
+Still to download (the makers' sites refuse automated downloads; Sorin to fetch). Parts named in the drawing
+(`documentation/racon_draft_design01b_drawing.pdf`) without a datasheet here:
+- Mini-Circuits: `ZX05-14-S+` (mixer option), `ZX60-183-S+` (LO buffer option), `ZX05-C24LH-S+` (phase detector option),
+  `GALI-52+` and `ERA-33SM+` (limiting amp on the PCB), `ZVE-143-S+`, `ZVA-183G-S+`, `ZVA-183A-S+` (power amp options),
+  `ZX10-2-12-S+`, `ZX10-2-20-S+` (Wilkinson splitter options), `ROS-1500+` (old VCO, end of life). Each at `https://www.minicircuits.com/pdfs/<part>.pdf`.
+- Analog Devices: `ADCMP600` (the drawing's comparator), `ADL5610` (IF amp option), `ADL5380` (rejected, too slow), `ADPA9002` (power amp option),
+  `ADA4622-1` newest revision. Each at `https://www.analog.com/en/products/<part>.html`.
+- Pasternack `PE80L2006`, `PE8035` (limiter options).
+
 There is no raw data here. This is the only datasheet folder. The copies in `documentation/datasheets/` were removed on 9 Dec 2026, after a byte-for-byte check.

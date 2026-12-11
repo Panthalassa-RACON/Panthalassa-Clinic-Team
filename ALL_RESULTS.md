@@ -38,11 +38,17 @@ about −16 dBm) and 6–9.5 V of VCO tuning (we measured 4.8–7.9 V). See `sim
 
 ## 1. The racon in one page
 
-**What it must do** (ITU-R M.824-4, Annex 1, as read in `design/DRAFT_pre_pcb_review_20261209.md` section 3B; check the PDF):
+**What it must do** (ITU-R M.824-4, Annex 1, as read in `design/DRAFT_pre_pcb_review_20261209.md` section 3B; checked 10 Dec against the PDF, now in
+[`documentation/standards/ITU-R_M.824-4.pdf`](documentation/standards/ITU-R_M.824-4.pdf), and it matches):
 answer each X-band radar pulse (9.2–9.5 GHz in the standard; our notes use 9.3–9.5 GHz) of 0.05–2 µs with a Morse reply on the
 radar's own frequency, "normally not more than 0.7 µs" after the pulse (start or end not stated), within ±1.5 MHz for pulses of
 200 ns and longer (draft's chain C criterion: ±3.5 MHz for shorter ones), and recover within 100 µs after a reply. The code
 "should normally commence with a dash". [D]
+
+**What the sponsor asked for** (meeting notes 2 Sep to 30 Nov, [`meeting_notes/`](meeting_notes/README.md)): the letter R (Romeo, `.-.`) only,
+following NAVSAC 16-01; at most 5 W; "the same size as theirs or smaller"; range to the horizon, 15 nautical miles; S band maybe not needed (open).
+The SeaBeacon 2 sheet ([`datasheets/SeaBeacon2_System6.pdf`](datasheets/SeaBeacon2_System6.pdf), July 2026): ±1 MHz, −50 dBm, 1 W to a 6 dBi antenna, ≤ 667 ns delay.
+NAVSAC asks for Romeo, which starts with a dot; ITU-R M.824-4 says the code should normally start with a dash. [D]
 
 **The chain** (drawing `documentation/racon_draft_design01b_drawing.pdf`, with the bench's changes):
 

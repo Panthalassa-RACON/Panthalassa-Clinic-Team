@@ -16,6 +16,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
 | See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
 | Know what is open and who is doing what | `REPO-STATUS.md` |
+| Read the meetings with Panthalassa and Prof. Gallicchio (requirements, decisions, 2 Sep to 30 Nov) | [`meeting_notes/`](meeting_notes/README.md) |
 | Leave or read a note for another agent or person | [`claude_communication/`](claude_communication/README.md) |
 | Change the website | `site/README.md` |
 
@@ -38,8 +39,9 @@ Several people take data on different computers, many with their own Claude. Bef
 | Folder | What is in it |
 |---|---|
 | `design/` | For designing the PCB. `DRAFT_pre_pcb_review_20261209.md`: review of every part, the tests still needed and what doesn't add up. `part_writeup_guide.md`: what each part's write-up contains (proposed, 9 Dec 2026). `cross_block_pcb_rules.md`: draft, to review, PCB rules that apply to several blocks (was `PCB-DESIGN-NOTES.md`). `repo_map_20261209.svg`: map of the repository. |
-| `datasheets/` | Datasheet PDFs for the parts. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
-| `documentation/` | Block diagrams, component power ratings, datasheet excerpts (signal levels there come from the simulations, not measurements); the drawing `racon_draft_design01b_drawing.pdf`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
+| `meeting_notes/` | The team's meeting notes with Panthalassa and Prof. Gallicchio and the team log, word for word, with a date index and checks against the datasheet and standards (10 Dec 2026). |
+| `datasheets/` | Datasheet PDFs for the parts, and the SeaBeacon 2 racon's. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
+| `documentation/` | Block diagrams, component power ratings, datasheet excerpts (signal levels there come from the simulations, not measurements); the drawing `racon_draft_design01b_drawing.pdf`; the racon standards (ITU-R M.824-4, IMO A.615(15), NAVSAC 16-01) in `standards/`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
 | `simulations/` | ⚠️ **Outdated / to review.** LTspice and GNU Radio models, 12 Oct 2026. Several inputs no longer match the bench (PLL level, VCO tuning and others): see its `README.md` before using a number. |
 
 ### One part each
