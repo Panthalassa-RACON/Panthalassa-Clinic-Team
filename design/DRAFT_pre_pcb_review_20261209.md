@@ -37,6 +37,8 @@ modules. The IF parts are the ones we have tested. The 9 GHz parts have no chose
 
 ### Decisions needed before the PCB starts
 
+> **Added 10 Dec, decision 1:** the band is open. 1.0–1.2 GHz is the suggested start, not a fixed requirement, and the LO moves to fit. See `design/phase_detector_band_and_op_amps.md`.
+
 | # | Decision | Who | What it changes |
 |---|---|---|---|
 | 1 | How the phase detector covers 1.0–1.2 GHz. **Suggested: a longer delay line.** The other way, Sorin's 30 Nov proposal for the present cables, is to move the LO to 8.17 GHz and the IF to 1130–1330 MHz | Sorin, Sofia | Longer delay: one trace and the op-amp's resistors. Moving the LO: every frequency on the board |

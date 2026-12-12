@@ -13,6 +13,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | See the results | The website: one tab per part |
 | Every result in one file (for the PCB design) | [`ALL_RESULTS.md`](ALL_RESULTS.md): every part, every test, lookup tables, theory against measurement, links to the data and plots (9 Dec 2026) |
 | Design the PCB | Start with [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md) (what to test and decide first), then the rest of `design/` and each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
+| Choose the phase detector's band and the op-amps | [`design/phase_detector_band_and_op_amps.md`](design/phase_detector_band_and_op_amps.md) (draft, 10 Dec 2026) |
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |
 | See what is in the repository at a glance | [`design/repo_map_20261209.svg`](design/repo_map_20261209.svg) |
 | Know what is open and who is doing what | `REPO-STATUS.md` |
