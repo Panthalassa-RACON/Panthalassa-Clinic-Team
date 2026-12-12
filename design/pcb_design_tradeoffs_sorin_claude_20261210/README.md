@@ -5,6 +5,9 @@ into and factor with each other ... do some of the pre-work and lifting for the 
 Committed on 11 Dec 2026 at Sorin's request. For Sorin to review before he writes the prompt for the PCB-design model; not yet
 reviewed by him or the team.
 
+**Update, 12 Dec 2026.** Sorin: "the phase detector is currently built at a frequency range, but that it can be chosen to be anything and should be simulated such that it works best with other components. We have freedom in the choice of sensitivity range for the phase detector, which determines which frequency the PLL will have to be for mixing down and up in frequency, as well as what we have to drive the VCO at." So the frequency plan below (IF 1.0–1.2 GHz, LO 8.3 GHz, τ ≈ 1.11 ns) is my starting point for that simulation, not a limit.
+The requirements, each with its source, are now one table in `ALL_RESULTS.md` section 1; they answered three of the questions in section 15.
+
 **Every recommendation here is optional.** Each is something I have thought through, with the reason, so the PCB model (or the team) can
 accept or reject it. Where a choice is really the team's, it is in section 15 as a question.
 
@@ -141,6 +144,8 @@ A fractional change δ of τ shifts every reading by **f_IF × δ, whatever τ i
 | Rogers RO4350B-class stripline | ≈+40 ppm/°C | 2.2 MHz | 1.7 MHz |
 | FR4-class | ≈+150 ppm/°C (varies by laminate) | 8.2 MHz | 6.5 MHz |
 | PTFE coax | ≈−50…−100 ppm/°C | ≈4 MHz | ≈3 MHz |
+
+The SeaBeacon 2 is rated −40 to +70 °C [D]. Over that 110 °C the same lines drift ≈4.8 MHz (Rogers) and ≈18 MHz (FR4) at 1.1 GHz [C].
 
 The bench already saw 1.8 MHz overnight and 2–7 mV shifts between sessions [M]. Mixers and limiters add their own phase drift [U].
 **So the reading must be referenced to something that drifts with it.** That is the own-reply loop (section 4). A lower IF only scales the
@@ -376,7 +381,7 @@ Other VCO rules (from the bench):
   ADC and FPGA, not the PA.
 - Levers [U]: fewer limiting stages (section 10); a lower-power synthesizer; a 3 V VCO (section 6); mixers with lower LO drive; FPGA and ADC clock
   gating while nothing is heard.
-- **The sponsor's "5 W" needs pinning down** (section 15): transmit power or total consumption?
+- The sponsor's "5 W" is transmit power: "5 watts at the upper end for the transmit pulses" (3 Sep notes). No target for consumption is written down.
 
 ---
 
@@ -423,17 +428,17 @@ In order of how much they change the board. Chains A–H are in `design/DRAFT_pr
 
 ## 15. Questions only Sorin or the team can answer
 
-1. **Band:** 9.3–9.5 GHz (our notes) or 9.2–9.5 GHz (ITU-R M.824-4)? Changes τ (1.37 → 0.91 ns), the IF band (200 → 300 MHz) and the VCO window.
-2. **"At most 5 W":** transmit power or total consumption? Is there an idle-power target?
+1. **Band:** 9.3–9.5 GHz or 9.2–9.5 GHz (ITU-R M.824-4)? *12 Dec: I suggest 9.3–9.5 GHz. IALA R0101 (Dec 2025), the USCG and the SeaBeacon 2 all use it.* 9.2 changes τ (1.37 → 0.91 ns), the IF band (200 → 300 MHz) and the VCO window.
+2. **"At most 5 W":** *answered, 12 Dec: it is for the transmit pulses (3 Sep notes).* Still open: is there an idle-power target?
 3. **S band:** in rev A, a reserved position, or later?
 4. **Rev A X-band:** on the board (Rogers top layer?) or connectorized modules first?
 5. **One LO for RX and TX** (current plan), or two? One is simpler and enough: a PLL on a TCXO is accurate to ≈±20 kHz at 9.4 GHz [C], so
    "same LO cancels the error" isn't needed, but two LOs aren't needed either.
-6. **Decision 4:** 0.7 µs from the start or the end of the pulse? (Firmware can do either, section 7.)
+6. **Decision 4:** 0.7 µs from the start or the end of the pulse? (Firmware can do either, section 7.) *12 Dec: the SeaBeacon 2 counts from the end (`ALL_RESULTS.md` section 10.4).*
 7. **Romeo:** NAVSAC's R starts with a dot; ITU says "should normally commence with a dash". Firmware either way.
 8. **Base board:** I assumed the ECP5-2ADC-2DAC (AD9238 12-bit 65 MS/s dual ADC, AD9767 14-bit dual DAC, ±1 V), as Jason's raconPCB prompt
    says. Right?
-9. **Long chirped pulses** from solid-state radars: the standard's pulse gating stops at 2 µs. Answer them, or ignore them?
+9. **Long chirped pulses** from solid-state radars: ITU's pulse gating stops at 2 µs; IALA R0101 (Dec 2025) dropped that limit to allow them. Answer them, or ignore them?
 
 ---
 

@@ -186,7 +186,10 @@ def build():
                  "Both point the same way: <b>the short R is the answer to the radar's main beam, and the long R is the answer to its sidelobes</b>. "
                  "The racon is only 15 m from the radar, so the sidelobes are strong enough to trigger it all round the turn.",
                  "Not proven: the radar level is measured at the SM200B, not at the racon, and the radar's beamwidth has not been measured. "
-                 "The stray short replies after the block may be a near sidelobe. The SeaBeacon manual may say whether it shortens its code on strong interrogations."])),
+                 "The stray short replies after the block may be a near sidelobe.",
+                 "<b>The datasheet explains the 0.75 (12 Dec).</b> The SeaBeacon 2 sends 100 % of the selected length for radar pulses of 800 to 2000 ns and 75 % for 450 to 800 ns. "
+                 "The Furuno's pulse is 680 ns, so the short R is the expected answer, and it starts 0.66 us after the pulse ends, as specified (667 ns). "
+                 "The long R then means the racon measured the pulse as longer than 800 ns. Guess, not measured: echoes merged with the weaker sidelobe pulses."])),
         item("rac-edges", "Edges: 10-90 % rise and fall times",
              F("racon_fig2_edges", "Averaged edges of the Furuno pulse and every racon element; 10-90 % per recording"),
              F("stats_seg_horn_racon_250M_edges", "Averaged edges at 250 MS/s"),

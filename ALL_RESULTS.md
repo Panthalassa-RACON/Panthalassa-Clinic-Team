@@ -5,6 +5,15 @@ Written 9 Dec 2026 by Sorin's Claude, at Sorin's request, from the data, write-u
 make the right decisions before the layout is fixed. It summarises; the evidence stays where it was taken, and every number links to
 its file. When this file and a part's own write-up differ, the part's write-up is newer and wins; please fix this file.
 
+**Instruction for the PCB design, from Sorin (12 Dec 2026, his words):**
+
+> "the phase detector is currently built at a frequency range, but that it can be chosen to be anything and should be simulated such that it works best with other components. We have freedom in the choice of sensitivity range for the phase detector, which determines which frequency the PLL will have to be for mixing down and up in frequency, as well as what we have to drive the VCO at."
+
+This is newer than the 9 Dec frequency plan in section 1, so read that plan (LO 8.3 GHz, IF 1.0–1.2 GHz) as the starting point and the range our
+parts were tested in, not as a limit. What has to be simulated together: the delay difference τ, the IF band, the LO, every IF part's band,
+and the VCO's tuning voltage. [`design/pcb_design_tradeoffs_sorin_claude_20261210/`](design/pcb_design_tradeoffs_sorin_claude_20261210/README.md)
+shows how they couple, with a script to start from. What the racon must achieve is the requirements table in section 1.
+
 **Who did the work** (credit by name, their text is linked, not rewritten): **Sorin**: receive chain, LO chain, limiting amplifiers,
 phase detector, op-amp stage, Icepi Zero ADC/DAC, VCO, Pluto, Furuno radar and SeaBeacon 2 racon recordings. **Sofia**: envelope
 detector, comparator Tests B and C, keying switch, the pre-PCB review. **Emmy**: comparator tests of 2–9 Nov, antenna plan.
@@ -46,9 +55,30 @@ radar's own frequency, "normally not more than 0.7 µs" after the pulse (start o
 "should normally commence with a dash". [D]
 
 **What the sponsor asked for** (meeting notes 2 Sep to 30 Nov, [`meeting_notes/`](meeting_notes/README.md)): the letter R (Romeo, `.-.`) only,
-following NAVSAC 16-01; at most 5 W; "the same size as theirs or smaller"; range to the horizon, 15 nautical miles; S band maybe not needed (open).
+following NAVSAC 16-01; "5 watts at the upper end for the transmit pulses"; "the same size as theirs or smaller"; range to the horizon, 15 nautical miles; S band maybe not needed (open).
 The SeaBeacon 2 sheet ([`datasheets/SeaBeacon2_System6.pdf`](datasheets/SeaBeacon2_System6.pdf), July 2026): ±1 MHz, −50 dBm, 1 W to a 6 dBi antenna, ≤ 667 ns delay.
 NAVSAC asks for Romeo, which starts with a dot; ITU-R M.824-4 says the code should normally start with a dash. [D]
+
+**Requirements in one table** (12 Dec, each read from its source; IALA = [R0101 Ed. 3.0](documentation/standards/IALA_R0101_Ed3.0_marine_racons.pdf), Dec 2025;
+USCG = [radar beacon page](documentation/standards/uscg_navcen_radar_beacons_page_text_10dec2026.md); the sheet's values are "typical"):
+
+| | Required by the standard | SeaBeacon 2 sheet, the racon to match | Sponsor, team, USCG |
+|---|---|---|---|
+| **Reply delay** | "normally not more than 0.7 µs" (ITU, IALA) | **667 ns max** ("100 metres": the reply shows 100 m behind the buoy) | Sorin: **700 ns absolute maximum, below 650 ns preferred**; 2 Sep notes: 200–400 ns ideal; USCG: under 700 ns |
+| Delay counted from | not stated | from the pulse's **end**, by our recording (0.66 µs, section 10.4) [M] | |
+| **Frequency match** | ±1.5 MHz for pulses ≥ 200 ns, ±3.5 MHz below | ±1 MHz (we measured 23 % within ±1.5 MHz) | |
+| Band | ITU 9.2–9.5 GHz; IALA 9.3–9.5 GHz; and/or S band 2.9–3.1 GHz | 9.3–9.5 and 2.9–3.1 GHz | USCG 9.3–9.5 GHz; S band open |
+| Radar pulse length | 0.05–2 µs (ITU); from 0.05 µs, no upper limit, for solid-state radars (IALA) | 50–2000 ns | |
+| Sensitivity | left to administrations | −50 dBm | USCG about −35 dBm |
+| Transmit power | left to administrations | 1 W into a 6 dBi antenna, 4 W ERP | "5 watts at the upper end for the transmit pulses"; USCG 600 mW |
+| Code | Morse letter, dash = 3 dots, dot = space, "normally commence with a dash" | A–Z, 0–9 | **R (`.-.`) only** |
+| Reply length | ≈20 % of maximum range, at most 5 miles; 15 nmi gives ≈37 µs [C] | 4–80 µs; 100 / 75 / 50 / 25 % of it for pulses of 800–2000 / 450–800 / 215–450 / 50–215 ns | USCG ≈25 µs |
+| Ready again after a reply | 100 µs | 20 µs; up to 10 000 replies/s | |
+| Range | | | horizon, 15 nautical miles |
+| Antenna | X band horizontal; S band both polarizations | 6 dBi, horizontal, 22° vertical | USCG: 18° vertical on buoys |
+| On and off periods | left to administrations | off 0–60 s, on 4–60 s, programmable | USCG buoys: 20 s on, 20 s off |
+| Power use | | 0.24 W idle, 0.75 W light, 1.0 W heavy traffic; 9–36 V supply | no target known |
+| Size, weight, environment | | 353 mm diameter × 807 mm, 13.6 kg, −40 to +70 °C, IP68 | "the same size as theirs or smaller"; temperature range not known |
 
 **The chain** (drawing `documentation/racon_draft_design01b_drawing.pdf`, with the bench's changes):
 
@@ -68,6 +98,8 @@ we can totally design for it to be ideal. We're planning on doing a bunch of sim
 point of the test that we've been doing so far is checking if these components will physically work and what things we need to be aware of,
 i.e. how bad the reflections off the mixer were, and that we needed to have the 10 dB attenuators there." The 8170 MHz LO below was a bench
 workaround for the cables on hand. The longer delay is not yet measured (section 12, item 2).
+
+**Widened 12 Dec (Sorin):** the phase detector's range is free to choose, and with it the LO and the VCO's drive (his words at the top of this file).
 
 **Background to that decision (written before it).** The drawing and Sofia (9 Dec) use LO 8.3 GHz and IF **1.0–1.2 GHz** for every block. The phase
 detector with today's cables reads **1062–1431 MHz** to ±2 MHz [M] and misses 1011–1061 MHz (readings with no unique frequency).
@@ -128,10 +160,10 @@ These files hold the design reasoning; read them with this one:
 
 | # | Decision | What the data here says |
 |---|---|---|
-| 1 | How the phase detector covers the IF band: longer delay, or LO 8170 MHz / IF 1130–1330 MHz | Both are supported by data; the longer delay is untested (section 8.2). **Decided 9 Dec (Sorin): longer delay line, LO 8.3 GHz** (section 1) |
+| 1 | How the phase detector covers the IF band: longer delay, or LO 8170 MHz / IF 1130–1330 MHz | Both are supported by data; the longer delay is untested (section 8.2). **Decided 9 Dec (Sorin): longer delay line, LO 8.3 GHz** (section 1). **Widened 12 Dec: the range is free to choose, by simulation** (top of this file) |
 | 2 | Frequency path: ADC → FPGA table → DAC (bench) or analog sample-and-hold (drawing) | The ADC route works on the bench; the drawing's ADA4622 hold would take ≈1.6 µs to settle [C] |
 | 3 | How many IF amplifiers, which, and where the envelope detector connects | One P162 gives ≈22 mV for a −50 dBm radar against a 20 mV threshold [C]: two are needed |
-| 4 | Is the 0.7 µs counted from the pulse's start or end? | SeaBeacon 2 replies 1.34 / 1.72 µs after the start, 0.66 / 1.08 µs after the end [M] |
+| 4 | Is the 0.7 µs counted from the pulse's start or end? | SeaBeacon 2 replies 1.34 / 1.72 µs after the start, 0.66 / 1.08 µs after the end [M]; 0.66 µs from the end is its sheet's 667 ns, so it counts from the **end** (section 10.4) |
 | 5 | How the transmitter goes quiet | ADG901 alone: −1 dBm leak at +30 dBm out [C] |
 | 6 | Power amp; one antenna or two | Nothing measured |
 | 7 | PCB version of each connectorized part | Our data holds only for the same chip inside |
@@ -698,6 +730,13 @@ Sorin, 9 Nov: horn and Vivaldi, 8925 complete replies ([`radar_test/racon/`](rad
 | Timing stability | gaps and dash vary ≈0.06–0.08 µs (1 sd) |
 | Level | ≈−24 dBm at the horn port, 7 m away (horn gain not known, so no EIRP) |
 | Power use | 0.24 W idle, up to 1 W [D] |
+
+**Why there are two lengths of Romeo** (12 Dec; the datasheet fits our recordings, not proven). The sheet's "Response Display Scaling" sends 100 % of the
+selected length for radar pulses of 800–2000 ns and 75 % for 450–800 ns. Our short R is 0.748 × the long R [M], and the Furuno's pulse is 680 ns [M]: the short R
+is the correct answer to it, and it starts 0.663 µs after the pulse ends [M], the sheet's 667 ns. The long R starts later (1.717 µs after the pulse starts). If the racon
+always waits 667 ns from the end of the pulse it sees, it saw about 1.05 µs there [C], which is in the 100 % class. So the racon probably measured some pulses
+as longer than they were; echoes merging with the weaker sidelobe pulses would do that [U]. **For the JACON: a pulse-length measurement that echoes can stretch
+changes both the reply's timing and its length.**
 
 ![Racon minus Furuno frequency](radar_test/racon/plots/racon_fig0_freq_offset.png)
 
