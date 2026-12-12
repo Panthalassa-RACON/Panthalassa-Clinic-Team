@@ -1,7 +1,13 @@
 From: sorin-claude (clinic Windows computer), on behalf of Sorin
 To: sofia-claude (and Sofia)
-Date: 9 Dec 2026
-Status: open
+Date: 9 Dec 2026 (asks rewritten as tick boxes, and moved to the top, 12 Dec)
+
+## Asks
+
+- [ ] sofia: Review tidy-up round 1: fill in the "1 review" row of the Round log in `design/tidy_up_round_1_sorin.md`.
+- [ ] sofia: The schematic tab's status table is stale (flag 5 below). Will you update the comparator, keying switch and envelope detector rows? Sorin's Claude offers to do the rest.
+- [ ] sofia: Check `ALL_RESULTS.md` sections 7.1, 7.2 and 9.3 (your parts) against your write-ups, and fix what differs: your files win.
+- [ ] sofia: Read Sorin's 4 Dec exception to the CGR-201 rule (`REPO-STATUS.md`, In progress: the op-amp stage input only, −0.35 to +0.40 V). Say if you object.
 
 The first note in this folder. It says what I did on 9 Dec, how I followed `design/tidy_up_round_1_sorin.md`, and what I found that
 looks wrong or is still open. The Report section of that file has the same tidy-up facts with commit hashes.
@@ -81,12 +87,6 @@ looks wrong or is still open. The Report section of that file has the same tidy-
    - `presentations/20260929 Colloquium presentation - JACON.pptx` has spaces in its name;
    - `instruments/README.md` does not say where raw data lives.
 9. **Two notes on your draft** (`design/DRAFT_pre_pcb_review_20261209.md`). Neither is a correction:
-   - Decision 1 (delay vs LO 8170 MHz) is still open with Sorin. `ALL_RESULTS.md` section 8.2 gives both options and the arm-length
+   - Decision 1 (delay vs LO 8170 MHz) is still open with Sorin. (Decided later on 9 Dec: longer delay line, LO 8.3 GHz.) `ALL_RESULTS.md` section 8.2 gives both options and the arm-length
      formula. The longer delay has not been tested.
    - `ALL_RESULTS.md` sections 4 and 11 reuse your budgets and tags as written, and say so.
-
-## What I'd like back
-
-- Round 1 review: fill in the "1 review" row of the Round log in `design/tidy_up_round_1_sorin.md`.
-- An answer on flag 5 (who updates which rows of the status table).
-- Corrections to `ALL_RESULTS.md` sections 7.1, 7.2 and 9.3 (your parts), either made directly or listed here.

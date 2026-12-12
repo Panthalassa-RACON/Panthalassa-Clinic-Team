@@ -49,16 +49,13 @@ done: who, what, date.
   checked before every send). `instruments/cgr_guard.py` and its 0.10–3.00 V limits are unchanged for everyone else.
 - Emmy (with Claude), new folder `antenna/`, 8 Dec 2026: test procedure for the unmarked horn and the R120 Vivaldi
   on the HP 8720ES (gain, match, pattern, isolation). Not run yet. `radar_test/racon/` gains not touched.
-- Sorin's Claude (clinic Windows computer), 9 Dec 2026: new top-level `ALL_RESULTS.md` (every part's tests and results, for the PCB
-  design) and a new `claude_communication/` folder with a pointer in `CLAUDE.md` (Sorin asked, 9 Dec). Tidy-up round 1 is done; report in
-  `design/tidy_up_round_1_sorin.md`.
 
 ## Open items
 
 | # | Item | Status, who |
 |---|---|---|
 | S1 | `make_plots.py` and four plot scripts still write to the old `phase_detector_calibration/site/` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6): none of the five writes there now; `make_plots.py` only redraws (its copy, old build and `--push` are gone). Still writing there: `pluto_characterization/analyze_*.py` and `lo_buffer_test/plot_lo_buffer.py` (task 8 said README only in those folders). The 373 MB folder itself is still on the clinic computer: delete it when Sorin agrees |
-| S2 | Clinic computer: 13 changed tracked files and about 30 untracked files not committed; loose files at its root (`backup/`, `backup_to_usb.ps1`, `FILE_LOCATIONS.html`, `racon_raw_md5*`) | 🔜 Sorin, before the history rewrite (D3) |
+| S2 | Clinic computer: 13 changed tracked files and about 30 untracked files not committed; loose files at its root (`backup/`, `backup_to_usb.ps1`, `FILE_LOCATIONS.html`, `racon_raw_md5*`) | ✅ 9 Dec (Sorin's Claude; `3bde215`, `e7ed883`, `028978f`): all committed. Checked 12 Dec: no changed tracked file is left. Still untracked on purpose: run flags (`*_DONE`, `STOP_PD_RUN`), a log, `arm_probe_*/` (raw), and the old `site/` folder (S1) |
 | S3 | 12 tracked files named `GOOD_`, `BAD_`, `COMPARISON_` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6, 7fd42e6): renamed by what they hold; bad data says what is wrong (`..._AMPS-OFF_do-not-use.csv`, `furuno_detector_1nov_PLL-OFF_do-not-use/`) |
 | S5 | Same file twice: `radar_test/raw_20261025_164428.npz` = `limiter_in_13ft_raw_20261025_164428.npz`; `noise/noise_summary.png` = `noise_cleanDC/noise_summary.png` (shown twice on the page); `radar_spectra_swept.png` = `spectra.png`; `phase_detector_calibration.csv` = `phase_detector_calibration_run1_0p05V_steps.csv` | ✅ 9 Dec (Sorin's Claude, tidy-up round 1, task 6): the first of each pair kept, the second removed, every user pointed at the first; `plot_data_gaps.py` saves the noise figure once |
 | S6 | Wrong photos: `documentation/photos/ZX60-P103LNplus.jpeg` = `ZX60-P162LNplus.jpeg`; `ZX05-14LH-Splus.jpeg` = `ZX05-30W-Splus.jpeg` (one of each pair shows the wrong part) | 🔜 retake or find the right photos |

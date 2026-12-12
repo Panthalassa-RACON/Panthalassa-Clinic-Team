@@ -83,7 +83,7 @@ Several people take data on different computers, many with their own Claude. Bef
 | `site/` | Source code of the website: how it is laid out, images, building it, and review notes are in its `README.md`. |
 | `docs/` | Built website for GitHub Pages, written by the site Action. Do not edit or commit by hand (except `docs/human_notes.html`). |
 | `review/` | Review notes copied from the GitHub issues. Generated; do not edit by hand. |
-| `tools/` | `build_review.py` builds `review/` from the issues; `check_tidy.py` lists folders that still need a README or fixes (reads only); `make_all_results_plot_index.py` regenerates the plot index at the end of `ALL_RESULTS.md`. |
+| `tools/` | `build_review.py` builds `review/` from the issues; `check_tidy.py` lists folders that still need a README or fixes (reads only); `inbox.py` lists every open ask per person (reads only); `make_all_results_plot_index.py` regenerates the plot index at the end of `ALL_RESULTS.md`. |
 | `presentations/` | Colloquium presentation (29 Sep 2026). |
 | `animations/` | Racon Morse animation. |
 | `CLAUDE.md`, `AGENTS.md`, `REPO-STATUS.md` | Rules for everyone working here, and the shared status list (see "Working in this repository"). |
