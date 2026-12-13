@@ -139,7 +139,7 @@ tests cover 1.0–1.2 GHz; most also work at 1130–1330 MHz (section 8.2, "Choo
 | IF amp | ZX60-P103LN+ / P162LN+ / 2534MA-S+ candidates | none in this position | Not tested here | Not chosen; two in a row likely needed (section 11) | [6.6](#66-if-amplifier-not-chosen) |
 | IF / delay splitter | ZFRSC-42-S+ | Sorin 6 Oct | 6.70 / 6.72 dB at 1.039 GHz (datasheet 6.0 typ, 6.5 max) [M] | Only 5.94 dB between outputs [D]: mixer reflections cross arms | [6.7](#67-splitters-zfrsc-42-s) |
 | Envelope detector | ADL5511 on ADL5511-EVALZ | Sofia 26 Oct, 1 Nov | 1.47–1.51 V/V, floor −30 dBm, flat ±0.1 dB over 1.0–1.2 GHz, 10/100 µs pulses within 1–3 % [M] | Pad its input; threshold from the idle level; chosen part | [7.1](#71-envelope-detector-adl5511-sofia) |
-| Comparator | ADCMP604 on EVAL board | Emmy 2–9 Nov; Sofia 18–24 Nov, 30 Nov | Trip −2 mV, 9 mV band, clean only with coax inputs; oscillated 27–94 MHz with probes/leads [M] | Layout rules; hysteresis and chip (604/605/600) not chosen; LVDS into the FPGA untested | [7.2](#72-comparator-adcmp604-emmy-and-sofia) |
+| Comparator | ADCMP604 on EVAL board | Emmy 2–9 Nov; Sofia 18–24 Nov, 30 Nov | Trip about 0 ± 4 mV, 9 mV band, clean only with coax inputs; oscillated 27–94 MHz with probes/leads [M] | Layout rules; hysteresis and chip (604/605/600) not chosen; LVDS into the FPGA untested | [7.2](#72-comparator-adcmp604-emmy-and-sofia) |
 | Limiting amps | 2 × ZX60-P103LN+ + 4 × ZX60-P162LN+ | Sorin 1–20 Nov, 5–6 Dec | Rail at +20 to +22 dBm; reading level-independent down to −61 dBm Pluto [M] | ≈120 dB at one frequency on one board: oscillation risk [U]; PCB parts not chosen | [8.1](#81-limiting-amplifiers) |
 | Phase detector | ZX05-30W-S+ + ZFRSC-42-S+ + cables | Sorin 16 Sep–20 Nov | ±2 MHz (total width ≤4 MHz) over 1062–1431 MHz for −36 to −54 dBm, 24.7 cm arm difference, 10 dB pads [M] | Pads at the mixer ports are needed; delay 1.013 ns now, ≈1.11 ns for 1.0–1.2 GHz | [8.2](#82-phase-detector-zx05-30w-s-with-the-delay-line) |
 | Op-amp stage | OPA2356, breadboard | Sorin 3–4 Dec | Gain 19.06, offset −0.657 V, linear −97 to +167 mV [M] | Resistors must change with the delay line or IF choice | [8.3](#83-op-amp-stage-opa2356) |
@@ -468,7 +468,7 @@ Full write-ups: [`envelope_detector/PCB-NOTES.md`](envelope_detector/PCB-NOTES.m
 
 Pluto artefacts, not the detector: a 400 kHz ripple (13.7 mV at 0 dBm; tone beating with a Pluto spur, likely, not shown) and 0.65 µs edges.
 **For the PCB:** pad the input (strongest signal ≈+14 dBm against +17 rated, +19 abs max) [C]; threshold derived from EREF; never load VENV
-with 50 Ω (≥500 Ω, ≤10 pF); keep the R19/C8 footprint for a VENV filter; 5 V, on after the comparator. **Not tested:** 50 ns–2 µs pulses,
+with 50 Ω (≥500 Ω, ≤10 pF; on the bench it drove coax into the instruments, far over 10 pF, possibly part of the 0.45 µs tail [U]); keep the R19/C8 footprint for a VENV filter; 5 V, on after the comparator. **Not tested:** 50 ns–2 µs pulses,
 its 4 ns rise, above 0 dBm.
 
 ![Envelope detector CW sweep at 1.1 GHz](envelope_detector/data/ed_sweep_1.10GHz_20261026_220822.png)
@@ -485,7 +485,7 @@ Full write-ups: [`comparator/PCB-NOTES.md`](comparator/PCB-NOTES.md) (start here
 |---|---|---|
 | DC levels, trip point, RF-off edges, detector pulses | Emmy, 2–9 Nov, clip leads | Oscillation at 27 MHz near the threshold; IN+ leaked ≈40 µA on 2 Nov |
 | Test B, trip point on the scope | Sofia, 18–24 Nov, probes and grabbers | Oscillation 44–94 MHz in a 40–160 mV zone, latching up to 100 mV away; IN+ bias 3.7 µA (normal) on 23 Nov |
-| Test C, alone | Sofia, 30 Nov, coax inputs, CGR-201 read-out | Trip ≈−2 mV, band 9 mV (−3 to +6 mV), same up and down; no latching in 36 of 36. Trip and band are good to a few mV only (CGR-201) |
+| Test C, alone | Sofia, 30 Nov, coax inputs, CGR-201 read-out | Trip about 0 ± 4 mV (−2 mV by DMM across the inputs at the switching code; +2 to +4 mV where the output is high half the time, staircases re-read 12 Dec), band 9 mV (−3 to +6 mV), same up and down; no latching in 36 of 36. Trip and band are good to a few mV only (CGR-201) |
 | Test C, with the detector, WB-SG1 1.1 GHz ≈0 dBm | Sofia, 30 Nov | 1 kHz pulses clean for any threshold +6 to +258 mV (pulse top +263 mV) at 1.1 GHz; carriers of 0.9–2.0 GHz clean too, at the +20 mV threshold only; output stays high ≈1 µs after RF off at ≥100 kHz |
 | Test C, Pluto source | Sofia, 30 Nov | Stays high 0.25–0.65 µs (median 0.45); 1–3 spikes of 0.1–0.2 µs at each edge; 0.5 µs gaps not seen |
 
@@ -665,9 +665,9 @@ Full write-ups: [`keying_switch/PCB-NOTES.md`](keying_switch/PCB-NOTES.md) (star
 | Loss on, 1.1 GHz | 1.00 dB against the board's through line (datasheet 0.8 typ, 1.25 max) |
 | Isolation off | ≈33 dB at 1.0, 31.8 at 1.1, 30.5 at 1.2 GHz (datasheet MSOP 37 typ, 31 min; LFCSP 40 typ, 34 min). Taken with 50 Ω on J3, so its 0.56 dB over an open J3 is already included. The board guide says J3 should be **grounded** for this chip: not tried |
 | CTRL threshold | 1.20–1.25 V, same up and down, no chatter |
-| Keying from the CGR-201, 10 ms | 220 of 220 sweeps correct |
+| Keying from the CGR-201, 10 ms | 220 of 220 sweeps correct; not tested at racon speed (a dot is about 8.5 µs) |
 
-**For the PCB:** CTRL never above VDD (2.5 V; 1 kΩ/2.2 kΩ divider from 3.3 V gives 2.3 V, untested) and never floating (pull-down); RF limit
+**For the PCB:** CTRL at or below VDD (2.5 V; the datasheet's absolute maximum is VDD + 0.3 V; 1 kΩ/2.2 kΩ divider from 3.3 V gives 2.3 V, untested) and never floating (pull-down); RF limit
 +7 dBm with no DC on the line (series capacitor if needed); every GND pin to the plane; ESD 1 kV; power order VDD → CTRL → RF. **System issue:**
 at +30 dBm out, 31 dB isolation leaves ≈−1 dBm leaking to the antenna all the time, inside our receive band [C]; staying 10 dB under a −50 dBm
 radar needs ≈90 dB of switch + antenna isolation (decision 5). **Not tested:** switching speed (3.6/5.8 ns datasheet), CTRL glitch, driven by
