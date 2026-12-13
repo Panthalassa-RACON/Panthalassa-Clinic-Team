@@ -15,6 +15,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | Carrier frequency | 9402.62 MHz median (9402.41–9402.80 over 705 pulses) on 25 Oct; 9405.21 MHz on 9 Nov | M | `radar_signal_table.csv`; `furuno_raw_iq_one_rotation_9nov_15m/README.md` |
 | Frequency, other units of this model | 9410 ± 30 MHz, so 9380–9440 MHz for this model only; a racon must cover the whole band, 9.3–9.5 GHz | S | Radar tab, "What the front end must handle" |
 | Pulse-to-pulse frequency change | 74 kHz standard deviation in one beam pass | M | Radar tab (from `radar_pulses.py` captures in `pulses_*/`) |
+| Frequency inside one pulse, and drift over an evening | within ±0.3 MHz of the pulse's mean from 100 to 560 ns, 2 to 4 MHz off at the two ends; 2.8 MHz lower in 65 min | M | section below |
 | Pulse width | 680 ns at half power (630–700 ns); shorter ranges use pulses down to about 0.08 µs: **not measured** | M (long), S (short) | `radar_signal_table.csv`, `pulses_*/pulses.csv` |
 | Rise time, 10–90 % | 40 ns median (20–120 ns), limited by the 20 ns sample: design for 20 ns. Fall 80 ns median | M | Radar tab; `plots/pulse_stats.png` |
 | Occupied bandwidth | 1.30 / 2.20 / 7.8 MHz at −3 / −10 / −20 dB | M | `radar_signal_table.csv`, `plots/fft_pulse.png` |
@@ -29,6 +30,32 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | Second harmonic (18.8 GHz) | under −41.7 dBm at the SM200B on 25 Oct (fundamental −22 dBm); seen at −63 dBm on 9 Nov | M | `spectra_20261025_130335/`; Racon tab |
 | **The racon we copy (SeaBeacon 2, 9 Nov)** | reply starts 1.72 µs after the radar pulse (5–95 %: 1.4–2.4 µs; short replies 1.34 µs); Morse R, dot 8.50 µs, dash 25.65 µs, whole 59.83 µs (a short version ×0.75); about +2 MHz above the radar, spread ±3–5 MHz reply to reply; edges about 30 ns (10–90 %) | M | `racon/` (`racon_stats.py`, `racon/data/*.csv`), Racon tab |
 
+## The radar's frequency inside one pulse and over an evening
+
+Worked out on 13 Dec 2026 by Sorin's Claude, after Sorin recalled that single pulses start several MHz off and then settle. Recorded by Sorin on 9 Nov. Script: `furuno_frequency_inside_pulse.py`.
+
+![Furuno frequency inside one pulse](plots/furuno_frequency_inside_pulse_9nov.png)
+
+**Inside one pulse** [M]: 2671 pulses, each against its own mean over the flat top. Furuno at 12.2 m → horn (aimed at the racon, radar off its axis) → limiter → 20 dB → LNA → 29 dB → SM200B, I/Q at 250 MS/s, 160 MHz wide.
+
+| Time from the rising edge | Frequency minus the pulse's mean, median (5–95 % of all samples) |
+|---|---|
+| 0–40 ns | +2.1 MHz (+0.9 to +2.6) |
+| 40–80 ns | +0.5 MHz (+0.2 to +1.3) |
+| 100–560 ns | 0.0 MHz (−0.2 to +0.3): a slow curve, the same in every pulse |
+| 560–640 ns | +0.3 MHz (+0.2 to +0.7) |
+| 640–700 ns | +2.7 MHz (+0.9 to +4.0), then many MHz low while the power dies |
+
+The same shape is in the 25 Oct capture, which had no limiter and no LNA, and in the one-turn recording of 9 Nov, so it isn't made by our limiter or LNA. The cause is probably the magnetron being switched on and off [U].
+Only the long pulse was recorded. In a 50 to 80 ns pulse the whole pulse could be this start-up part [U].
+
+**From pulse to pulse** [M]: the mean of a pulse varies by 0.02 to 0.15 MHz (1 sd) within a recording.
+
+**Over the evening of 9 Nov** [M], medians of the strongest pulses: 9405.24 MHz at 21:19, 9404.71 at 21:21, 9403.43 at 21:32, 9402.97 at 21:51, 9402.46 at 22:24. That is 2.8 MHz down in 65 minutes, probably from warming up [U].
+
+**How close the SeaBeacon 2 answers** [M]: 12 / 23 / 40 / 72 / 87 % of its 8925 replies (the dash) were within ±1 / ±1.5 / ±2 / ±3.5 / ±5 MHz of the pulse's mean. Its median is 2.1 MHz high, about as much as the first 40 ns of the pulse.
+So it may read the frequency at the start of the pulse. That is a guess, not checked, and it wouldn't explain the wide spread.
+
 ## What is here
 
 | Path | What it is |
@@ -41,6 +68,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | `sm200b_monitor.py` → `monitor_20261025_*.csv`, `monitor_live.txt` | Peak power against time while the radar ran |
 | `sm200b_scan.py` → `scans/` | Baseline and look scans, wide and X band (25 Oct) |
 | `plot_stats.py`, `plot_pulse_wiggles.py` (`pulse_wiggles_raw.csv`), `plot_load_vs_antenna.py`, `plot_spike_exports.py` → `plots/` | Pulse statistics, the pulse top's ripple, load against antenna readings, Spike exports |
+| `furuno_frequency_inside_pulse.py` → `furuno_frequency_inside_pulse_9nov.csv`, `plots/furuno_frequency_inside_pulse_9nov.png` | Frequency and power inside the radar's pulse (9 Nov, 250 MS/s), drift over the evening, and how close the SeaBeacon 2 answered. The raw snippets are git-ignored; without them the script redraws the plot from the CSV (13 Dec 2026) |
 | `furuno_characterization/` | Sorin's Spike exports of the radar at 11 m through 14 dB of 8 GHz pads, max hold at 100 kHz and 3 MHz RBW (moved here from `data/` on 9 Dec 2026); plotted by `plot_spike_exports.py` → `plots/furuno_spike_maxhold_9370-9430MHz_rbw100kHz_vs_3MHz_11m_14dB_pads.png` |
 | `spike_screens/` | Screens of the SM200B (Spike), SDS1104X-E and SSA3021X, 31 Oct–1 Nov, named by test number |
 | `vna/` | VNA measurements (instrument and dates other than the limiter's 31 Oct not recorded here): limiter S-parameters (`limiter_S_params.csv`), ZX05-30W-S+ mixer port pairs (`mixer_ZX05-30W_*.csv`), pads (`pad_measurements.csv`), Vivaldi S11 (`vivaldi_S11*.csv`); `ssa3021x_IF_direct_31oct.csv` (test 39) |

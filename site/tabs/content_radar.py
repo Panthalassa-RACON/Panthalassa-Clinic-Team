@@ -242,7 +242,8 @@ RADAR = "".join([
     item("rad-design", "What the front end must handle", table(["Quantity", "Measured", "Design for", "Notes"], [
         ["Carrier frequency", "9402.62 MHz median (9402.41 to 9402.80, 5th to 95th percentile of 705 pulses)", "9380 to 9440 MHz", "Furuno specifies 9410 &plusmn;30 MHz. Another unit of the same model can sit anywhere in that band."],
         ["Pulse-to-pulse frequency change", "74 kHz standard deviation within one beam pass", "&lt; 0.5 MHz", ""],
-        ["Frequency change inside one pulse", "about &minus;0.15 MHz/&micro;s (about 0.1 MHz over the pulse)", "negligible", "No second tone, no oscillation inside the pulse."],
+        ["Frequency change inside one pulse", "within &plusmn;0.3 MHz of the pulse&rsquo;s mean from 100 to 560 ns; about 2 MHz high in the first 40 ns, up to 4 MHz high in the last 60 ns", "read the steady part, not the edges", "2671 pulses at 250 MS/s, 9 Nov (worked out 13 Dec). Replaces the earlier &minus;0.15 MHz/&micro;s, which looked only at the flat top."],
+        ["Frequency drift over an evening", "9405.24 to 9402.46 MHz, 21:19 to 22:24 on 9 Nov", "read every pulse again", "0.5 MHz of it in the first 2 minutes. Probably warming up (guess, not measured)."],
         ["Pulse width, long pulse", "680 ns median (630 to 700 ns) at half power", "0.08 to 0.8 &micro;s", "Only the long pulse (24 nm range) was measured. Shorter ranges use shorter pulses, down to about 0.08 &micro;s; not measured."],
         ["Rise time, 10 to 90 % amplitude", "40 ns median (20 to 120 ns)", "design for 20 ns", "Measured to one 20 ns sample; the true edge may be faster."],
         ["Fall time, 90 to 10 % amplitude", "80 ns median (60 to 170 ns)", "", ""],
@@ -264,6 +265,7 @@ RADAR = "".join([
             "Average power at any distance is 34 dB below the peak in the table.",
             "The limiter must take the closest-approach peak (+28 dBm at 10 m) and keep the LNA input under its +15 dBm limit; the limiter's spike leakage on a 20 ns edge is what to check."])),
     item("rad-plots-pulse", "One pulse: shape, I and Q, frequency inside the pulse",
+         fig("radar_test/plots/furuno_frequency_inside_pulse_9nov.png", "Power and frequency inside the Furuno&rsquo;s long pulse: median and 5&ndash;95 % of 2671 pulses, 9 Nov, 250 MS/s"),
          fig("radar_one_pulse.png", "The strongest pulse: power, amplitude, I and Q, and instantaneous frequency"),
          ul(["Top left: power, one sample every 20 ns. Half-power width 660 ns.", "Top right: amplitude. Rise and fall 80 ns between 10 % and 90 % here.",
              "Bottom left: I and Q after removing the carrier. Both are smooth through the pulse: the carrier is clean; the slow change in Q is a small frequency offset and drift.",

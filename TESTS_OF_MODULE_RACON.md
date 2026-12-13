@@ -23,7 +23,7 @@ drive the VCO at."
 | | Must meet | Source |
 |---|---|---|
 | Reply delay | **700 ns at most, under 650 ns preferred.** The SeaBeacon 2 (the racon to match) counts it from the **end** of the radar pulse: 667 ns on its sheet, 663 ns on our recording | Sorin; [D]; [M] |
-| Frequency match | **±1.5 MHz** for radar pulses ≥ 200 ns, ±3.5 MHz for shorter ones (SeaBeacon 2 sheet: ±1 MHz) | ITU-R M.824-4 |
+| Frequency match | **±1.5 MHz** for radar pulses ≥ 200 ns, ±3.5 MHz for shorter ones, and as close as possible (Sorin, 13 Dec). SeaBeacon 2: ±1 MHz on its sheet; in our recording 23 % of replies within ±1.5 MHz and 72 % within ±3.5 MHz [M], the least to match. The Furuno itself holds ±0.3 MHz in the middle of a pulse and swings 2 to 4 MHz at its two ends [M] ([plot](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/radar_test/README.md#the-radars-frequency-inside-one-pulse-and-over-an-evening)) | ITU-R M.824-4; [D]; [M] |
 | Radar band | 9.3–9.5 GHz (ITU allows 9.2–9.5). S band 2.9–3.1 GHz: the sponsor has not said whether it is needed | IALA R0101, USCG |
 | Radar pulse | 50 ns to 2 µs | ITU-R M.824-4 |
 | Weakest radar | −50 dBm | SeaBeacon 2 sheet |

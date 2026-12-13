@@ -11,7 +11,7 @@ It shows what a working racon does: when it answers, how long, on what frequency
 |---|---|
 | Complete replies decoded | 8925, all Morse R (`.-.`) |
 | Long reply | dot 8.51 µs, gap 8.57 µs, dash 25.65 µs, whole 59.83 µs. A short version is 0.75 times as long |
-| Frequency against the radar | +2.09 MHz median, 5–95 % −2.6 to +7.1 MHz |
+| Frequency against the radar | +2.09 MHz median, 5–95 % −2.6 to +7.1 MHz. Within ±1 / ±1.5 / ±2 / ±3.5 / ±5 MHz: 12 / 23 / 40 / 72 / 87 % of the replies. The radar's own frequency, for comparison: [`../README.md`](../README.md#the-radars-frequency-inside-one-pulse-and-over-an-evening) |
 | Rise and fall | about 30 ns (10–90 %) |
 | On and off | in `214452` it answered for about 18 s and was silent for about 20 s; from about 110 s into that recording, and in all of `215716`, about 10 s on and 10 s off. Why it changed is not recorded |
 

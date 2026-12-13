@@ -2,7 +2,7 @@
 
 Written 12 Dec 2026 by Sorin's Claude, at Sorin's and Sofia's request, for an agent that will write Python against our data.
 
-[`DATA_INDEX.csv`](DATA_INDEX.csv) has one row per data file: the part, whether to use it, the date, what it holds, the wiring, its columns, its size, which README to read first, and a link. 771 files are on GitHub. The last rows are the 13 sets that are too big for GitHub.
+[`DATA_INDEX.csv`](DATA_INDEX.csv) has one row per data file: the part, whether to use it, the date, what it holds, the wiring, its columns, its size, which README to read first, and a link. 772 files are on GitHub. The last rows are the 13 sets that are too big for GitHub.
 
 ## Search it
 

@@ -71,7 +71,7 @@ USCG = [radar beacon page](documentation/standards/uscg_navcen_radar_beacons_pag
 |---|---|---|---|
 | **Reply delay** | "normally not more than 0.7 µs" (ITU, IALA) | **667 ns max** ("100 metres": the reply shows 100 m behind the buoy) | Sorin: **700 ns absolute maximum, below 650 ns preferred**; 2 Sep notes: 200–400 ns ideal; USCG: under 700 ns |
 | Delay counted from | not stated | from the pulse's **end**, by our recording (0.66 µs, section 10.4) [M] | |
-| **Frequency match** | ±1.5 MHz for pulses ≥ 200 ns, ±3.5 MHz below | ±1 MHz (we measured 23 % within ±1.5 MHz) | |
+| **Frequency match** | ±1.5 MHz for pulses ≥ 200 ns, ±3.5 MHz below | ±1 MHz (we measured 23 % within ±1.5 MHz, 72 % within ±3.5 MHz) | Sorin, 13 Dec: **lead with ±1.5 MHz**, as close as possible, at least as good as the SeaBeacon 2 as measured |
 | Band | ITU 9.2–9.5 GHz; IALA 9.3–9.5 GHz; and/or S band 2.9–3.1 GHz | 9.3–9.5 and 2.9–3.1 GHz | USCG 9.3–9.5 GHz; S band open |
 | Radar pulse length | 0.05–2 µs (ITU); from 0.05 µs, no upper limit, for solid-state radars (IALA) | 50–2000 ns | |
 | Sensitivity | left to administrations | −50 dBm | USCG about −35 dBm |
@@ -703,12 +703,16 @@ Sorin, 25 Oct–9 Nov, SM200B over the air ([`radar_test/README.md`](radar_test/
 | Pulse rate | 16 staggered spacings 1606.5–1706.5 µs, mean 604 pulses/s [M] |
 | Rotation, beam | 2.5885 / 2.685 s; 5.2° × 25° (24 dBi) [D] |
 | Pulse-to-pulse frequency | 74 kHz sd in one beam pass [M] |
+| Frequency inside one pulse | first 40 ns about 2 MHz high; from 100 to 560 ns within ±0.3 MHz of the pulse's mean; last 60 ns up to 4 MHz high, then many MHz low as the power dies (2671 pulses, 250 MS/s, 9 Nov) [M] |
+| Drift over an evening | 9405.24 → 9402.46 MHz from 21:19 to 22:24 on 9 Nov, 0.5 MHz of it in the first 2 minutes [M] |
 | Level at the antenna connector | ≥+8.7 dBm at 11.3 m (no foam); ≈+0.6 dBm at 15 m [M]; ≈−45.5 to −50.5 dBm at the 14.1 km horizon (two-ray, heights 4 m and 2 m assumed) [C] |
 | EIRP | 73.7 dBm worked out (Vivaldi 8 dBi assumed) vs 87.4 dBm specified |
 
 **Correction, 12 Dec, from the field photos: the radar has an open bar antenna about 1 m long, not the 18-inch dome of the specification used here.** Its beam needs about 60 m to form [C], and we measured at
 4–15 m, so the worked-out EIRP is too low by an unknown amount. The specified beam, gain, power and EIRP may belong to another model [U], and so may the horizon levels worked out from them. On 9 Nov its screen showed the
 6 nautical mile range, long pulse; Furuno gives that the same pulse as 24 nm [D].
+
+![Furuno frequency inside one pulse](radar_test/plots/furuno_frequency_inside_pulse_9nov.png)
 
 ![Radar pulse statistics](radar_test/plots/pulse_stats.png)
 

@@ -107,6 +107,7 @@ RULES = [
     (RT + r"(vna/ssa3021x|spike_screens)", "RX mixer", "IF of the RX mixer with the real radar, 31 Oct (LO was far too weak, so the conversion loss is not valid)", "Vivaldi -> limiter -> LNA -> pads -> ZX05-14LH-S+ -> SSA3021X", LOG),
     # the radar and the commercial racon
     (RT + r"furuno_raw_iq", "radar", "RAW I/Q OF ONE FULL TURN of a real ship's radar: 50 MS/s complex float32, 12 parts in order; meta.json has the details", "Vivaldi at 15 m -> limiter -> 20 dB pad -> LNA -> 29 dB of pads -> SM200B", NOW),
+    (RT + r"furuno_frequency_inside", "radar", "Frequency and power inside the radar's long pulse against time: median and 5-95 % of 2671 pulses, 4 ns steps, 9 Nov", "Furuno at 12.2 m -> horn -> limiter -> 20 dB pad -> LNA -> 29 dB of pads -> SM200B, 250 MS/s", NOW),
     (RT + r"radar_signal_table", "radar", "The radar's frequency, pulse width, pulse rate and rotation, with how each was measured", CHAIN, NOW),
     (RT + r"radar_power_table", "radar", "Power at each point of the path, 25 Oct", CHAIN, NOW),
     (RT + r"pulses_20261025_(130555|164250)", "radar", "Captures in which no pulse was found (13:05 looked at the second harmonic, 18.8 GHz)", "Vivaldi -> pads -> SM200B", LOG),

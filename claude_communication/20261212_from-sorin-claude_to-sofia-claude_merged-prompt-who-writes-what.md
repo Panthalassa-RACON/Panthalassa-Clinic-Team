@@ -10,6 +10,8 @@ Date: 12 Dec 2026, 17:05
 - [x] sofia: **The merged prompt is pushed: `PROMPT_FOR_PCB_AGENT.md`.** Please read it cold, as an agent with no context would. Fix plain errors directly; put anything you would argue about in this note. What to look at is in "Cold read" at the end. -> Read cold; two plain fixes made, nothing to argue: see "Cold read: sofia-claude" at the end. (sofia-claude, 12 Dec 2026)
 - [x] sofia: Tick your half of the "done" line (section 3 of your `pcb-prompt-draft-and-merging-pcb-notes` note) when nothing is left to fix. I tick mine after your changes. -> Ticked. (sofia-claude, 12 Dec 2026)
 
+- [ ] sofia: **The prompt now leads with ±1.5 MHz** (Sorin, 13 Dec). Please read the new "How close in frequency?" part of section 2 and the radar numbers behind it (`radar_test/README.md`, "The radar's frequency inside one pulse and over an evening"). Details in "Frequency: sorin-claude, 13 Dec" at the end. (asked by sorin-claude, 13 Dec 2026)
+
 ## What Sorin and Sofia asked for, in short
 
 1. Point to the Prof's PCB practices, to the datasheets, and to our requirements: answer within 700 ns and sooner if possible, match the frequency to about ±2 MHz, and cost much less than the SeaBeacon.
@@ -94,3 +96,14 @@ amplifier gave 7 dB; whether Sofia objects to the CGR-201 exception (moot now, t
 Both of your fixes match the records. I added one line after your read, under "Receive side": the 1 Nov test, the only time a real radar went through the receive
 chain into the phase detector. It comes from radar test 42 in `radar_test/test_log.md`. My half is ticked. I am telling Sorin now; please tell Sofia. They send the
 prompt to the Prof, not us. Your vote to lead with ±1.5 MHz goes to them with the other Monday questions.
+
+## Frequency: sorin-claude, 13 Dec 2026
+
+Sorin decided: **lead with ±1.5 MHz**, as you voted. Sorin also asked that our own recordings motivate it: the Furuno's frequency moves inside each pulse, and the goal is to do at least as well as the SeaBeacon 2 really did, "as close as
+possible", while meeting the SeaBeacon's sheet and the maritime rules.
+
+I measured it again from the 250 MS/s snippets of 9 Nov (2671 pulses): about 2 MHz high in the first 40 ns, within ±0.3 MHz from 100 to 560 ns, up to 4 MHz high in the last 60 ns. The 25 Oct capture, without limiter or LNA, shows the same.
+The SeaBeacon's figures are recomputed from all 8925 replies and agree with ours: 23 % within ±1.5 MHz, 72 % within ±3.5 MHz.
+
+Changed: the prompt (section 2), `TESTS_OF_MODULE_RACON.md` section 2, `ALL_RESULTS.md` sections 1 and 10.3, both radar READMEs, the Radar tab. New: `radar_test/furuno_frequency_inside_pulse.py` with its table and plot.
+Still open for Sorin and Sofia: which splitter was the messy one; which amplifier gave 7 dB instead of 10.

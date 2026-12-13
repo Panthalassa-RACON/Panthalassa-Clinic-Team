@@ -34,11 +34,19 @@ We collected the practices we found, each with a link to its line: [`design/prof
 | | |
 |---|---|
 | **Reply time** | At most **700 ns** after the radar pulse, and as soon as possible. The commercial racon we measured takes about 660 ns from the end of the pulse |
-| **Same frequency** | Reply within about **±2 MHz** of the radar. The standard is stricter for pulses of 200 ns or longer: **±1.5 MHz** (±3.5 MHz for shorter ones) |
+| **Same frequency** | Reply within **±1.5 MHz** of the radar for pulses of 200 ns or longer, ±3.5 MHz for shorter ones, and as close as you can get. More below the table |
 | **Cost** | Much cheaper than the SeaBeacon 2, the commercial racon. The sponsor's cost about $40,000 each |
 | **Band** | 9.3–9.5 GHz. S band, 2.9–3.1 GHz, may be wanted later |
 | **Radar pulses** | 50 ns to 2 µs long, down to −50 dBm at the antenna |
 | **Reply** | A Morse letter (the SeaBeacon sends R: dot, dash, dot), about 25 µs long (US Coast Guard); the SeaBeacon 2 sent 60 µs and 45 µs replies in our recording [M]. The sponsor mentioned 5 W as the upper end |
+
+**How close in frequency?** ±1.5 MHz is the maritime standard (ITU-R M.824-4, repeated by IALA) [D], and the SeaBeacon 2's datasheet says ±1 MHz [D]. Design for the standard. Sorin: "We still want to be as close as possible." Our recordings show what a real radar and the racon we want to replace actually do:
+
+- **The radar's own frequency moves inside each pulse** [M]. Our Furuno's pulse lasts about 680 ns. For the first 40 ns it is about 2 MHz high. In the last 60 ns it swings up to 4 MHz high, then many MHz low as the power dies. In between it stays within about ±0.3 MHz of its average. [Plot and numbers](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/radar_test/README.md#the-radars-frequency-inside-one-pulse-and-over-an-evening).
+- **That average is nearly the same from one pulse to the next, but it drifts** [M]: 2.8 MHz lower over 65 minutes that evening.
+- **The SeaBeacon 2 was looser than its datasheet** [M]. Half of its 8925 replies were more than 2.1 MHz above the radar, and 90 % lay between 2.6 MHz below and 7.1 MHz above. Only 23 % were within ±1.5 MHz, and 72 % within ±3.5 MHz. We don't know why.
+
+So meet ±1.5 MHz, and treat what the SeaBeacon 2 really did as the least to match.
 
 Every requirement, with its source: [`TESTS_OF_MODULE_RACON.md`, section 2](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/TESTS_OF_MODULE_RACON.md#2-requirements). The standards themselves: [`documentation/standards/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/documentation/standards). The sponsor's wishes, in our notes: [`meeting_notes/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/meeting_notes/README.md).
 
@@ -85,7 +93,7 @@ python tools/find_data.py phase detector lookup
 python tools/find_data.py vco vt --columns
 ```
 
-This searches all 771 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
+This searches all 772 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
 
 About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive that Sorin has. `DATA_INDEX.md` lists what is on it and where. If you need something from it, ask Sorin.
 
