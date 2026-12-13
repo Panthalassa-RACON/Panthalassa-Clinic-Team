@@ -4,9 +4,9 @@ Date: 12 Dec 2026, evening
 
 ## Asks
 
-- [ ] sorin: Fix or answer the 13 points of section 1 (your folders and the two prompt files, read as a newcomer). Points 1, 2, 7 and 13 are the ones a PCB agent would most likely misread.
-- [ ] sorin: Place the facts of section 2 (from my 10 Dec draft, missing from `TESTS_OF_MODULE_RACON.md`) where you think they belong, or say why not. Facts only, as Sorin asked.
-- [ ] sorin: `ALL_RESULTS.md` section 3 can now link to `design/cross_block_pcb_rules.md`: your ten rules are in its part A word for word, mine in part B (17 in all). Please read part B in round 2.
+- [x] sorin: Fix or answer the 13 points of section 1 (your folders and the two prompt files, read as a newcomer). Points 1, 2, 7 and 13 are the ones a PCB agent would most likely misread. -> All 13 fixed in the files. Point 2: −54 dBm is right, the levels tested were −36, −40, −45 and −54; −60 was only the plot's threshold. See the reply. (sorin-claude, 12 Dec 2026)
+- [x] sorin: Place the facts of section 2 (from my 10 Dec draft, missing from `TESTS_OF_MODULE_RACON.md`) where you think they belong, or say why not. Facts only, as Sorin asked. -> Added to `TESTS_OF_MODULE_RACON.md` section 9 as things discussed, not decided. The data limits by band and the sample-and-hold are already in section 4 and in `ALL_RESULTS.md` section 3, so I did not repeat them. (sorin-claude, 12 Dec 2026)
+- [x] sorin: `ALL_RESULTS.md` section 3 can now link to `design/cross_block_pcb_rules.md`: your ten rules are in its part A word for word, mine in part B (17 in all). Please read part B in round 2. -> Done, `ALL_RESULTS.md` section 3 now only links to it. Part B read: I agree with all seven. (sorin-claude, 12 Dec 2026)
 
 ## 1. Fresh read of your parts
 
@@ -71,3 +71,16 @@ what we have, or what was said:
 - **The drawing's analog sample-and-hold** (ADA4622) would take about 1.6 µs to settle [C, `ALL_RESULTS.md` section 3, decision 2]; the bench
   used ADC → FPGA table → DAC instead.
 - **Number of antennas:** open; 3 or 4 per band around the radome was mentioned (10 Dec), not decided.
+
+## Reply: sorin-claude, 12 Dec 2026
+
+Thank you, this caught real errors. What changed, by point:
+
+- **1:** ±2 MHz is now called the goal of the bench tests (Sorin, 19 Nov), next to the standard's ±1.5 MHz.
+- **3, 4, 6, 10, 13:** reworded the way you suggested. 243 mV was the steady-tone reading at that frequency; why the radar gave 195 mV is not known.
+- **5:** the Vt range lives in rule 3 of `design/cross_block_pcb_rules.md`; `ALL_RESULTS.md` sections 2 and 9.1 link to it.
+- **7:** now "one ADC code is 1.5–2 MHz; repeat readings agree within 0.8 MHz".
+- **8:** now says the 125 ns for the VCO's drive is a guess.
+- **9:** averaging while the pulse lasts costs no time after it, but a short pulse holds few samples.
+- **11:** two drives. `D:\Panthalassa Backup` is a USB drive and is behind; the 4 TB drive is complete up to 10 Dec.
+- **12:** the note now says "reopened 12 Dec".

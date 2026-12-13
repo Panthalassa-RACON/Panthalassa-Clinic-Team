@@ -13,7 +13,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | Quantity | Value | M/W/S | File |
 |---|---|---|---|
 | Carrier frequency | 9402.62 MHz median (9402.41–9402.80 over 705 pulses) on 25 Oct; 9405.21 MHz on 9 Nov | M | `radar_signal_table.csv`; `furuno_raw_iq_one_rotation_9nov_15m/README.md` |
-| Frequency, other units of this model | 9410 ± 30 MHz: design for 9380–9440 MHz | S | Radar tab, "What the front end must handle" |
+| Frequency, other units of this model | 9410 ± 30 MHz, so 9380–9440 MHz for this model only; a racon must cover the whole band, 9.3–9.5 GHz | S | Radar tab, "What the front end must handle" |
 | Pulse-to-pulse frequency change | 74 kHz standard deviation in one beam pass | M | Radar tab (from `radar_pulses.py` captures in `pulses_*/`) |
 | Pulse width | 680 ns at half power (630–700 ns); shorter ranges use pulses down to about 0.08 µs: **not measured** | M (long), S (short) | `radar_signal_table.csv`, `pulses_*/pulses.csv` |
 | Rise time, 10–90 % | 40 ns median (20–120 ns), limited by the 20 ns sample: design for 20 ns. Fall 80 ns median | M | Radar tab; `plots/pulse_stats.png` |

@@ -40,7 +40,7 @@ All of them with sources: [ALL_RESULTS.md, section 1](https://github.com/Panthal
 
 ```
 RX antenna → limiter → pad → LNA → RX mixer → IF amp → splitter ┬→ envelope detector → comparator → FPGA: "a pulse is here"
-                                       ↑ LO 8.3 GHz              └→ limiting amps → splitter → two arms, one longer → phase detector
+                                       ↑ LO 8.3 GHz (bench)      └→ limiting amps → splitter → two arms, one longer → phase detector
 TX antenna ← power amp ← image filter ← TX mixer ← switch ← VCO ← drive ← DAC ← FPGA table ← ADC ← op-amp ←──────────────┘
 ```
 
@@ -59,7 +59,7 @@ The delay difference between the two arms turns frequency into a voltage. The FP
 | Comparator ADCMP604 | Wired by coax: trip point about 0 ± 4 mV; every 1 kHz pulse (500 µs on) caught for any threshold from +6 to +258 mV under a 263 mV pulse | Oscillated at 27–94 MHz with probes and long leads on its inputs | Pulses of 50 ns–2 µs; pulses as small as the weakest radar's ≈20 mV; LVDS into the FPGA |
 | Limiting amps, 2 × P103 + 4 × P162 | Detector reading independent of level down to −61 dBm at the Pluto | ≈118 dB of gain in a row, in separate metal boxes. Adding the two P103s (31 dB) lowered the limit by only ≈3 dB | The chips a PCB would use |
 | **Phase detector** ZX05-30W-S+, 24.7 cm arm difference | **±2 MHz over 1062–1431 MHz**, −36 to −54 dBm | Section 5, points 1 to 3 | Any other delay with pads; short pulses; temperature |
-| Op-amp OPA2356 + ADC AD9280 | 1089–1291 MHz within ±0.8 MHz, −36 to −58 dBm | The top is the op-amp's supply rail, not the detector | |
+| Op-amp OPA2356 + ADC AD9280 | 1089–1291 MHz, −36 to −58 dBm. One ADC code is 1.5–2 MHz; repeat readings agree within 0.8 MHz | The top is the op-amp's supply rail, not the detector | |
 | ADC accuracy in one pulse | 680 ns of a steady tone reads to 2.35 MHz rms | A best case: no pulse start-up in it | A real pulse |
 | VCO CVCO55BE-0800-1600 | 1.0–1.2 GHz at 4.83–7.75 V, 26 ns delay, repeats to 11 kHz | Shifts 1.5–16 MHz when its load changes | Keyed into the real mixer |
 | DAC → VCO drive | Not built. The DAC alone reaches 940 MHz | The VCO needs 4.8–7.9 V for 1.0–1.2 GHz, 6.2–9.2 V for 1.09–1.29 GHz | Everything |
@@ -85,7 +85,7 @@ More, with the evidence: [ALL_RESULTS.md, section 3](https://github.com/Panthala
 
 ## 6. Time for one reply
 
-Our own estimate from the end of the radar pulse to a reply on the right frequency [C]: **486 ns** with our bench parts (the converters' and the VCO's delays are measured), and **294 ns** with faster ones.
+Our own estimate from the end of the radar pulse to a reply on the right frequency [C]: **486 ns** with our bench parts (the converters' and the VCO's delays are measured; 125 ns for the VCO's drive, which was never built, is a guess), and **294 ns** with faster ones.
 With the analog input of the ECP5-2ADC-2DAC board, where a step from its own DAC takes 22 ns to rise at the ADC ([its fault list, row 21](https://github.com/gallicchio/ECP5-2ADC-2DAC/blob/main/bringup/REVB.md)), 294 becomes about 340 ns.
 Step by step: [time budget](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/design/pcb_design_tradeoffs_sorin_claude_20261210/README.md#7-time-budget-650-ns). The loop was never closed, so none of this was measured end to end.
 
@@ -95,13 +95,13 @@ Step by step: [time budget](https://github.com/Panthalassa-RACON/Panthalassa-Cli
 |---|---|---|
 | Furuno radar, one full rotation, raw I/Q, SM200B, 9 Nov | [furuno_raw_iq_one_rotation_9nov_15m](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/radar_test/furuno_raw_iq_one_rotation_9nov_15m) | 1 GB, in git, with a README |
 | Furuno pulses, 25 Oct | [radar_test](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/radar_test/README.md) | Pulse ≈680 ns at 9.4 GHz |
-| SeaBeacon 2 answering the Furuno, 8925 replies, 9 Nov | [radar_test/racon](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/radar_test/racon), results in [section 10.4](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/ALL_RESULTS.md#104-seabeacon-2-racon-what-the-jacon-must-copy) | Only 23 % of its replies were within ±1.5 MHz. Raw files (276 GB) are on Sorin's computer and a backup drive: ask |
+| SeaBeacon 2 answering the Furuno, 8925 replies, 9 Nov | [radar_test/racon](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/radar_test/racon), results in [section 10.4](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/ALL_RESULTS.md#104-seabeacon-2-racon-what-the-jacon-must-copy) | Only 23 % of its replies were within ±1.5 MHz. Raw files (296 GB) are on Sorin's computer and a 4 TB drive: ask |
 | Phase detector, every reading, and lookup tables per setup | [lut_per_setup](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/phase_detector_calibration/lut_per_setup) | Use `pad10hfp2`. Each table holds only for its own cables and pads |
 | VCO voltage → frequency | [vco](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/vco/README.md) | One unit |
 
 ## 8. What nobody has measured
 
-1. One real radar pulse of 50 ns to 2 µs read to ±1.5 MHz, after silence. One old test (1 Nov) sent Furuno pulses to the phase detector: flat top near 195 mV, 243 mV expected.
+1. One real radar pulse of 50 ns to 2 µs read to ±1.5 MHz, after silence. One old test (1 Nov) sent Furuno pulses to the phase detector: flat top near 195 mV, where a steady tone at that frequency had given 243 mV. Why is not known.
 2. The phase detector with a longer delay, over the whole band chosen.
 3. Anything at 9 GHz on the transmit side.
 4. The LO at full power at both mixers.
@@ -115,5 +115,9 @@ Full list: [ALL_RESULTS.md, section 12](https://github.com/Panthalassa-RACON/Pan
 ## 9. Not settled, and not ours to settle
 
 - Whether S band is needed, the antennas, and how far the buoy tilts: the sponsor (Panthalassa) has not said.
+- How many antennas: 3 or 4 per band around the radome was mentioned on 10 Dec, not decided.
+- What was discussed with Prof. Gallicchio on 10 Dec, not decided: the limiter, LNA, image filter, power amplifier and antennas may stay off the first board as connectorized parts;
+  the first board would hold at least one X-band and one S-band channel; every stage should be testable without disturbing it, perhaps with a test version of the board.
+- We have no S-band radar. The ADALM-Pluto can make test pulses at 2.9–3.1 GHz [D].
 - Whether the standard counts its 0.7 µs from the start or the end of the pulse: it does not say.
 - Signal levels in [simulations](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/simulations/README.md) and the old power tables are out of date: they assume +3 dBm from the PLL, and we estimate about −16 dBm.

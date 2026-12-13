@@ -5,7 +5,8 @@ answers of 9 Dec. **The files were not moved** (about 80 scripts read their data
 
 ## 1. What this folder is
 
-The racon must know the radar's frequency within ±2 MHz to reply on it. The phase detector turns frequency into a DC voltage:
+The racon must know the radar's frequency to reply on it. The standard asks for ±1.5 MHz (pulses of 200 ns or longer); ±2 MHz was the goal of these bench
+tests (Sorin, 19 Nov). The phase detector turns frequency into a DC voltage:
 a resistive splitter (ZFRSC-42-S+) feeds two cables of different length into a mixer (ZX05-30W-S+); its IF port gives
 V ≈ A cos(2π f τ), τ the delay difference. Limiting amplifiers (ZX60-P162LN+, ZX60-P103LN+) in front make A independent of the
 received power. This folder also holds the early tests with the VCO (CVCO55BE) as the source, the Pluto as the source, and
@@ -18,7 +19,7 @@ that read the detector since 3 Dec are in `../pd_opamp_fpga_adc/`.
   (4.04 V, 0.22 A) → ZFRSC-42-S+ → port 1: cable B (15.2 cm) + cable F (16.5 cm) → 10 dB pad → mixer RF; port 2: cable H (7.0 cm)
   → 10 dB pad → mixer LO → ZX05-30W-S+ IF → SDS1104X-E (since 4 Dec: the OPA2356 stage and the Icepi Zero ADC). Every cable from the
   Pluto through the amplifiers to the splitter is 7 cm. RF − LO = 24.7 cm plus the B–F joint (not measured); fitted τ = 1.013 ns.
-- **One voltage = one frequency:** with the power unknown between −36 and −60 dBm at the Pluto (the amplifiers rail), the total
+- **One voltage = one frequency:** with the power unknown between −36 and −54 dBm at the Pluto (the amplifiers rail), the total
   width (Sorin's ±2 MHz test, `plot_pd_x_uncertainty.py`) is ≤4 MHz over **1062–1431 MHz (369 MHz)**; with −36 to −50 dBm over
   1038–1431 MHz. Including the unrailed −63 and −72 dBm levels it holds over only 7 MHz (`pd_x_uncertainty_table.json`).
 - **Through the OPA2356 stage into the Icepi Zero ADC (5–6 Dec):** readable 1089–1291 MHz (ADC codes 67–183, 1.5–2 MHz per code);

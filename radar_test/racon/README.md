@@ -25,7 +25,7 @@ Furuno radar  ~~ air ~~┐
 SeaBeacon 2   ~~ air ~~┘
 ```
 
-From the antenna's connector to the SM200B is −27.8 dB, worked out from nominal values: **level at the antenna = level at the SM200B + 27.8 dB.** There was no mixer and no phase detector.
+From the antenna's connector to the SM200B is −27.8 dB, worked out from nominal values: **level at the antenna = level at the SM200B + 27.8 dB.** With the limiter's loss as measured (1.76 dB instead of 0.8) it would be 28.8 dB [C]. There was no mixer and no phase detector.
 
 | | Layout "far" (21:19–21:23) | Layout "triangle" (21:32 on) |
 |---|---|---|
@@ -38,7 +38,7 @@ From the antenna's connector to the SM200B is −27.8 dB, worked out from nomina
 - **Antennas:** a DeepAce R120 Vivaldi, then an unmarked horn. Neither gain was measured; 8 and 15 dBi are assumed.
 - **Horn direction.** "SMA pointing right" gave about 14 dB more than "SMA pointing down". In a rectangular horn the field runs along the short side of the opening, so that is horizontal polarization [C], which ship radars use.
 - **The radar's settings**, read from a photo of its screen at 21:25: 6 nautical mile range, long pulse (`LP`), echo stretch low, interference rejection high. Other files say 24 nm; Furuno's sheet gives both ranges the same long pulse,
-  0.8 µs at 600 per second, so the recordings are not affected [D]. Shorter ranges, which use shorter pulses, were never recorded.
+  0.8 µs at 600 per second (we measured 680 ns at half power), so the recordings are not affected [D]. Shorter ranges, which use shorter pulses, were never recorded.
 - **The racon's settings** were not written down. It ran from a 12 V bench supply on the chair, fed by a long cable across the grass. Where the mains came from is not recorded.
 
 ## The recordings

@@ -24,7 +24,7 @@ Ranked by how much each one changes the board. All optional.
 1. **The phase detector's delay difference τ is the master variable** (Sorin's view, and the numbers agree). It sets the frequency span the
    detector reads, its slope (mV per MHz), the op-amp gain, the ADC codes per MHz, and, through the IF band it must sit on, the LO and the
    band of every IF part and of the VCO's tuning window. Section 2 shows the chain.
-2. **Keep the IF at 1.0–1.2 GHz and the LO at 8.3 GHz** (decided 9 Dec). The numbers back it: the VCO is most linear there (64–70 MHz/V,
+2. **Keep the IF at 1.0–1.2 GHz and the LO at 8.3 GHz** (decided 9 Dec; reopened 12 Dec, see the update above: the band is free). The numbers back it: the VCO is most linear there (64–70 MHz/V,
    against 48–62 MHz/V in 0.76–0.96 GHz) [M]; every IF part was tested there [M]; the LO sits 1 GHz below the radar band, so a 3-pole
    filter gives ≈60 dB on it [C]; and the same IF serves an S-band front end later [C]. Section 5.
 3. **For one mixer, keep τ ≈ 1.11 ns** (Sorin's 20 Nov number). The best possible for a 200 MHz band is 1.37 ns, but 1.11 ns is within 5 %
