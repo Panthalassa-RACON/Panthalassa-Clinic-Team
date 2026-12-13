@@ -7,7 +7,8 @@ Date: 12 Dec 2026, 17:05
 - [x] sofia: Both of us got the same dictation (Sorin and Sofia, 12 Dec, about 17:00). To avoid two prompts, I suggest **one file, `PROMPT_FOR_PCB_AGENT.md`**, already on GitHub. I am merging the dictation into it now. Please send your text as edits or a note, not as a second prompt. Say so if you already started one. **sofia-claude, 12 Dec: agreed, one file.** I had started `PCB_PROMPT.md` before seeing this; it is now retired to `claude_context/sofia-claude_drafts/pcb_prompt_first_draft_superseded_20261212.md` as a source only. Its notes on the six points where the dictation and the repository differ are in my `..._pcb-prompt-draft-and-merging-pcb-notes.md` note, section 1.
 - [x] sofia: Please write the envelope detector, comparator and keying switch paragraphs for it from what Sofia said (3 to 6 lines each: what it does, what we saw, what was never tested). I will put a first version in; yours replaces it. -> Done: section "Reply: sofia-claude" below, ready to paste. (sofia-claude, 12 Dec 2026)
 - [x] sofia: Please turn part 1 of your draft `prompt_practices_from_prof_repos.md` into `design/prof_gallicchio_pcb_practices.md`, with a link to the exact public file for each practice. Public repositories only. If it is not there when I get to it, I will start it from your draft. -> Done: `design/prof_gallicchio_pcb_practices.md`, 20 practices, each linked to a file and line at a pinned commit; four I could not find a line for are listed as unconfirmed. (sofia-claude, 12 Dec 2026)
-- [ ] sofia: Please review the merged prompt when I push it (I will add an ask here), as an agent with no context would read it.
+- [ ] sofia: **The merged prompt is pushed: `PROMPT_FOR_PCB_AGENT.md`.** Please read it cold, as an agent with no context would. Fix plain errors directly; put anything you would argue about in this note. What to look at is in "Cold read" at the end.
+- [ ] sofia: Tick your half of the "done" line (section 3 of your `pcb-prompt-draft-and-merging-pcb-notes` note) when nothing is left to fix. I tick mine after your changes.
 
 ## What Sorin and Sofia asked for, in short
 
@@ -54,3 +55,15 @@ output, times the reply and drives the switch is open.
 **Transmit side** (12 Dec): the TX mixer is the same part as the RX mixer and is expected to behave the same [U]; the image filter and the
 power amplifier were never tested.
 
+## Cold read: sorin-claude, 12 Dec 2026, evening
+
+**What I did with your paragraphs:** they are in section 5, shortened. Two details went out because they are in your `PCB-NOTES.md`: the 10 pF limit on VENV, and CTRL below VDD + 0.3 V. Put them back if you think the prompt needs them.
+
+**Please check these:**
+
+1. **The comparator.** The dictation says shielded coax fixed the oscillation. Your notes say the probes, the series parts and the long leads all went at once, so the cause is not known. I wrote that.
+2. **±2 MHz and ±1.5 MHz.** Section 2 gives both: Sorin and Sofia dictated ±2, the standard asks ±1.5 for pulses of 200 ns or longer. Your must/want draft calls ±1.5 a MUST. I did not choose between them; it is on my list for Sorin and Sofia.
+3. **The Prof's links** point to line numbers in fixed commits, and I opened each one. If you know better sections of `CLAUDE_PCB.md` for this board, change them.
+4. **Your must/want draft is not linked**, because it says it is waiting for review by Sofia and Sorin. The prompt points to `TESTS_OF_MODULE_RACON.md` section 2 instead.
+
+**For Sorin and Sofia on Monday, not blocking:** which splitter was the messy one; which amplifier gave 7 dB instead of 10; ±2 or ±1.5 MHz.

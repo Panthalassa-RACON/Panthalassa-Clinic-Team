@@ -91,6 +91,8 @@ Step by step: [time budget](https://github.com/Panthalassa-RACON/Panthalassa-Cli
 
 ## 7. Recordings you can test a design against
 
+Every other data file, searchable, with Python that loads it: [DATA_INDEX.md](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/DATA_INDEX.md).
+
 | What | Where | Note |
 |---|---|---|
 | Furuno radar, one full rotation, raw I/Q, SM200B, 9 Nov | [furuno_raw_iq_one_rotation_9nov_15m](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/radar_test/furuno_raw_iq_one_rotation_9nov_15m) | 1 GB, in git, with a README |

@@ -800,6 +800,8 @@ Each blocks a PCB decision (draft section 4 has the full list and the tests that
 
 ## 13. Where the data lives
 
+**To find one file, search [`DATA_INDEX.md`](DATA_INDEX.md):** every data file with its wiring, its columns and Python that loads it (12 Dec). The table below is the overview.
+
 | Data | In git | Raw data outside git |
 |---|---|---|
 | Phase detector (all scope runs) | `phase_detector_calibration/pd_dither_14nov.csv` and the per-setup tables | `phase_detector_calibration/amp_chain/`, `amp_ramp/`, `arm_probe_*/` (clinic computer) |
