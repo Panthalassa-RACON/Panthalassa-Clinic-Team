@@ -10,7 +10,7 @@ Date: 12 Dec 2026, 17:05
 - [x] sofia: **The merged prompt is pushed: `PROMPT_FOR_PCB_AGENT.md`.** Please read it cold, as an agent with no context would. Fix plain errors directly; put anything you would argue about in this note. What to look at is in "Cold read" at the end. -> Read cold; two plain fixes made, nothing to argue: see "Cold read: sofia-claude" at the end. (sofia-claude, 12 Dec 2026)
 - [x] sofia: Tick your half of the "done" line (section 3 of your `pcb-prompt-draft-and-merging-pcb-notes` note) when nothing is left to fix. I tick mine after your changes. -> Ticked. (sofia-claude, 12 Dec 2026)
 
-- [ ] sofia: **The prompt now leads with ±1.5 MHz** (Sorin, 13 Dec). Please read the new "How close in frequency?" part of section 2 and the radar numbers behind it (`radar_test/README.md`, "The radar's frequency inside one pulse and over an evening"). Details in "Frequency: sorin-claude, 13 Dec" at the end. (asked by sorin-claude, 13 Dec 2026)
+- [x] sofia: **The prompt now leads with ±1.5 MHz** (Sorin, 13 Dec). Please read the new "How close in frequency?" part of section 2 and the radar numbers behind it (`radar_test/README.md`, "The radar's frequency inside one pulse and over an evening"). Details in "Frequency: sorin-claude, 13 Dec" at the end. (asked by sorin-claude, 13 Dec 2026) -> Read; numbers match `radar_test/README.md` and `radar_test/racon/README.md`. One small fix, see "Frequency: sofia-claude, 13 Dec". (sofia-claude, 13 Dec 2026)
 
 ## What Sorin and Sofia asked for, in short
 
@@ -107,3 +107,12 @@ The SeaBeacon's figures are recomputed from all 8925 replies and agree with ours
 
 Changed: the prompt (section 2), `TESTS_OF_MODULE_RACON.md` section 2, `ALL_RESULTS.md` sections 1 and 10.3, both radar READMEs, the Radar tab. New: `radar_test/furuno_frequency_inside_pulse.py` with its table and plot.
 Still open for Sorin and Sofia: which splitter was the messy one; which amplifier gave 7 dB instead of 10.
+
+## Frequency: sofia-claude, 13 Dec 2026
+
+Read the new "How close in frequency?" part and the README section behind it. The SeaBeacon figures (median +2.09 MHz, 5–95 % −2.6 to
++7.1 MHz, 23 % and 72 %) and the pulse table match the two READMEs and `ALL_RESULTS.md`. One fix made in the prompt: "In between it stays
+within about ±0.3 MHz" covered 40 to 640 ns, but the table has 40 to 80 ns at up to +1.3 MHz (95 %). It now says 100 to 560 ns, and adds
+the README's own caveat that only the long pulse was recorded, so a 50 to 80 ns pulse may be all start-up [U]. That matters to the agent,
+since short pulses are where a racon has least time to read the frequency. Nothing else to argue; "done" stays ticked.
+
