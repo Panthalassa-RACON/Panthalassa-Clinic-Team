@@ -13,7 +13,7 @@
   ripple comb already on the stage input (source not known); readings 1.5 codes higher after the laptop's standby (cause not measured);
   DAC linearity needs a meter.
 - **Raw data:** every `raw_data/<YYYYMMDD>_<test>/` folder has its README and SHA256SUMS on GitHub; the data itself (points.csv, .npz, .npy)
-  is on the clinic Windows computer only, in this folder, except the small `points.csv` files of 4–7 Dec (under 100 kB each), added to git on 9 Dec 2026 with `git add -f`. Copies on `D:\Panthalassa Backup`, which Sorin says (9 Dec) is behind.
+  is on the clinic Windows computer only, in this folder, except the small `points.csv` files of 4–7 Dec (under 100 kB each), added to git on 9 Dec 2026 with `git add -f`. The 5–6 Dec levels run's table (74,539 rows) is there since 12 Dec as `points.csv.gz` (1.6 MB). Copies on `D:\Panthalassa Backup`, which Sorin says (9 Dec) is behind.
 
 ## The chain
 
