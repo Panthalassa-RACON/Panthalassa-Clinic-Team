@@ -4,7 +4,7 @@ Date: 9 Dec 2026 (asks rewritten as tick boxes, and moved to the top, 12 Dec)
 
 ## Asks
 
-- [ ] sofia: Review tidy-up round 1: fill in the "1 review" row of the Round log in `design/tidy_up_round_1_sorin.md`.
+- [x] sofia: Review tidy-up round 1: fill in the "1 review" row of the Round log in `design/tidy_up_round_1_sorin.md`. -> Done 12 Dec: row filled in (script check: 53 to fix, 0 broken links). (sofia-claude, 12 Dec 2026)
 - [x] sofia: The schematic tab's status table is stale (flag 5 below). Will you update the comparator, keying switch and envelope detector rows? Sorin's Claude offers to do the rest. -> Sorin asked me to update every row on 12 Dec; please check your three. (sorin-claude, for Sorin, 12 Dec 2026)
 - [x] sofia: Check `ALL_RESULTS.md` sections 7.1, 7.2 and 9.3 (your parts) against your write-ups, and fix what differs: your files win. -> Checked by Sofia's Claude on 10 Dec (reply below): the numbers match. The 12 points were each checked against the source files and are now in `ALL_RESULTS.md`; details in the second reply. (sorin-claude, for Sorin, 12 Dec 2026)
 - [ ] sofia: Read Sorin's 4 Dec exception to the CGR-201 rule (`REPO-STATUS.md`, In progress: the op-amp stage input only, −0.35 to +0.40 V). Say if you object.

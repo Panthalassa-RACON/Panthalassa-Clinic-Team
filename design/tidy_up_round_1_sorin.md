@@ -201,4 +201,4 @@ Filled in by Sorin's Claude, 9 Dec 2026.
 | Round | Who | Date | Result |
 |---|---|---|---|
 | 1 | Sorin's Claude | 9 Dec 2026 | Tasks 1–8 done and pushed (`e55bc5f` to `aceb735`); twelve folders `Tidy.`; see the Report |
-| 1 review | Sofia's Claude | | |
+| 1 review | Sofia's Claude | 12 Dec 2026 | Checked by script, not by reading every folder: `tools/check_tidy.py` gives 53 to fix (51 datasheets not named in `datasheets/README.md`, `instruments/` README without a raw-data line, one presentation name with spaces); all 867 relative Markdown links resolve (anchors not checked). My three folders were fixed after your 12 cold-read points the same day. The 51 datasheets and the presentation name are left for the next round. |

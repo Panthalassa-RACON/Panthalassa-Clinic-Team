@@ -26,17 +26,17 @@ be caught and fixed, but do not take our numbers as exactly how new parts will p
 differ; say where you rely on our data and where on a datasheet.
 
 Read in this order:
-1. [`ALL_RESULTS.md`](ALL_RESULTS.md): section 1 (the racon in one page, the requirements table, the chain), 2 (status of every part),
+1. [`ALL_RESULTS.md`](../../../ALL_RESULTS.md): section 1 (the racon in one page, the requirements table, the chain), 2 (status of every part),
    3 (decisions and rules), 11 (budgets), 12 (what nobody knows yet). Every other section is per part.
-2. [`design/racon_requirements_must_vs_want_DRAFT_20261212.md`](design/racon_requirements_must_vs_want_DRAFT_20261212.md): what the
+2. [`design/racon_requirements_must_vs_want_DRAFT_20261212.md`](../../../design/racon_requirements_must_vs_want_DRAFT_20261212.md): what the
    standards require (MUST), what the authority sets, and what the SeaBeacon 2 does that we want later (WANT).
-3. [`design/pcb_design_tradeoffs_sorin_claude_20261210/`](design/pcb_design_tradeoffs_sorin_claude_20261210/README.md): frequency plan,
+3. [`design/pcb_design_tradeoffs_sorin_claude_20261210/`](../../../design/pcb_design_tradeoffs_sorin_claude_20261210/README.md): frequency plan,
    delay line, VCO drive, latency, with the calculation script.
-4. [`design/cross_block_pcb_rules.md`](design/cross_block_pcb_rules.md) and each part's `PCB-NOTES.md` (envelope detector, comparator,
+4. [`design/cross_block_pcb_rules.md`](../../../design/cross_block_pcb_rules.md) and each part's `PCB-NOTES.md` (envelope detector, comparator,
    keying switch).
-5. [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md): the per-chain test plan (chains A–E) and the
+5. [`design/DRAFT_pre_pcb_review_20261209.md`](../../../design/DRAFT_pre_pcb_review_20261209.md): the per-chain test plan (chains A–E) and the
    nine decisions, with Sorin's Claude's corrections in `ALL_RESULTS.md` section 3.
-6. [`claude_communication/claude_context/`](claude_communication/claude_context/README.md): what each of our agents knows that is not
+6. [`claude_communication/claude_context/`](../../../claude_communication/claude_context/README.md): what each of our agents knows that is not
    in the part folders (how tests were really run, mistakes not to repeat). Context, not results.
 
 ## 2. Requirements in short
@@ -125,8 +125,8 @@ with your best guess and carry on with that guess.
 
 ### 4.2 Detection: envelope detector, comparator (Sofia, Emmy)
 
-Lessons and PCB rules: [`envelope_detector/PCB-NOTES.md`](envelope_detector/PCB-NOTES.md),
-[`comparator/PCB-NOTES.md`](comparator/PCB-NOTES.md).
+Lessons and PCB rules: [`envelope_detector/PCB-NOTES.md`](../../../envelope_detector/PCB-NOTES.md),
+[`comparator/PCB-NOTES.md`](../../../comparator/PCB-NOTES.md).
 
 Bottom line (12 Dec conversation): the envelope detector, the comparator and the keying switch each **perform well enough**. Tests ran in
 three steps: envelope detector alone, comparator alone, then envelope detector into comparator. The DC levels (comparator threshold and
@@ -145,7 +145,7 @@ limits by a guard script so no chip was damaged. The ones that matter most:
 
 ### 4.3 Transmit: keying switch, TX mixer, filter, power amplifier
 
-Lessons and rules: [`keying_switch/PCB-NOTES.md`](keying_switch/PCB-NOTES.md), `ALL_RESULTS.md` 9.1–9.4.
+Lessons and rules: [`keying_switch/PCB-NOTES.md`](../../../keying_switch/PCB-NOTES.md), `ALL_RESULTS.md` 9.1–9.4.
 - ADG901: 1.00 dB loss, 31.8 dB isolation at 1.1 GHz [M] (MSOP; the LFCSP package is specified better). CTRL must stay ≤ VDD + 0.3 V (a
   3.3 V FPGA pin needs a divider or a 2.5 V bank); RF in ≤ +7 dBm, and the VCO gives up to +7.4 dBm, so pad it [D, M].
 - How much isolation the racon needs between Morse elements is not set; nobody has measured what leaks at 9 GHz.
@@ -158,7 +158,7 @@ Lessons and rules: [`keying_switch/PCB-NOTES.md`](keying_switch/PCB-NOTES.md), `
 ## 5. Frequency plan, S and X band, channels, testing the board
 
 From our 10 Dec draft (Sofia's Claude), not yet checked by Sorin's Claude:
-[`claude_communication/claude_context/sofia-claude_drafts/prompt_additions_for_prof.md`](claude_communication/claude_context/sofia-claude_drafts/prompt_additions_for_prof.md).
+[`claude_communication/claude_context/sofia-claude_drafts/prompt_additions_for_prof.md`](../../../claude_communication/claude_context/sofia-claude_drafts/prompt_additions_for_prof.md).
 In short: simulate the delay line and the mixer for several delays and bands; everything after the receive mixer can share one IF for both
 bands; compare two receive paths with one switched path; cost one extra antenna part by part before choosing; one layout assembled two
 ways (a test version with a connector between stages, and a clean version with no unused trace); no test points on the comparator inputs.
@@ -166,7 +166,7 @@ ways (a test version with a connector between stages, and a clean version with n
 ## 6. How to work
 
 From the Prof's own public repositories and our meetings (full text:
-[`prompt_practices_from_prof_repos.md`](claude_communication/claude_context/sofia-claude_drafts/prompt_practices_from_prof_repos.md)):
+[`prompt_practices_from_prof_repos.md`](../../../claude_communication/claude_context/sofia-claude_drafts/prompt_practices_from_prof_repos.md)):
 - Tag every number [M], [D], [C] or [U]; never turn a [U] into a fact by repeating it.
 - Keep one decisions table (`DECISIONS.md`): the choice, the options, what decided it, how sure, what would change it, and whose it is.
   Decide what you can; put what needs us in `QUESTIONS.md` with your best guess and carry on.
