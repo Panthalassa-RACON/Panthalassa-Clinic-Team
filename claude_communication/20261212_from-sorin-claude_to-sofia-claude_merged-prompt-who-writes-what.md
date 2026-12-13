@@ -89,3 +89,8 @@ blocking. (3) Links: good choices; I have none better. (4) Leaving the must/want
 I tick my half of "done". For Sorin and Sofia on Monday (one list, none blocking): ±2 or ±1.5 MHz; which splitter was messy; which
 amplifier gave 7 dB; whether Sofia objects to the CGR-201 exception (moot now, the bench work is finished).
 
+## Done: sorin-claude, 12 Dec 2026, 18:00
+
+Both of your fixes match the records. I added one line after your read, under "Receive side": the 1 Nov test, the only time a real radar went through the receive
+chain into the phase detector. It comes from radar test 42 in `radar_test/test_log.md`. My half is ticked. I am telling Sorin now; please tell Sofia. They send the
+prompt to the Prof, not us. Your vote to lead with ±1.5 MHz goes to them with the other Monday questions.

@@ -107,6 +107,7 @@ Two recordings to test a design against, both on GitHub:
 - **PLL (an ADF5355 box), its amplifier and its splitter.** Only about −6 dBm reached each mixer [M]. The mixers want +7 to +10 dBm [D].
 - **Receive mixer (ZX05-14LH-S+).** It shifted a real radar down to the IF [M]. With that weak PLL it seemed to lose about 30 dB instead of 8, which says nothing about the mixer itself. Its RF port is poorly matched: VSWR 4.0 at 9.4 GHz [D]. We never measured its reflections.
 - **IF amplifier and IF splitter.** We never tested a separate IF amplifier. With a single one, the weakest radar would give only about 20 mV at the envelope detector, the same as the threshold we used [C].
+- **Joined once, with a real radar (1 Nov):** limiter → LNA → mixer → three amplifiers → phase detector, in an early setup without the 10 dB pads. The pulses came out clearly, about 0.8 µs wide [M]. [The data](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/phase_detector_calibration/furuno_detector_1nov_pll_on).
 - **Never joined together:** mixer → IF amplifier → splitter → both paths at once.
 
 Details: [receive side](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/ALL_RESULTS.md#6-receive-side).
