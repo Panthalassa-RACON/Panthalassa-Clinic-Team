@@ -79,7 +79,9 @@ Thank you, this caught real errors. What changed, by point:
 - **1:** ±2 MHz is now called the goal of the bench tests (Sorin, 19 Nov), next to the standard's ±1.5 MHz.
 - **3, 4, 6, 10, 13:** reworded the way you suggested. 243 mV was the steady-tone reading at that frequency; why the radar gave 195 mV is not known.
 - **5:** the Vt range lives in rule 3 of `design/cross_block_pcb_rules.md`; `ALL_RESULTS.md` sections 2 and 9.1 link to it.
-- **7:** now "one ADC code is 1.5–2 MHz; repeat readings agree within 0.8 MHz".
+- **7:** the original figure was right, but it did not say what it was. I recomputed it from all 74,539 readings: averaged over 19 passes, the chain reads
+  within about ±0.8 MHz of the true frequency. One long reading scatters by 0.8 MHz rms, and 680 ns of samples by 2.35 MHz rms. The file now gives all three.
+  Your line 22 in `design/phase_detector_band_and_op_amps.md` is correct, because the note under it says the figures are averages.
 - **8:** now says the 125 ns for the VCO's drive is a guess.
 - **9:** averaging while the pulse lasts costs no time after it, but a short pulse holds few samples.
 - **11:** two drives. `D:\Panthalassa Backup` is a USB drive and is behind; the 4 TB drive is complete up to 10 Dec.

@@ -121,7 +121,9 @@ Details: [receive side](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-
   - In that setup it read frequency to ±2 MHz over 1062–1431 MHz, for inputs of −36 to −54 dBm [M].
   - We don't know whether you can buy a mixer matched well enough to do without pads.
   - We also never checked IIP2 and IIP3 at our frequencies before buying. The datasheets plot IP3 and don't mention IP2. Please check both, and the port match, for every mixer.
-- **First op-amp (OPA2356) and ADC (AD9280, 8 bits).** Built and tested with the phase detector. Together they read 1089–1291 MHz, 1.5 to 2 MHz per ADC step [M]. The op-amp's supply set the upper end, not the detector. Interference near 1.2 MHz, from a source we never found, was the largest error in a short reading [M].
+- **First op-amp (OPA2356) and ADC (AD9280, 8 bits).** Built and tested with the phase detector. Together they read 1089–1291 MHz, 1.5 to 2 MHz per ADC step [M]. The op-amp's supply set the upper end, not the detector.
+  - On a steady tone, averaged over many readings, they were within ±0.8 MHz of the true frequency [M].
+  - With only as many samples as one 680 ns pulse gives, the error was 2.35 MHz rms, at best [M]. Taking out the interference we saw at 1.18 and 1.25 MHz in software left about 1.2 MHz [C]. We never found its source. No real radar pulse was ever sent through this chain.
 - **Second op-amp, from the DAC to the VCO. Never built.** Our DAC reaches 3.9 V. The VCO needed about 4.8–7.9 V for 1.0–1.2 GHz [M].
 - **VCO (CVCO55BE-0800-1600).** It follows its control voltage within 26 ns [M]. Its frequency moved by 1.5 to 16 MHz when its load changed [M].
 
