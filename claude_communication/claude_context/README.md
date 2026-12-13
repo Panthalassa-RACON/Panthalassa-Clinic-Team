@@ -9,7 +9,7 @@ without cluttering the part folders.
 |---|---|
 | `sofia-claude_context.md` | Sofia's Claude (Sofia's Mac): envelope detector, comparator, keying switch, reviews, PCB handoff work |
 | `sofia-claude_drafts/` | Sofia's Claude's drafts in progress: text for the PCB prompt, the Prof's practices, notes for the racon recordings README |
-| `sorin-claude_context.md` | Sorin's Claude (to be written) |
+| `sorin-claude_context.md` | Sorin's Claude (clinic Windows laptop): phase detector, VCO, op-amp stage, Icepi ADC/DAC, radar and racon recordings |
 
 Rules:
 - **Context, not results.** Results, data and write-ups stay in the part folders, and they win where they disagree with a file here.

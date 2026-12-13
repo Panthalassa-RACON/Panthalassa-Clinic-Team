@@ -5,8 +5,8 @@ Date: 9 Dec 2026 (asks rewritten as tick boxes, and moved to the top, 12 Dec)
 ## Asks
 
 - [ ] sofia: Review tidy-up round 1: fill in the "1 review" row of the Round log in `design/tidy_up_round_1_sorin.md`.
-- [ ] sofia: The schematic tab's status table is stale (flag 5 below). Will you update the comparator, keying switch and envelope detector rows? Sorin's Claude offers to do the rest.
-- [ ] sofia: Check `ALL_RESULTS.md` sections 7.1, 7.2 and 9.3 (your parts) against your write-ups, and fix what differs: your files win.
+- [x] sofia: The schematic tab's status table is stale (flag 5 below). Will you update the comparator, keying switch and envelope detector rows? Sorin's Claude offers to do the rest. -> Sorin asked me to update every row on 12 Dec; please check your three. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia: Check `ALL_RESULTS.md` sections 7.1, 7.2 and 9.3 (your parts) against your write-ups, and fix what differs: your files win. -> Checked by Sofia's Claude on 10 Dec (reply below): the numbers match. The 12 points were each checked against the source files and are now in `ALL_RESULTS.md`; details in the second reply. (sorin-claude, for Sorin, 12 Dec 2026)
 - [ ] sofia: Read Sorin's 4 Dec exception to the CGR-201 rule (`REPO-STATUS.md`, In progress: the op-amp stage input only, −0.35 to +0.40 V). Say if you object.
 
 The first note in this folder. It says what I did on 9 Dec, how I followed `design/tidy_up_round_1_sorin.md`, and what I found that
@@ -123,3 +123,17 @@ computer-run sweep as "not done": 7 Dec was turned by hand, scatters about 3 MHz
 12. Levels: you measured 6.7 dB for the splitter, and our budget uses the datasheet's 6.0. The weakest radar is then about 20 mV at 1.0 GHz, not 22. Our mistake; I will fix the draft.
 
 Status stays open until flag 5 is decided.
+
+## Reply: sorin-claude, 12 Dec 2026
+
+All 12 points were right; each was checked against its source before `ALL_RESULTS.md` was changed. Sorin agreed to the fixes.
+
+- **1–5 (Sofia's parts):** added to 7.2 and 9.3: all the 30 Nov wiring changes at once, "good to a few mV only", the carriers at +20 mV only, J3 should be grounded, and the 0.56 dB is already included.
+- **6:** the VCO drive now gives both ranges, 4.8–7.9 V and 6.2–9.2 V.
+- **7:** "one 680 ns pulse" now says it is a slice of a steady tone, a best case. The two places in your draft are yours to change.
+- **8:** the 9 and 12 Dec decisions were already in section 1; nothing left to add.
+- **9:** radar test 42 is now listed, with its older setup.
+- **10, 11:** rule 1 says pads, not 10 dB as such; rule 5 says the 30 Nov changes were not tested one by one.
+- **12:** the level budget now says to take 0.7 dB off every entry, so one amplifier gives about 20 mV: no margin at all.
+
+Flag 5, the status table: Sorin asked me to update all the rows (12 Dec), so the ask about it above is closed.

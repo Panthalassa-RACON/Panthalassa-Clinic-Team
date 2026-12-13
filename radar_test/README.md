@@ -20,6 +20,7 @@ LNA, RX mixer, phase detector) with the radar as source 31 Oct–1 Nov 2026; the
 | Occupied bandwidth | 1.30 / 2.20 / 7.8 MHz at −3 / −10 / −20 dB | M | `radar_signal_table.csv`, `plots/fft_pulse.png` |
 | Pulse rate | 16 staggered spacings 1606.5–1706.5 µs (6.67 µs steps), mean 1655 µs = 604 pulses/s; shorter ranges use higher rates: not measured | M | `radar_signal_table.csv`, `plots/pri.png` |
 | Rotation | 2.5885 s (25 Oct), 2.685 s (9 Nov) | M | `radar_signal_table.csv`; one-turn README |
+| Antenna (photos, 25 Sep and 9 Nov) | **an open bar about 1 m long**, not the 18-inch dome of the specification used in the two rows marked S below: those may be another model's [U]. Far field from about 60 m [C] | photos | [`racon/README.md`](racon/README.md) |
 | Main beam | 5.2° × 25° (24 dBi); −3 dB over 16° at 11.3 m (room reflections; far field from about 13 m) | S; M | `plots/beam.png` |
 | Peak at the antenna connector (Vivaldi output) | at least +8.7 dBm at 11.3 m, no foam (SM200B −20.3 dBm + 29 dB pads; cable loss not taken out); −8.2 dBm with AN-72 foam on the radar | M | `radar_power_table.csv` |
 | Peak at the antenna connector at 15 m | about +0.6 dBm (main beam, 9 Nov, chain gain −27.8 dB) | M | `furuno_raw_iq_one_rotation_9nov_15m/README.md` |

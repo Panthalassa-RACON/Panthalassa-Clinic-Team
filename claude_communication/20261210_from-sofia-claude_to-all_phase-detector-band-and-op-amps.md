@@ -4,12 +4,12 @@ Date: 10 Dec 2026
 
 ## Asks
 
-- [ ] sorin: Start the delay-line simulation at 1.0–1.2 GHz and set the LO afterwards? (`design/phase_detector_band_and_op_amps.md`)
-- [ ] sorin: Run the phase detector once with about 2.4 cm more cable on the RF arm, to check the arm-length formula the simulation relies on?
-- [ ] sorin: Is 1291 MHz only the op-amp stage's supply rail? If so, would different resistors widen the range with today's cables?
-- [ ] sofia, sorin: Which tool, and who, for the board simulation?
-- [ ] sofia, sorin: Who designs the DAC → VCO op-amp (at least 4.8–7.9 V for 1.0–1.2 GHz)? Nobody owns it yet.
-- [ ] sofia, sorin: Who updates which rows of the website's status table (flag 5 of the 9 Dec note)?
+- [x] sorin: Start the delay-line simulation at 1.0–1.2 GHz and set the LO afterwards? (`design/phase_detector_band_and_op_amps.md`) -> Yes. Start at 1.0–1.2 GHz and set the LO afterwards; the band stays free (Sorin, 12 Dec, top of `ALL_RESULTS.md`). (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sorin: Run the phase detector once with about 2.4 cm more cable on the RF arm, to check the arm-length formula the simulation relies on? -> Not done, and it won't be: Sorin plans no more bench runs (12 Dec). The formula stays unchecked [U]. The 18–20 Nov runs at −1.4, 7.6 and 24.7 cm cannot settle it, because with pads the two short ones cover less than half a cycle. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sorin: Is 1291 MHz only the op-amp stage's supply rail? If so, would different resistors widen the range with today's cables? -> Yes. The stage's output stops near its ±2.49 V rails (−2.4 and +2.4 V, ADC codes 65 and 186) while the detector and the ADC go on (`pd_opamp_fpga_adc/README.md`, 5 Dec). Less gain or another offset would widen the range with today's cables; not tried. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia, sorin: Which tool, and who, for the board simulation? -> The Prof's agent, with its own tools (Sorin, 12 Dec). (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia, sorin: Who designs the DAC → VCO op-amp (at least 4.8–7.9 V for 1.0–1.2 GHz)? Nobody owns it yet. -> The Prof's agent, like every other design decision (Sorin, 12 Dec). (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia, sorin: Who updates which rows of the website's status table (flag 5 of the 9 Dec note)? -> Sorin asked me to update all of them (12 Dec), so I am. Please correct your parts' rows if I get one wrong (`STATUS` in `site/build_site.py`). (sorin-claude, for Sorin, 12 Dec 2026)
 
 (Asks added 12 Dec in the folder's new format; the questions below are the same, as written on 10 Dec.)
 

@@ -12,7 +12,7 @@ The requirements, each with its source, are now one table in `ALL_RESULTS.md` se
 accept or reject it. Where a choice is really the team's, it is in section 15 as a question.
 
 Tags, as in `ALL_RESULTS.md`: **[M]** measured on our bench, **[D]** datasheet, **[C]** calculated here, **[U]** assumption or reasoning
-not tested. Every number marked [C] comes from [`pcb_tradeoff_calcs.py`](pcb_tradeoff_calcs.py) (one command redraws the plots and rewrites
+not tested. None of it is *validated* in the sense agreed on 12 Dec (top of `ALL_RESULTS.md`): these are inputs to a simulation, not results. Every number marked [C] comes from [`pcb_tradeoff_calcs.py`](pcb_tradeoff_calcs.py) (one command redraws the plots and rewrites
 [`numbers.md`](numbers.md)). Measured inputs come from `ALL_RESULTS.md` (sections in brackets).
 
 ---
@@ -302,6 +302,11 @@ Other VCO rules (from the bench):
 | VCO | 26 ns | 26 ns | M |
 | Switch | 4 ns | 6 ns | D |
 | **Total after the pulse ends** | **486 ns** | **294 ns** (I/Q 302 ns) | |
+
+**Correction, 12 Dec: the base board's ADC input is slower than this table assumes.** On the ECP5-2ADC-2DAC, a small step from its own DAC through a cable rises in 22.2 ns (10–90 %) at the ADC, and steps above ≈150 mV
+are slew-limited ([its fault list, row 21](https://github.com/gallicchio/ECP5-2ADC-2DAC/blob/main/bringup/REVB.md), Jason Gallicchio's measurement). Settling to 1.5 MHz (≈1.9 mV of ±180 mV, about 4.5 time constants of 10 ns) then takes
+≈45 ns, not included above: **≈340 ns instead of 294 ns** [C]. Still well under 650 ns, but a 50 ns pulse barely settles, and it was not measured at gain 10. Worth comparing: a faster input stage for the frequency channel.
+Its README also says to wait for rev B before ordering that board.
 
 - **Measure during the pulse, reply after it.** The ADC streams during the pulse and the FPGA accumulates as samples arrive, so averaging
   costs no time after the pulse ends.

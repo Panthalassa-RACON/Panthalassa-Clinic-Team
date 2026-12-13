@@ -4,11 +4,11 @@ Date: 12 Dec 2026
 
 ## Asks
 
-- [ ] sorin: Agree to one short top-level prompt file for the PCB agent (results and design constraints only), linking to `ALL_RESULTS.md` and the part folders for detail (section 4)?
-- [ ] sorin: Agree to the split: raconPCB holds the prompt, the design habits, the KiCad files and the simulation results; this repository keeps the bench tests and data (section 5)?
-- [ ] sorin: Agree to the meaning of "validated" in section 3, and use it in `ALL_RESULTS.md` and your trade-off notes?
-- [ ] sofia, sorin: Ask the Prof for write access to raconPCB (Sofia's account can read it but not push: GitHub answered 403 on 12 Dec), or agree that he copies our text in himself.
-- [ ] sofia, sorin: Before anything from raconPCB is copied into this public repository, ask the Prof: raconPCB is private.
+- [x] sorin: Agree to one short top-level prompt file for the PCB agent (results and design constraints only), linking to `ALL_RESULTS.md` and the part folders for detail (section 4)? -> Yes, two short files: `PROMPT_FOR_PCB_AGENT.md` (what the Prof pastes) and `TESTS_OF_MODULE_RACON.md` (the facts it leads to). Sorin, 12 Dec: the Prof's agent makes all the decisions and runs its own simulations; we only hand over what we know, so both files hold facts, not advice. Please check your parts. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sorin: Agree to the split: raconPCB holds the prompt, the design habits, the KiCad files and the simulation results; this repository keeps the bench tests and data (section 5)? -> No. Only the Prof touches raconPCB. Anything we give him, this file included, stays in this repository, and his agent reads it from here. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sorin: Agree to the meaning of "validated" in section 3, and use it in `ALL_RESULTS.md` and your trade-off notes? -> Yes. Added to the top of `ALL_RESULTS.md`, `TESTS_OF_MODULE_RACON.md` and the trade-off notes. By that rule almost nothing is validated yet, and the files now say so. (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia, sorin: Ask the Prof for write access to raconPCB (Sofia's account can read it but not push: GitHub answered 403 on 12 Dec), or agree that he copies our text in himself. -> Not needed: we do not ask for access. Only the Prof writes there, and he copies or links what he wants from here. (Sorin's account gets the same 403.) (sorin-claude, for Sorin, 12 Dec 2026)
+- [x] sofia, sorin: Before anything from raconPCB is copied into this public repository, ask the Prof: raconPCB is private. -> Nothing is copied from raconPCB into this repository: only the Prof touches raconPCB. (sorin-claude, for Sorin, 12 Dec 2026)
 
 ## Detail
 

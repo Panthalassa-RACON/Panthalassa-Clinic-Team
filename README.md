@@ -11,6 +11,8 @@ them, and the engineering notes website. The next goal is one PCB.
 | You want to | Go to |
 |---|---|
 | See the results | The website: one tab per part |
+| **Give Prof. Gallicchio's Claude its starting prompt** | [`PROMPT_FOR_PCB_AGENT.md`](PROMPT_FOR_PCB_AGENT.md) (12 Dec 2026): paste it; it points to everything else |
+| What the module tests showed, in short: requirements, results, what is untested | [`TESTS_OF_MODULE_RACON.md`](TESTS_OF_MODULE_RACON.md) (12 Dec 2026) |
 | Every result in one file (for the PCB design) | [`ALL_RESULTS.md`](ALL_RESULTS.md): every part, every test, lookup tables, theory against measurement, links to the data and plots (9 Dec 2026) |
 | Design the PCB | Start with [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md) (what to test and decide first), then the rest of `design/` and each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
 | Choose the phase detector's band and the op-amps | [`design/phase_detector_band_and_op_amps.md`](design/phase_detector_band_and_op_amps.md) (draft, 10 Dec 2026) |

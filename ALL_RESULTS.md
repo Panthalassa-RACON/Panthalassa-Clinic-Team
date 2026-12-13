@@ -23,6 +23,11 @@ Most analysis and plots were made by each person's Claude.
 **[D]** datasheet or standard · **[C]** calculated here or in a linked file from M and D · **[U]** unverified: a guess or general knowledge.
 "Not known" means nobody has measured or recorded it.
 
+**What "validated for the PCB" means** (Sofia's Claude's proposal of 12 Dec, agreed by Sorin the same day; [full text](claude_communication/20261212_from-sofia-claude_to-sorin-claude_prof-meeting-pcb-practices-and-structure.md), section 3):
+an [M] counts only if its data and script are in the repository and it was taken under the PCB's conditions (the band chosen, −50 dBm up to the strongest radar, pulses of 50 ns to 2 µs, not only
+steady tones); a [D] is a claim until tested; a [C] needs its script here and a model first checked against a bench result; a [U] never counts. **By that rule most of the numbers below are
+good bench results but not yet validated:** nearly all were taken with steady tones, through cables and pads.
+
 **Do not use** signal levels from `simulations/` or `documentation/` for the PCB: they assume +3 dBm from the PLL (we estimate
 about −16 dBm) and 6–9.5 V of VCO tuning (we measured 4.8–7.9 V). See `simulations/README.md`.
 
@@ -111,7 +116,9 @@ tests cover 1.0–1.2 GHz; most also work at 1130–1330 MHz (section 8.2, "Choo
 **What works, what is untested, in one line each:**
 - Works, one part at a time, with a steady tone: envelope detector, comparator (with clean wiring), keying switch, phase detector
   (±2 MHz over 369 MHz for −36 to −54 dBm), op-amp stage, ADC, DAC, VCO (fast, repeatable).
-- Untested: anything at 9 GHz on the transmit side; real radar pulses shorter than 2.5 µs through the detection and frequency paths;
+- Real radar pulses: **one old test only.** Radar test 42 (1 Nov) sent Furuno pulses through the receive chain to the phase detector: ≈0.8 µs wide, flat top near 195 mV, 243 mV expected
+  ([`radar_test/test_log.md`](radar_test/test_log.md)) [M]. Never through the envelope detector and comparator, and never through the chain as it is now.
+- Untested: anything at 9 GHz on the transmit side; pulses shorter than 2.5 µs through the detection path, and shorter than the Furuno's through the frequency path;
   anything joined together beyond the phase detector → ADC; temperature; the IF amplifier in its place; the power amp.
 - Known problems: LO far too weak (−6 dBm at each mixer against +7 to +10 needed); 1.18/1.25 MHz interference on the phase detector
   reading; the transmitter leaks about 31 dB below "on" when "off"; the weakest radar barely reaches the comparator threshold with one IF amp.
@@ -136,9 +143,9 @@ tests cover 1.0–1.2 GHz; most also work at 1130–1330 MHz (section 8.2, "Choo
 | Limiting amps | 2 × ZX60-P103LN+ + 4 × ZX60-P162LN+ | Sorin 1–20 Nov, 5–6 Dec | Rail at +20 to +22 dBm; reading level-independent down to −61 dBm Pluto [M] | ≈120 dB at one frequency on one board: oscillation risk [U]; PCB parts not chosen | [8.1](#81-limiting-amplifiers) |
 | Phase detector | ZX05-30W-S+ + ZFRSC-42-S+ + cables | Sorin 16 Sep–20 Nov | ±2 MHz (total width ≤4 MHz) over 1062–1431 MHz for −36 to −54 dBm, 24.7 cm arm difference, 10 dB pads [M] | Pads at the mixer ports are needed; delay 1.013 ns now, ≈1.11 ns for 1.0–1.2 GHz | [8.2](#82-phase-detector-zx05-30w-s-with-the-delay-line) |
 | Op-amp stage | OPA2356, breadboard | Sorin 3–4 Dec | Gain 19.06, offset −0.657 V, linear −97 to +167 mV [M] | Resistors must change with the delay line or IF choice | [8.3](#83-op-amp-stage-opa2356) |
-| ADC / DAC / FPGA | Icepi Zero (ECP5) + AD9280/AD9708 module (Jason Gallicchio) | Sorin 4–7 Dec | ADC 25 MS/s, 7.1 ENOB; DAC 30.71 mV/code; PD read 1089–1291 MHz on codes 67–183 [M] | One 680 ns pulse reads to 2.35 MHz rms: not yet ±1.5 MHz | [8.4](#84-icepi-zero-adc-dac-and-fpga) |
+| ADC / DAC / FPGA | Icepi Zero (ECP5) + AD9280/AD9708 module (Jason Gallicchio) | Sorin 4–7 Dec | ADC 25 MS/s, 7.1 ENOB; DAC 30.71 mV/code; PD read 1089–1291 MHz on codes 67–183 [M] | 680 ns of a **steady tone** reads to 2.35 MHz rms (a best case: no pulse start-up): not yet ±1.5 MHz | [8.4](#84-icepi-zero-adc-dac-and-fpga) |
 | VCO | Crystek CVCO55BE-0800-1600 on CEVAL-055 | Sorin 4 Oct–7 Dec | 1.0–1.2 GHz at Vt 4.83–7.75 V, 68 MHz/V, delay 26 ns, repeats to 11 kHz rms [M] | Vt drive must reach ≥9.2 V (better 0.5–19 V); frequency moves with load | [9.1](#91-vco-cvco55be-0800-1600) |
-| VCO drive | none | — | Not built; the DAC alone reaches 940 MHz [M] | Must map −3.9…+3.9 V to ≈6–9.5 V, settle in ≈150 ns into 47 pF | [9.2](#92-vco-drive-not-built) |
+| VCO drive | none | — | Not built; the DAC alone reaches 940 MHz [M] | Must map the DAC to the band's tuning range: 4.8–7.9 V for 1.0–1.2 GHz, 6.2–9.2 V for 1.09–1.29 GHz; settle in ≈150 ns into 47 pF. **No owner yet** | [9.2](#92-vco-drive-not-built) |
 | Keying switch | ADG901 (MSOP) on EVAL-ADG901EBZ | Sofia 7 Dec | Loss 1.00 dB, isolation 33 / 31.8 / 30.5 dB at 1.0/1.1/1.2 GHz [M] | Transmitter leaks when "off"; CTRL ≤ VDD 2.5 V | [9.3](#93-keying-switch-adg901-sofia) |
 | TX mixer, image filter, power amp | ZX05-14LH-S+, VHF-8400+, not chosen | — | Nothing tested | LO and VCO harmonic pass the filter [C] | [9.4](#94-tx-mixer-image-filter-power-amplifier) |
 
@@ -162,7 +169,7 @@ These files hold the design reasoning; read them with this one:
 |---|---|---|
 | 1 | How the phase detector covers the IF band: longer delay, or LO 8170 MHz / IF 1130–1330 MHz | Both are supported by data; the longer delay is untested (section 8.2). **Decided 9 Dec (Sorin): longer delay line, LO 8.3 GHz** (section 1). **Widened 12 Dec: the range is free to choose, by simulation** (top of this file) |
 | 2 | Frequency path: ADC → FPGA table → DAC (bench) or analog sample-and-hold (drawing) | The ADC route works on the bench; the drawing's ADA4622 hold would take ≈1.6 µs to settle [C] |
-| 3 | How many IF amplifiers, which, and where the envelope detector connects | One P162 gives ≈22 mV for a −50 dBm radar against a 20 mV threshold [C]: two are needed |
+| 3 | How many IF amplifiers, which, and where the envelope detector connects | One P162 gives ≈20 mV for a −50 dBm radar at 1.0 GHz, less higher up, against a 20 mV threshold [C]: two are needed |
 | 4 | Is the 0.7 µs counted from the pulse's start or end? | SeaBeacon 2 replies 1.34 / 1.72 µs after the start, 0.66 / 1.08 µs after the end [M]; 0.66 µs from the end is its sheet's 667 ns, so it counts from the **end** (section 10.4) |
 | 5 | How the transmitter goes quiet | ADG901 alone: −1 dBm leak at +30 dBm out [C] |
 | 6 | Power amp; one antenna or two | Nothing measured |
@@ -199,7 +206,7 @@ too slow; the transmitter leaks while "off" and the LO is transmitted all the ti
 
 **Rules this data supports** (each with its evidence; [U] where it is reasoning, not a test):
 
-1. **10 dB pads (or equivalent matching) at both phase-detector mixer ports.** Without them the mixer's port reflections (datasheet VSWR up
+1. **Pads (10 dB on the bench) or equivalent matching at both phase-detector mixer ports.** The data shows that pads are needed, not that they must be 10 dB: no other value was compared in the final setup. Without them the mixer's port reflections (datasheet VSWR up
    to 3.5) come back through the resistive splitter and add a fixed ≈2.3–2.8 ns to the delay; with them the curve follows the cable
    difference (section 8.2) [M]. A high-isolation splitter might do the same [U, not tested].
 2. **Every lookup table is per board and per temperature.** The phase-detector curve moved 2–7 mV between sessions and 1.8 MHz
@@ -208,7 +215,7 @@ too slow; the transmitter leaks while "off" and the LO is transmitted all the ti
 3. **The VCO's tuning drive must cover at least 0.5–9.5 V** (our unit: 1.0–1.2 GHz at 4.83–7.75 V, 1089–1290 MHz at 6.34–9.14 V;
    the datasheet's typical curve needs ≈5.1–8.9 V; the range is 0.5–19 V) [M, D].
 4. **Keep the VCO's load fixed** (pad before the switch, ≥5 dB): the frequency moved 1.5–3.2 MHz with an open tee and up to 16 MHz between setups [M]; pulling up to 10 MHz pk-pk [D].
-5. **No probe points, stubs or loose metal on the comparator inputs; 100 Ω across the LVDS pair at the FPGA** (Sofia's notes) [M].
+5. **No probe points, stubs or loose metal on the comparator inputs; 100 Ω across the LVDS pair at the FPGA** (Sofia's notes) [M for all the 30 Nov changes together; none of them was tested on its own].
 6. **Power-up order: comparator before the envelope detector**; ADG901: VDD, then CTRL, then RF (Sofia's notes) [D].
 7. **Find or avoid the 1.18/1.25 MHz interference** before trusting single-pulse readings: it is the largest error on one pulse [M].
 8. **Isolate the ground of USB-powered bench gear from the analog chain**: a 40 mV offset appeared at the op-amp input with the
@@ -431,7 +438,7 @@ or two LO amplifiers, plus a filter for the half-frequency line; the PLL needs p
 Candidates [D] (IF amp tab): **ZX60-P103LN+** 50–3000 MHz, 15.6 dB at 1 GHz, NF 0.5, P1dB +22.4 dBm, 5 V 95 mA, input max +21 dBm;
 **ZX60-P162LN+** 700–1600 MHz, 22.5 dB at 1 GHz (21.1 at 1.2 GHz), NF 0.52, P1dB +19.9 dBm, 4 V 52 mA, input max +25 dBm;
 **ZX60-2534MA-S+** 43.5 dB but input damage at −15 dBm and compression from −24 dBm in: **unsuitable here**. None tested in the IF
-position; P103 and P162 were used as limiting amplifiers (section 8.1). **For the PCB:** one P162 leaves a −50 dBm radar at ≈22 mV of VENV
+position; P103 and P162 were used as limiting amplifiers (section 8.1). **For the PCB:** one P162 leaves a −50 dBm radar at ≈20 mV of VENV (with the splitter's measured 6.7 dB)
 against a 20 mV threshold; P162 + P103 gives ≈180 mV with no pad [C] (section 11). The drawing's PCB amplifiers (GALI-52+, ERA-33SM+) are
 not what we tested.
 
@@ -478,9 +485,11 @@ Full write-ups: [`comparator/PCB-NOTES.md`](comparator/PCB-NOTES.md) (start here
 |---|---|---|
 | DC levels, trip point, RF-off edges, detector pulses | Emmy, 2–9 Nov, clip leads | Oscillation at 27 MHz near the threshold; IN+ leaked ≈40 µA on 2 Nov |
 | Test B, trip point on the scope | Sofia, 18–24 Nov, probes and grabbers | Oscillation 44–94 MHz in a 40–160 mV zone, latching up to 100 mV away; IN+ bias 3.7 µA (normal) on 23 Nov |
-| Test C, alone | Sofia, 30 Nov, coax inputs, CGR-201 read-out | Trip ≈−2 mV, band 9 mV (−3 to +6 mV), same up and down; no latching in 36 of 36 |
-| Test C, with the detector, WB-SG1 1.1 GHz ≈0 dBm | Sofia, 30 Nov | 1 kHz pulses clean for any threshold +6 to +258 mV (pulse top +263 mV), 0.9–2.0 GHz; output stays high ≈1 µs after RF off at ≥100 kHz |
+| Test C, alone | Sofia, 30 Nov, coax inputs, CGR-201 read-out | Trip ≈−2 mV, band 9 mV (−3 to +6 mV), same up and down; no latching in 36 of 36. Trip and band are good to a few mV only (CGR-201) |
+| Test C, with the detector, WB-SG1 1.1 GHz ≈0 dBm | Sofia, 30 Nov | 1 kHz pulses clean for any threshold +6 to +258 mV (pulse top +263 mV) at 1.1 GHz; carriers of 0.9–2.0 GHz clean too, at the +20 mV threshold only; output stays high ≈1 µs after RF off at ≥100 kHz |
 | Test C, Pluto source | Sofia, 30 Nov | Stays high 0.25–0.65 µs (median 0.45); 1–3 spikes of 0.1–0.2 µs at each edge; 0.5 µs gaps not seen |
+
+**What stopped the oscillation is not known:** on 30 Nov the probes, the series parts and the long leads were all removed at once (Sofia).
 
 **For the PCB** (Sofia's notes): short direct input traces with no test points; capacitor at the IN− pin; 100 Ω across the LVDS pair at
 the FPGA; several 0.01 µF at the supply pin; decide hysteresis before layout (ADCMP605 sets it with one resistor); LVDS needs an FPGA LVDS
@@ -553,7 +562,8 @@ mixer ports, and scale the delay from the measurement, not from a velocity facto
 
 **Choosing the delay for the PCB** (Sorin's method, 20 Nov): ΔL_new = 24.7 cm × τ_new / 1.013 ns; steepest point at 2πf0τ + φ0 = (k + ½)π.
 For a 1.1 GHz centre: τ = 1.112 ns (k = 1), ΔL = 27.1 cm, ≈2.4 cm more on the RF arm [C, not verified: no run tested whether τ scales with
-ΔL once pads are in]. If the good range scales with the delay, anything ≈1.07–1.24 ns covers 1.0–1.2 GHz [C, draft]. 1.11 ns ≈ 19 cm of
+ΔL once pads are in]. If the good range scales with the delay, anything ≈1.07–1.24 ns covers 1.0–1.2 GHz [C, draft]. *12 Dec: not checked, and Sorin plans no more bench runs. The runs we have
+cannot settle it: with pads, the 7.6 and −1.4 cm runs cover less than half a cycle (a rough joint fit gave ≈2 cm instead of 2.4, not reliable [U]).* 1.11 ns ≈ 19 cm of
 trace on ordinary board material [C, U]. The drawing's 0.2 ns (90° at 1.1 GHz) is far too short for ±2 MHz over 200 MHz.
 
 **Reading quality** (14 Nov scope; 6 Dec ADC): noise ≈0.8 mV rms per scope sample (≈0.9 MHz) with the tone on; −36 to −57 dBm agree within ±2 MHz
@@ -598,7 +608,7 @@ needs a different input stage than the module, which has its own amplifier (draf
 | PD through the ADC | readable 1089–1291 MHz on codes 67–183; 0.58 code/MHz (1.7 MHz/code); 0.618 code/MHz at 1200–1210 MHz with 0.1 MHz steps resolved (42 ms records) |
 | Repeatability, drift | 0.47 code median sd between 19 passes (0.8 MHz); 1.1 code (≈1.8 MHz) overnight; +1.5 codes after the laptop's standby (cause not measured) |
 | Level independence | within 2 codes from −36 to −63 dBm; −68 compressed; ≤−81 dBm = tone off |
-| One 680 ns pulse (17 samples) | 1.45 codes rms = **2.35 MHz rms**; ≈1.2 MHz with the comb removed in software (estimate) |
+| 680 ns (17 samples) cut from a steady tone at −45 dBm: a best case for one pulse, no start-up | 1.45 codes rms = **2.35 MHz rms**; ≈1.2 MHz with the comb removed in software (estimate) |
 | Averaging for 1 MHz | ≈2 µs of samples; 6.8 µs → 0.28 MHz rms |
 | Interference | comb 71.7 kHz apart, strongest 1.178 and 1.250 MHz (16 and 14 mV at the stage input), present with the tone off and at every Pluto LO; one free-running oscillator (moved 889 ppm overnight); enters before the stage; source not known |
 | Tone off | code ≈164, **inside the range real signals use**: read only while the comparator is high |
@@ -653,7 +663,7 @@ Full write-ups: [`keying_switch/PCB-NOTES.md`](keying_switch/PCB-NOTES.md) (star
 | Test (Sofia, 7 Dec) | Result [M] |
 |---|---|
 | Loss on, 1.1 GHz | 1.00 dB against the board's through line (datasheet 0.8 typ, 1.25 max) |
-| Isolation off | ≈33 dB at 1.0, 31.8 at 1.1, 30.5 at 1.2 GHz (datasheet MSOP 37 typ, 31 min; LFCSP 40 typ, 34 min); +0.56 dB with J3 on 50 Ω |
+| Isolation off | ≈33 dB at 1.0, 31.8 at 1.1, 30.5 at 1.2 GHz (datasheet MSOP 37 typ, 31 min; LFCSP 40 typ, 34 min). Taken with 50 Ω on J3, so its 0.56 dB over an open J3 is already included. The board guide says J3 should be **grounded** for this chip: not tried |
 | CTRL threshold | 1.20–1.25 V, same up and down, no chatter |
 | Keying from the CGR-201, 10 ms | 220 of 220 sweeps correct |
 
@@ -712,6 +722,10 @@ Sorin, 25 Oct–9 Nov, SM200B over the air ([`radar_test/README.md`](radar_test/
 | Level at the antenna connector | ≥+8.7 dBm at 11.3 m (no foam); ≈+0.6 dBm at 15 m [M]; ≈−45.5 to −50.5 dBm at the 14.1 km horizon (two-ray, heights 4 m and 2 m assumed) [C] |
 | EIRP | 73.7 dBm worked out (Vivaldi 8 dBi assumed) vs 87.4 dBm specified |
 
+**Correction, 12 Dec, from the field photos: the radar has an open bar antenna about 1 m long, not the 18-inch dome of the specification used here.** Its beam needs about 60 m to form [C], and we measured at
+4–15 m, so the worked-out EIRP is too low by an unknown amount. The specified beam, gain, power and EIRP may belong to another model [U], and so may the horizon levels worked out from them. On 9 Nov its screen showed the
+6 nautical mile range, long pulse; Furuno gives that the same pulse as 24 nm [D].
+
 ![Radar pulse statistics](radar_test/plots/pulse_stats.png)
 
 ![Furuno link budget](phase_detector_calibration/pd_furuno_link_budget_19nov.png)
@@ -756,7 +770,8 @@ All from `design/DRAFT_pre_pcb_review_20261209.md` section 5 (check its tags the
 | ZX60-P162LN+ | −20.9 dBm, 22 mV (17 mV at 1.2 GHz) | 13 mV | 3 mV | 0 |
 | P162 + P103 | −5.3 dBm, ≈180 mV | 130 mV | −15.3 dBm, 52 mV | 10 mV |
 
-A +20 mV threshold needs ≈−21.5 dBm at the detector.
+A +20 mV threshold needs ≈−21.5 dBm at the detector. **The table uses the datasheet's 6.0 dB for the splitter; ours lost 6.7 dB [M]. Take 0.7 dB off every entry:** the one-P162 case becomes −21.6 dBm, ≈20 mV,
+so it sits at the threshold with no margin [C] (found by Sofia's Claude, 10 Dec).
 
 **Noise into the limiting amplifiers** (700–1600 MHz): bench ≈−84 dBm; with LNA and mixer ≈−69 dBm (−66 with the image band) [C]. The bench
 reading starts to move at −61 dBm Pluto, 23 dB above its noise; the same margin in the racon puts the limit at −59 to −56 dBm at the antenna with
@@ -768,7 +783,7 @@ LNA 22, mixer −7.72), i.e. at the bench's top tested level (−36 dBm) [C]. In
 
 **LO at each mixer:** ≈−6 dBm measured; best case one buffer ≈+8 dBm [C].
 
-**Frequency error for one reply** (limit ±1.5 MHz): one 680 ns pulse 2.35 MHz rms (≈1.2 without the interference) [M; estimate]; unknown level
+**Frequency error for one reply** (limit ±1.5 MHz): 680 ns of a steady tone 2.35 MHz rms (≈1.2 without the interference), a best case for one pulse [M; estimate]; unknown level
 (−36 to −54 dBm) ≈±1 MHz [M]; overnight drift 1.8 MHz [M]; 8-bit VCO steps over 200 MHz ±0.4 MHz [C]; VCO pulling when keyed unknown;
 temperature unknown. At 2.35 MHz rms ≈48 % of replies within ±1.5 MHz; at 1.2 MHz ≈79 % [C].
 
@@ -787,14 +802,15 @@ Each blocks a PCB decision (draft section 4 has the full list and the tests that
 
 1. LO power at each mixer at the frequency to be used; whether the ADF5355 box keeps its setting after a power cycle.
 2. The phase detector over all of 1.0–1.2 GHz with a longer delay (decided 9 Dec: longer delay, LO 8.3 GHz; section 1).
-3. Reading error and settling for real pulses of 50 ns–2 µs, after silence; the source of the 1.18/1.25 MHz comb.
+3. Reading error and settling for real pulses of 50 ns–2 µs, after silence (only radar test 42, 1 Nov, older setup); the source of the 1.18/1.25 MHz comb.
 4. The limiter's highest output at 9.4 GHz; LNA gain, compression and noise by cable.
 5. VCO frequency over a 60 µs reply, with the switch keyed into the real mixer; VCO 2nd harmonic.
 6. TX-to-RX antenna isolation; antenna gains.
 7. Anything against temperature (the drifts above are guessed to be thermal).
 8. Everything after the keying switch: TX mixer outputs, filter rejection 6–8.4 GHz, power amp.
 9. Comparator: hysteresis, chip, LVDS into the FPGA, false triggers with real front-end noise.
-10. Whether the 0.7 µs counts from the pulse's start or end.
+10. Whether the standard's 0.7 µs counts from the pulse's start or end (the SeaBeacon 2 counts from the end, section 10.4).
+11. The DAC → VCO drive: nobody has designed it. Like every other design choice and simulation, it is Prof. Gallicchio's agent's (Sorin, 12 Dec).
 
 ---
 

@@ -72,7 +72,7 @@ SETUP = """<pre class="diagram">
 
 RADAR = "".join([
     "<h2>Radar</h2>",
-    '<p class="sub">Furuno 1722C/NT X-band radar (NavNet VX1, 2.2 kW peak, 18 in radome) received over the air by a Vivaldi antenna and the Signal Hound SM200B, 25 Oct 2026. '
+    '<p class="sub">Furuno 1722C/NT X-band radar (NavNet VX1; 2.2 kW peak and an 18 in radome in the specification, but the 9 Nov photos show an open bar antenna about 1 m long, so the specification may be another model&rsquo;s) received over the air by a Vivaldi antenna and the Signal Hound SM200B, 25 Oct 2026. '
     "What the racon's limiter, LNA and mixer will be given.</p>",
     POWER,
     item("rad-pads", "Attenuator pads on the VNA: the 3, 6 and 10 dB &ldquo;8G&rdquo; pads",
