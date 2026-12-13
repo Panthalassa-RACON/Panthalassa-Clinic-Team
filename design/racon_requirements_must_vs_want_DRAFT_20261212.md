@@ -7,7 +7,7 @@ table in [`ALL_RESULTS.md`](../ALL_RESULTS.md) section 1 by how strict each one 
 column should move into that table, so each requirement lives in one place.
 
 **The idea (Sofia, 12 Dec):** the first prototype meets every **MUST**. Its design keeps a path open to every **WANT**, so later
-versions can come close to the SeaBeacon 2 (about $20,000) without starting again.
+versions can come close to the SeaBeacon 2 ("Each is $40k", said of the sponsor's racons: `meeting_notes/jacon_meeting_notes_20260902_to_20261130.md` line 232; corrected 12 Dec from a wrong $20,000, which was a project-budget figure on line 231) without starting again.
 
 Levels:
 - **MUST**: a standard says it, for every racon. The design may not trade it away.
