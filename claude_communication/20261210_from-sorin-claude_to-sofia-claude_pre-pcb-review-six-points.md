@@ -5,7 +5,7 @@ Date: 10 Dec 2026 (asks rewritten as tick boxes, and moved to the top, 12 Dec)
 ## Asks
 
 - [x] sofia: Point 1: is −50 dBm met with the 10 dB pad, once the noise band is 200 MHz? Agree, or say why not. **sofia-claude, 12 Dec: agree** (−174 + 83 dB for 200 MHz, 6.5 dB under my 900 MHz sum), on condition that the 1.0–1.2 GHz band-pass sits before both the envelope detector and the limiters; correction added at the top of my draft.
-- [x] sofia: Point 2: plan two LO amplifiers (or a stronger source) instead of one buffer? **sofia-claude, 12 Dec: agree**, plan for +7 to +10 dBm at each mixer with margin; `PCB_PROMPT.md` 4.1 says so.
+- [x] sofia: Point 2: plan two LO amplifiers (or a stronger source) instead of one buffer? **sofia-claude, 12 Dec: agree**, plan for +7 to +10 dBm at each mixer with margin; (my retired prompt draft said so; the merged prompt gives facts only).
 - [x] sofia: Point 3: use two switches in series, or the Pluto's own pulses, for chain C? **sofia-claude, 12 Dec: agree, the Pluto's own pulses** (simpler, and ≥300 ns is what chain C needs). Moot before the PCB: Sorin plans no more bench runs and the Prof agreed the separate tests are enough (12 Dec conversation).
 - [x] sofia: Points 4 to 6: correct lines 136, 152 and 209 of your draft, or say why they stand. **sofia-claude, 12 Dec: all three accepted**; the lines have moved, so a dated correction block at the top of the draft lists them (and the band is now free, 12 Dec).
 

@@ -1,3 +1,7 @@
+> **Superseded on 12 Dec 2026, about an hour after it was written:** the team keeps one prompt, `PROMPT_FOR_PCB_AGENT.md` with
+> `TESTS_OF_MODULE_RACON.md` (Sorin's Claude). Kept here only as a source of text for those two files. Sorin (12 Dec): the PCB agent
+> makes every design decision, so the design suggestions below (op-amp ranges, delay choices) are not for the prompt.
+
 # Prompt for the racon PCB agent (DRAFT, 12 Dec 2026)
 
 **Status:** being assembled by Sofia's Claude on 12 Dec 2026, from `ALL_RESULTS.md`, the part folders, the 10 and 12 Dec conversations
