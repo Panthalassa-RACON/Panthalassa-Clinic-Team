@@ -164,7 +164,7 @@ The **second mixer** is the same part as the first, and we expect it to behave t
 
 Seventeen rules that involve more than one part, each with its evidence: [`design/cross_block_pcb_rules.md`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/design/cross_block_pcb_rules.md). What our own agents know that is not in the write-ups: [`claude_context/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/claude_communication/claude_context). Our earlier ideas for the board, all optional: [`design/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/design).
 
-The signal levels in `simulations/` and in the old tables in `documentation/` are out of date. Please don't use them.
+**Out of date, don't use** [C, 12 Oct simulation]: every signal level in `simulations/`, and the levels between parts and the margins in `documentation/JACON_blockdiagram_layout.png`, `documentation/JACON_bench_delayline_flow.png`, `documentation/JACON_component_power_ratings.pdf` / `.docx` and `documentation/JACON_component_specs.xlsx`. They assume +3 dBm from the PLL; we estimate about −16 dBm. **Still right** in those same files: each part's datasheet maximum rating [D]. The JACON drawing (`documentation/racon_draft_design01b_drawing.pdf`) still shows the planned blocks, but its VCO tuning range is old: we measured 4.8 to 7.8 V, not 6 to 9.5 V [M]. `presentations/` holds slides for people, not design data.
 
 ## 6. What we ask of you
 
