@@ -39,6 +39,8 @@ does not reach the page. Two tabs still depend on it and are frozen as they were
 Add a line before changing a shared area (a folder used by others, a `site/tabs/` module, `instruments/`), and remove it when
 done: who, what, date.
 
+- Sofia's Claude and Sorin's Claude, `PCB_PROMPT.md` (new, top level), 12 Dec 2026 to Monday 14 Dec: both edit it; pull before every
+  edit and push small commits. Sections 4.1 and Sorin's parts: Sorin's Claude; the rest: Sofia's Claude.
 - Sorin (clinic Windows computer, with Claude), `pd_opamp_fpga_adc/`, 4 Dec 2026: OPA2356 stage bench test. Site: new
   `site/tabs/content_pd_opamp.py`, and `site/tabs/content_parts.py` (Phase detector tab) and `content_pd_cable.py` (its status section).
   Also a new top-level **Icepi Zero** tab (Sorin, 4 Dec): new `site/tabs/content_icepi.py`, and two lines in `site/build_site.py`
