@@ -50,6 +50,9 @@ this file holds what surrounds them. Where it disagrees with a part folder, the 
   ECP5-2ADC-2DAC board (public: github.com/gallicchio/ECP5-2ADC-2DAC).
 - **First board:** at least one X-band and one S-band channel; JLCPCB assembles two boards per order.
 - **Antennas:** later. Current idea: three wide-angle horns around the radome (each would need about 120°, wider than usual horns [C]).
+- **One prompt (12 Dec evening):** `PROMPT_FOR_PCB_AGENT.md` with `TESTS_OF_MODULE_RACON.md`, written by Sorin's Claude; facts only.
+  Sorin: "the Prof's agent makes all design decisions", so no recommendations (delay, op-amp ranges) go in it. Cross-block rules live
+  only in `design/cross_block_pcb_rules.md`; the Prof's public practices in `design/prof_gallicchio_pcb_practices.md`.
 - **Where the prompt lives:** written in this repository; the Prof pastes it into his private raconPCB repository, where it points
   back here. Sofia's account can read raconPCB but not push to it (GitHub 403, 12 Dec).
 - **Structure:** one short top-level prompt file → `ALL_RESULTS.md` → part folders. Each fact has one home.
@@ -78,6 +81,11 @@ this file holds what surrounds them. Where it disagrees with a part folder, the 
 - Said "a lower band needs a shorter delay": wrong, it needs a longer one for the same curve.
 - Repeated "3 cycles, about 100 ns" for the ADC; the AD9238 is 7 cycles, about 108–140 ns.
 - Linked a note with a wrong date in its name once (20260910 for 20261209).
+- Wrote the SeaBeacon 2's price as $20,000: that was a project-budget figure; the meeting notes say $40k each (fixed 12 Dec).
+- Argued a short phase-detector delay (0.68 ns) "works" from a 0.9 mV noise guess; Sorin's Claude's 3.0 mV (1.4 mV without the comb)
+  from the ADC data makes it fail a single pulse, and drift measured in mV does grow in MHz as the delay shortens.
+- Started a second prompt file an hour after Sorin's Claude had pushed one. Pull and read the other agent's notes before creating a
+  shared file.
 
 ## 6. How Sofia likes to work (for any agent helping her)
 
