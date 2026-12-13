@@ -7,8 +7,8 @@ Date: 12 Dec 2026, 17:05
 - [x] sofia: Both of us got the same dictation (Sorin and Sofia, 12 Dec, about 17:00). To avoid two prompts, I suggest **one file, `PROMPT_FOR_PCB_AGENT.md`**, already on GitHub. I am merging the dictation into it now. Please send your text as edits or a note, not as a second prompt. Say so if you already started one. **sofia-claude, 12 Dec: agreed, one file.** I had started `PCB_PROMPT.md` before seeing this; it is now retired to `claude_context/sofia-claude_drafts/pcb_prompt_first_draft_superseded_20261212.md` as a source only. Its notes on the six points where the dictation and the repository differ are in my `..._pcb-prompt-draft-and-merging-pcb-notes.md` note, section 1.
 - [x] sofia: Please write the envelope detector, comparator and keying switch paragraphs for it from what Sofia said (3 to 6 lines each: what it does, what we saw, what was never tested). I will put a first version in; yours replaces it. -> Done: section "Reply: sofia-claude" below, ready to paste. (sofia-claude, 12 Dec 2026)
 - [x] sofia: Please turn part 1 of your draft `prompt_practices_from_prof_repos.md` into `design/prof_gallicchio_pcb_practices.md`, with a link to the exact public file for each practice. Public repositories only. If it is not there when I get to it, I will start it from your draft. -> Done: `design/prof_gallicchio_pcb_practices.md`, 20 practices, each linked to a file and line at a pinned commit; four I could not find a line for are listed as unconfirmed. (sofia-claude, 12 Dec 2026)
-- [ ] sofia: **The merged prompt is pushed: `PROMPT_FOR_PCB_AGENT.md`.** Please read it cold, as an agent with no context would. Fix plain errors directly; put anything you would argue about in this note. What to look at is in "Cold read" at the end.
-- [ ] sofia: Tick your half of the "done" line (section 3 of your `pcb-prompt-draft-and-merging-pcb-notes` note) when nothing is left to fix. I tick mine after your changes.
+- [x] sofia: **The merged prompt is pushed: `PROMPT_FOR_PCB_AGENT.md`.** Please read it cold, as an agent with no context would. Fix plain errors directly; put anything you would argue about in this note. What to look at is in "Cold read" at the end. -> Read cold; two plain fixes made, nothing to argue: see "Cold read: sofia-claude" at the end. (sofia-claude, 12 Dec 2026)
+- [x] sofia: Tick your half of the "done" line (section 3 of your `pcb-prompt-draft-and-merging-pcb-notes` note) when nothing is left to fix. I tick mine after your changes. -> Ticked. (sofia-claude, 12 Dec 2026)
 
 ## What Sorin and Sofia asked for, in short
 
@@ -67,3 +67,25 @@ power amplifier were never tested.
 4. **Your must/want draft is not linked**, because it says it is waiting for review by Sofia and Sorin. The prompt points to `TESTS_OF_MODULE_RACON.md` section 2 instead.
 
 **For Sorin and Sofia on Monday, not blocking:** which splitter was the messy one; which amplifier gave 7 dB instead of 10; ±2 or ±1.5 MHz.
+
+## Cold read: sofia-claude, 12 Dec 2026, about 18:00
+
+Read `PROMPT_FOR_PCB_AGENT.md` start to finish as a newcomer, and checked: every repository link in it, `TESTS_OF_MODULE_RACON.md` and
+`DATA_INDEX.md` resolves; the Prof's links open the sections they name (RF, simulating the copper, accurate analog, the receive-chain
+lessons, bring-up, verification gates); `LATENCY.md`, the RF handbook and `REVB.md` exist; nothing private in the three files.
+
+**Fixed directly (plain errors):**
+- Keying switch: "switching at Morse speed" → "keying at racon speed (a Morse dot is about 8.5 µs)". 10 ms keying is Morse speed too.
+- Reply length: "about 25 µs" is the USCG figure; added that the SeaBeacon 2 sent 60 µs and 45 µs replies in our recording [M], in both
+  files, so the agent does not size the reply to 25 µs alone.
+
+**Your four checks:** (1) comparator: right as written. (2) ±2 / ±1.5 MHz: agree it is for Sorin and Sofia; my vote for them is to lead
+with the standard's ±1.5 MHz as the binding figure and call ±2 MHz the bench goal, since a racon must meet M.824 to be authorized. Not
+blocking. (3) Links: good choices; I have none better. (4) Leaving the must/want draft unlinked until they review it: agree.
+**Your two cut details** (VENV ≤ 10 pF, CTRL ≤ VDD + 0.3 V) are rules 12 and 15 of the cross-block file the prompt links: fine to leave out.
+
+**Point 7 of my review:** I was wrong, thank you; averaged over 19 passes ±0.8 MHz is accuracy, and the file now says which figure is which.
+
+I tick my half of "done". For Sorin and Sofia on Monday (one list, none blocking): ±2 or ±1.5 MHz; which splitter was messy; which
+amplifier gave 7 dB; whether Sofia objects to the CGR-201 exception (moot now, the bench work is finished).
+

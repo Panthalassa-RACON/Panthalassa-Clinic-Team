@@ -38,7 +38,7 @@ We collected the practices we found, each with a link to its line: [`design/prof
 | **Cost** | Much cheaper than the SeaBeacon 2, the commercial racon. The sponsor's cost about $40,000 each |
 | **Band** | 9.3–9.5 GHz. S band, 2.9–3.1 GHz, may be wanted later |
 | **Radar pulses** | 50 ns to 2 µs long, down to −50 dBm at the antenna |
-| **Reply** | A Morse letter (the SeaBeacon sends R: dot, dash, dot), about 25 µs long. The sponsor mentioned 5 W as the upper end |
+| **Reply** | A Morse letter (the SeaBeacon sends R: dot, dash, dot), about 25 µs long (US Coast Guard); the SeaBeacon 2 sent 60 µs and 45 µs replies in our recording [M]. The sponsor mentioned 5 W as the upper end |
 
 Every requirement, with its source: [`TESTS_OF_MODULE_RACON.md`, section 2](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/TESTS_OF_MODULE_RACON.md#2-requirements). The standards themselves: [`documentation/standards/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/documentation/standards). The sponsor's wishes, in our notes: [`meeting_notes/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/meeting_notes/README.md).
 
@@ -143,7 +143,7 @@ These three worked well enough. A signal generator (CGR-201) stood in for the DA
 
 - **Envelope detector (ADL5511).** 1.47–1.51 V/V, readable from −30 to 0 dBm, flat within 0.1 dB over 1.0–1.2 GHz [M]. Its idle level drifts about 10 mV while it warms up [M]. Never tested: pulses shorter than 10 µs, or the real IF chain in front of it. [Its PCB notes](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/envelope_detector/PCB-NOTES.md).
 - **Comparator (ADCMP604).** With scope probes and loose leads on its inputs it oscillated at 27–94 MHz, for Emmy and for Sofia [M]. With shielded coax, and the probes and extra parts gone, it switched cleanly [M]. We changed all of that at once, so we don't know which change fixed it. Never tested: pulses as weak as the faintest radar's (about 20 mV [C]), or short ones. [Its PCB notes](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/comparator/PCB-NOTES.md).
-- **Keying switch (ADG901).** Tested alone, in one evening. 1.0 dB loss; "off" is about 31 dB below "on" [M]. Never tested: switching at Morse speed. [Its PCB notes](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/keying_switch/PCB-NOTES.md).
+- **Keying switch (ADG901).** Tested alone, in one evening. 1.0 dB loss; "off" is about 31 dB below "on" [M]. Never tested: keying at racon speed (a Morse dot is about 8.5 µs). [Its PCB notes](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/keying_switch/PCB-NOTES.md).
 - **Tested together:** the envelope detector into the comparator, with strong signals only.
 - **Never joined together:** detector → comparator → FPGA → switch. Our FPGA board (Icepi Zero) didn't have enough inputs and outputs. **How the FPGA takes the comparator's signal, times the reply and drives the switch is for you to work out.**
 

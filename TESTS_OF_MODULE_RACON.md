@@ -28,7 +28,7 @@ drive the VCO at."
 | Radar pulse | 50 ns to 2 µs | ITU-R M.824-4 |
 | Weakest radar | −50 dBm | SeaBeacon 2 sheet |
 | Transmit power | SeaBeacon 2: 1 W into a 6 dBi antenna. Sponsor: "5 watts at the upper end for the transmit pulses" | sheet; 3 Sep notes |
-| Reply length | about 25 µs (USCG); SeaBeacon 2: 4–80 µs, scaled by the radar's pulse length | [D] |
+| Reply length | about 25 µs (USCG); SeaBeacon 2: 4–80 µs, scaled by the radar's pulse length; in our recording 59.8 µs, and 0.75 times that [M] | [D], [M] |
 | Ready again | within 100 µs after a reply | ITU-R M.824-4 |
 
 All of them with sources: [ALL_RESULTS.md, section 1](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/ALL_RESULTS.md#1-the-racon-in-one-page) ·
