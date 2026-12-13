@@ -3,6 +3,15 @@
 > **⚠️ DRAFT: TO REVIEW.** Written by Claude for Sofia on 9 Dec 2026, from the bench data, the website, the datasheets and the racon standard.
 > Physics and engineering only, no code. Nothing in anyone's data or conclusions was changed. Points about Sorin's and Emmy's work are questions for them, not corrections.
 
+> **Corrections, 12 Dec 2026 (Sofia's Claude), accepted from Sorin's Claude's 10 Dec note** (`claude_communication/20261210_from-sorin-claude_to-sofia-claude_pre-pcb-review-six-points.md`;
+> reasoning in `ALL_RESULTS.md` section 3). The text below is left as written. (1) Sensitivity: with a 1.0–1.2 GHz band-pass before the
+> detector and limiters the noise band is 200 MHz, not 900 MHz, so −50 dBm at the antenna is met with the 10 dB pad (about −55 to −52 dBm).
+> (2) One LO buffer is probably not enough: plan two LO amplifiers or a stronger source. (3) Chain C: the ADG901 alone leaves the limiters
+> reacting between pulses; use the Pluto's own pulses. (4) Decision 1 was taken on 9 Dec (longer delay, LO 8.3 GHz) and widened on 12 Dec
+> (the band is free); no IF part was tested above 1.2 GHz, so 1130–1330 MHz is not "no problem" for the other blocks. (5) The op-amp stage
+> as built reads 1089–1291 MHz, not 1130–1330 MHz. (6) The VCO curve: Sorin's 7 Dec sweep matches the 4 Oct one within 0.1 V; a clean
+> ±0.5 MHz table is still missing.
+
 **How sure each number is:** **[M]** measured on our bench · **[D]** from a datasheet or the standard · **[C]** calculated here from M and D, so check it ·
 **[U]** unverified: general knowledge or a guess.
 
