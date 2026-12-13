@@ -25,13 +25,13 @@ All at VDD 2.5 V, about −5 dBm or less into the switch.
 | Finding | Number and conditions | Applies to |
 |---|---|---|
 | Loss when on | 1.00 dB at 1.1 GHz, compared with the board's through line | **PCB** |
-| Isolation when off | about 33 dB at 1.0 GHz, 31.8 dB at 1.1, 30.5 dB at 1.2 | **unknown**: the evaluation board may lower it (section 5) |
+| Isolation when off | about 33 dB at 1.0 GHz, 31.8 dB at 1.1, 30.5 dB at 1.2. The README's "on/off ratio" (32.1 → 29.6 dB) is the same measurement less the 1 dB on-state loss, not a second result | **unknown**: the evaluation board may lower it (section 5) |
 | CTRL threshold | between 1.20 and 1.25 V, the same up and down, no chatter | **PCB** |
-| Keying | 220 of 220 sweeps correct, CTRL changing every 10 ms | **PCB** for Morse speeds |
+| Keying | 220 of 220 sweeps correct, CTRL changing every 10 ms | **not shown at racon speed**: a racon's Morse dot is about 8.5 µs (SeaBeacon 2 [M]), about 1000 times faster. Switching time (K6; datasheet 3.6 / 5.8 ns on / off) was not measured |
 
 **What this means for the board:**
 
-1. **CTRL must never be above VDD** (2.5 V). A 3.3 V FPGA pin needs a 2.5 V bank or a divider: 1 kΩ / 2.2 kΩ gives 2.3 V, about 1 V above the threshold.
+1. **Keep CTRL at or below VDD** (2.5 V): our margin. The datasheet's absolute maximum is VDD + 0.3 V (2.8 V), and 0.3 V while VDD is off. A 3.3 V FPGA pin needs a 2.5 V bank or a divider: 1 kΩ / 2.2 kΩ gives 2.3 V, about 1 V above the threshold.
 2. **CTRL must never float.** FPGA pins may float or be pulled up during start-up, so plan a pull-down that keeps the switch off. *Unverified: what the ECP5 does at power-up.*
 3. **Put a pad between the VCO and the switch.** The limit is +7 dBm with no DC on the RF line, and our VCO gave +4.8 to +7.4 dBm,
    so 3 dB is enough for **our** VCO. Its datasheet allows up to +12 dBm, so plan **5 dB or more**. A bigger pad also keeps the VCO's frequency steadier when the switch changes its load.

@@ -21,7 +21,7 @@ formally confirmed it for the PCB.
 | Useful input range | −30 to 0 dBm measured (0 dBm was the Pluto's limit; the chip is rated to +17 dBm) | **PCB** |
 | Gain | 1.47–1.51 V/V from −10 to 0 dBm, 1.1 GHz, CW | **PCB** |
 | Weak signals read low | below about −15 dBm, VENV falls under the straight line: about 2 dB low at −20 dBm, 5 dB low at −30 dBm. Choose thresholds from the measured curve | **PCB** |
-| Flat over the band | within 0.1 dB from 1.0 to 1.2 GHz, so one threshold works for every radar from 9.3 to 9.5 GHz | **PCB** |
+| Flat over the band | within 0.1 dB from 1.0 to 1.2 GHz: the **detector alone** gives the same VENV for the same IF level anywhere in that band. The chain ahead of it is not flat: with one ZX60-P162LN+ a −50 dBm radar gives about 22 mV at 1.0 GHz and 17 mV at 1.2 GHz [C, `comparator/PCB-NOTES.md` item 3], so the threshold's margin changes across the band. Which radar frequencies land on 1.0–1.2 GHz depends on the LO, now open (12 Dec) | **PCB** for the detector |
 | Idle level | about 1.14 V with no RF. It fell about 10 mV while warming up (1.148 → 1.138 V), then stayed within 1–2.4 mV | **PCB** |
 | Pulses | 10 and 100 µs pulses reach the CW level within 1–3 %, none missed; between pulses VENV is back within 3.5 mV of idle | **PCB** for pulses this long |
 | Noise with no signal | about 2 mV rms, as read by the CGR-201 (good to a few mV) | **unknown**: much of it may be the CGR-201 |
@@ -54,7 +54,7 @@ formally confirmed it for the PCB.
 
 **The output stays high after the RF stops.**
 - What happened: with a +20 mV threshold, the comparator's output stayed high 0.25–0.65 µs (median about 0.45 µs) after the RF went off (Pluto, 1.1 GHz, 0 dBm, 30 Nov).
-- Cause: *Unverified: it could be the detector's fall, the comparator or the Pluto's own edge (0.65 µs); nobody has looked at VENV on a fast scope.*
+- Cause: *Unverified: it could be the detector's fall, the comparator, the Pluto's own edge (0.65 µs), or VENV driving far more than its 10 pF limit through coax (section 6); nobody has looked at VENV on a fast scope.*
 - Fix: none yet.
 - For the PCB: do not count on separating pulses less than about 1 µs apart until this is understood.
 - Data: `comparator/COMPARATOR-TEST-C-SOFIA.md`, result 4.
@@ -77,11 +77,11 @@ What the evaluation board has (datasheet Table 5), which is the circuit we teste
 | Supply (VPOS) | 100 pF and 0.1 µF, as close to the pin as possible |
 | FLT4 (VRMS averaging) | 0.1 µF to the supply |
 | FLT1 | 100 pF to ground |
-| FLT2, FLT3 | nothing fitted. The datasheet asks for extra capacitors below 1 GHz, and our band starts right at 1.0 GHz |
+| FLT2, FLT3 | nothing fitted. The datasheet asks for extra capacitors below 1 GHz; our tests (1.0–1.2 GHz) start right at 1.0 GHz, and the PCB's IF band is open (12 Dec), so fit them if it goes lower |
 | VENV | 0 Ω in series, with an empty place for a capacitor (R19, C8) |
 | ENBL | high = on |
 
-- VENV: at least 500 Ω and at most 10 pF of load, so a short trace straight to the comparator.
+- VENV: at least 500 Ω and at most 10 pF of load [D], so a short trace straight to the comparator. **On the bench it was far over that:** VENV ran through coax into the CGR-201 and the comparator (on the order of 100 pF per metre of coax [U]), so our pulse edges may be slower than a PCB's (see section 5).
 - Keep the R19/C8 places on the PCB: they allow a low-pass filter on VENV if the comparator needs one.
 - Exposed pad to ground. Leave the NC pins (6, 7, 8, 12, 13) unconnected.
 

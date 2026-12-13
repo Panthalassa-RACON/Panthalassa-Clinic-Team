@@ -13,15 +13,15 @@ Datasheet and board guide: `datasheets/ADG901.pdf` (Rev. D), `datasheets/EVAL-AD
 | M0 power-up | supply display 0.00 A, at times 0.01 A (10 mA steps) | pass; the 0.01 A flicker is not explained |
 | M1 on-state loss, 1.1 GHz | 1.00 dB (datasheet at 1 GHz: 0.8 typical, 1.25 max) | pass |
 | M2 off-state isolation, 1.1 GHz | 31.8 dB; about 33 dB at 1.0 GHz, 30.5 dB at 1.2 GHz | **within the datasheet** where it has a limit: at 1 GHz our MSOP package is 31 dB minimum, 37 dB typical. Below the plan's first limit of 35 dB, which was too strict |
-| M3 keying, CTRL toggled every 10 ms | 20/20 sweeps, then 200/200 (7225 CTRL changes) | pass |
+| M3 keying, CTRL toggled every 10 ms | 20/20 sweeps, then 200/200 (7225 CTRL changes) | pass at 10 ms; a racon's dot is about 8.5 µs, not tested at that speed |
 | K4 CTRL threshold | on and off between 1.20 and 1.25 V, no chatter | pass |
-| On/off ratio, 1.0 to 1.2 GHz | 32.1 → 29.6 dB | recorded |
+| On/off ratio, 1.0 to 1.2 GHz | 32.1 → 29.6 dB | recorded; this is M2's isolation less the 1 dB on-state loss, not a separate result |
 
 **Not done:** loss and isolation on the VNA (K1, K2), match (K3), switching speed (K6; datasheet 3.6 / 5.8 ns), control
 feedthrough (K7), and the chain ED → comparator → FPGA → switch (K8).
 
 **For the PCB** (full list: `PCB-NOTES.md`):
-- CTRL must not exceed VDD + 0.3 V: with VDD at 2.5 V, a 3.3 V FPGA pin needs a divider or a 2.5 V bank.
+- CTRL must not exceed VDD + 0.3 V (datasheet absolute maximum; `PCB-NOTES.md` keeps it at or below VDD as margin): with VDD at 2.5 V, a 3.3 V FPGA pin needs a divider or a 2.5 V bank.
 - RF input at most +7 dBm with no DC bias. The VCO measured +4.8 to +7.4 dBm, so a pad is needed.
 - The LFCSP package has better specified isolation at 1 GHz (34 dB minimum, 40 dB typical) than the MSOP we tested.
 - Ground every GND pin well. On the bench J3 was open, then had 50 Ω; the board guide says to ground it for this chip. *Unverified:* this may be

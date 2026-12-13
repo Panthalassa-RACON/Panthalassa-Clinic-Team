@@ -1,7 +1,7 @@
 # comparator/: ADCMP604 comparator bench tests
 
 The comparator decides "radar pulse present" from the envelope detector's output (VENV above a threshold). Chip:
-Analog Devices ADCMP604 on the EVAL-ADCMP604BKSZ board (LVDS output, 100 Ω across OUT+/OUT−). The design drawing
+Analog Devices ADCMP604 on the EVAL-ADCMP604BKSZ board (LVDS output; the board has no resistor across OUT+/OUT−, so our tests added 100 Ω externally). The design drawing
 calls for the ADCMP600. Website: the Comparator tab.
 
 ## Who and when

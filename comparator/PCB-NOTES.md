@@ -21,15 +21,15 @@ Datasheet: `datasheets/ADCMP604.pdf` (Rev. C, also covers the ADCMP605).
 
 ## 3. Key findings
 
-Voltages are IN+ minus IN−. CGR-201 readings are good to a few mV; absolute levels are from a DMM.
+Voltages are IN+ minus IN−. The levels were set by CGR-201 generators; their scale comes from a DMM map of the board (three DMM readings of IN+ − IN−, straight line, residuals ≤ 1 mV: `data/cmp_board_cal_20261130.json`). The CGR-201s drift and are noisy by a few mV, so every trip level below is good to a few mV.
 
 | Finding | Number and conditions | Applies to |
 |---|---|---|
-| Trip point | about −2 mV (30 Nov, DMM) | **PCB** |
-| Switching band | about 9 mV wide (−3 to +6 mV), the same up and down; clean outside it (coax inputs, no probes) | **unknown**: includes the CGR-201's 2–3 mV rms noise, and the CGR-201 cannot see anything faster than about 5 MHz |
+| Trip point | about 0 ± 4 mV: −2 mV by the DMM directly across the inputs at the code where it switched (bench log, 30 Nov); +2 to +4 mV where the output is high half the time, in the three staircases on the DMM map (re-read 12 Dec from `data/cmp_cgr_sweep_20261130_154807/160011/161216.csv`). Within the ±5 mV offset spec either way | **PCB** |
+| Switching band | about 9 mV wide (−3 to +6 mV; mixed readings seen from −3.4 to +7.5 mV), the same up and down. The trip point is not its middle because the two numbers come from different methods (row above); clean outside it (coax inputs, no probes) | **unknown**: includes the CGR-201's 2–3 mV rms noise, and the CGR-201 cannot see anything faster than about 5 MHz |
 | Latching | none in 36 of 36 checks with coax inputs. With probes and loose leads it latched | **PCB** (layout) |
-| With the detector, 1 kHz pulses | every pulse caught, no extras, for any threshold from +6 to +258 mV under a +263 mV pulse (1.1 GHz, about 0 dBm) | **PCB** for pulses this long |
-| Other carriers | same result at +20 mV from 0.9 to 2.0 GHz | **PCB** |
+| With the detector, 1 kHz pulses (500 µs on, 500 µs off) | every pulse caught, no extras, for any threshold from +6 to +258 mV under a +263 mV pulse (1.1 GHz, about 0 dBm) | **PCB** for strong, long pulses only. Every test with the detector used about 0 dBm (a 263 mV pulse); the weakest radar gives about 20 mV (item 3 below), and no pulse that small, nor any shorter than 2.5 µs, was tested |
+| Other carriers | same result from 0.9 to 2.0 GHz, at one level (about 0 dBm) and one threshold (+20 mV) | **PCB** at that level only |
 | Threshold too near the pulse top | within about 8 mV of the top: extra edges, then missed pulses | **PCB** |
 | 0.45 µs stretch, and spikes at the edges | see section 5 | **unknown** |
 
@@ -45,7 +45,7 @@ Voltages are IN+ minus IN−. CGR-201 readings are good to a few mV; absolute le
 
 | | Datasheet | Measured | Conditions |
 |---|---|---|---|
-| Offset | within ±5 mV | about −2 mV | 30 Nov |
+| Offset | within ±5 mV | about 0 ± 4 mV (−2 mV by DMM, +2 to +4 mV from the staircases: section 3) | 30 Nov |
 | Supply current | 15 mA typical, 21 mA max | about 12 mA | 3.30 V |
 | Output swing (VOD) | 245–445 mV, 350 typical | 379 mV (DMM, 30 Nov) | 100 Ω load |
 | Output common mode | 1.125–1.375 V | 1.225 V (DMM, 30 Nov); about 1.30 V earlier (scope, 18–23 Nov) | the 80 mV difference is not explained |
