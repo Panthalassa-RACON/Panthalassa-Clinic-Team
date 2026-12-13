@@ -11,6 +11,7 @@ Mostly made by Sorin (with Claude), Oct 2026. Datasheets are in `datasheets/`, n
 | `JACON_blockdiagram_layout.png`, `JACON_bench_delayline_flow.png` | Block diagrams with signal levels |
 | `specs.py`, `make_*.py` | Source data and scripts for the files above |
 | `photos/` | Catalog photos of the parts. Two pairs are the same picture, so one of each is wrong: P103LN and P162LN; ZX05-14LH and ZX05-30W |
+| `how_to_read_the_4tb_drive.md` | How the 4 TB drive of raw recordings is formatted, and how to open it on Linux, Windows and Mac (13 Dec 2026) |
 | `racon_docs/` | SeaBeacon 2 racon: specs and wiring |
 | `standards/` | The racon standards: ITU-R M.824-4, IMO A.615(15), NAVSAC 16-01, IALA R0101 Ed. 3.0 (10 Dec 2026) |
 | `reports/` | Phase detector calibration and VCO step response, 10 Oct 2026 |

@@ -15,6 +15,7 @@ them, and the engineering notes website. The next goal is one PCB.
 | What the module tests showed, in short: requirements, results, what is untested | [`TESTS_OF_MODULE_RACON.md`](TESTS_OF_MODULE_RACON.md) (12 Dec 2026) |
 | Every result in one file (for the PCB design) | [`ALL_RESULTS.md`](ALL_RESULTS.md): every part, every test, lookup tables, theory against measurement, links to the data and plots (9 Dec 2026) |
 | **Find a data file** | [`DATA_INDEX.md`](DATA_INDEX.md): search by part, wiring or column name with `python tools/find_data.py`, and how to load each kind (12 Dec 2026) |
+| **Open the 4 TB drive** (raw recordings) | [`documentation/how_to_read_the_4tb_drive.md`](documentation/how_to_read_the_4tb_drive.md): it is formatted for Linux, so Windows and macOS need an extra step (13 Dec 2026) |
 | Design the PCB | Start with [`design/DRAFT_pre_pcb_review_20261209.md`](design/DRAFT_pre_pcb_review_20261209.md) (what to test and decide first), then the rest of `design/` and each part's `PCB-NOTES.md` (so far: envelope detector, comparator, keying switch; all drafts to review) |
 | Choose the phase detector's band and the op-amps | [`design/phase_detector_band_and_op_amps.md`](design/phase_detector_band_and_op_amps.md) (draft, 10 Dec 2026) |
 | Find one part's data | Its folder, under "One part each" below; start with its `README.md` |

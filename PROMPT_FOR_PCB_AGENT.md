@@ -95,7 +95,7 @@ python tools/find_data.py vco vt --columns
 
 This searches all 772 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
 
-About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive that Sorin has. `DATA_INDEX.md` lists what is on it and where. If you need something from it, ask Sorin.
+About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive that Sorin has. `DATA_INDEX.md` lists what is on it and where. If you need something from it, ask Sorin. The drive is formatted for Linux (ext4), so on Windows or a Mac it looks empty, or the computer offers to format it. Never let it. [How to open it on each system, and what to do if it doesn't show up](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/documentation/how_to_read_the_4tb_drive.md).
 
 Two recordings to test a design against, both on GitHub:
 
