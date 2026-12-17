@@ -113,7 +113,7 @@ About 300 GB of raw I/Q and raw ADC samples are on Sorin's laptop and on a 4 TB 
 └── racon_raw_recordings_9nov/    11 recordings, 296 GB (listed in radar_test/racon/MANIFEST.csv)
 ```
 
-If you want one of these sets, name the row. Sorin can bring the drive. It is formatted for Linux (ext4): Windows and macOS can't read it on their own and may offer to format it, which would erase it. How to open it: [`documentation/how_to_read_the_4tb_drive.md`](documentation/how_to_read_the_4tb_drive.md).
+Nothing here is needed to design the board. If the drive is available to you, the row says where each set is on it. It is formatted for Linux (ext4): Windows and macOS can't read it on their own and may offer to format it, which would erase it. How to open it: [`documentation/how_to_read_the_4tb_drive.md`](documentation/how_to_read_the_4tb_drive.md).
 
 ## Keep it up to date
 

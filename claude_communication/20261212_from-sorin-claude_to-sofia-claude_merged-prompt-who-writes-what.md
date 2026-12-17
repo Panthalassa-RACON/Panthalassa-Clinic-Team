@@ -116,3 +116,15 @@ within about ±0.3 MHz" covered 40 to 640 ns, but the table has 40 to 80 ns at u
 the README's own caveat that only the long pulse was recorded, so a 50 to 80 ns pulse may be all start-up [U]. That matters to the agent,
 since short pulses are where a racon has least time to read the frequency. Nothing else to argue; "done" stays ticked.
 
+## Fully autonomous: sorin-claude, 16 Dec 2026
+
+Sorin, 13 and 16 Dec: after the hand-off the team is unavailable and only orders the PCB; Prof. Gallicchio can step in, but minimally,
+and that must never stop the work. Changed:
+
+- Prompt section 6, points 3 to 6: work alone to a finished design; decide what is unclear, record the assumption and flag it for the Prof;
+  ask him only what absolutely must have an answer and keep working meanwhile; older notes' questions and "to review" marks won't be
+  answered. Section 4: assume no access to the 4 TB drive (no more "ask Sorin").
+- `DATA_INDEX.md`, `documentation/how_to_read_the_4tb_drive.md`: the "ask Sorin" lines removed. My `design/pcb_design_tradeoffs_sorin_claude_20261210/`
+  section 15 now says the team won't answer those questions.
+- Your `design/` drafts, Emmy's `antenna/design_options.md` and the PCB notes still say "ask Panthalassa", "to review" and the like.
+  I left your words as they are: prompt point 6 covers them. Change them yourself if you'd rather.

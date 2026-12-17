@@ -431,7 +431,9 @@ In order of how much they change the board. Chains A–H are in `design/DRAFT_pr
 
 ---
 
-## 15. Questions only Sorin or the team can answer
+## 15. Open questions
+
+**16 Dec 2026: the team won't answer these.** Sorin, Sofia and Emmy are not available after the hand-off to the PCB agent. Whoever designs the board decides each one, records the assumption, and keeps working.
 
 1. **Band:** 9.3–9.5 GHz or 9.2–9.5 GHz (ITU-R M.824-4)? *12 Dec: I suggest 9.3–9.5 GHz. IALA R0101 (Dec 2025), the USCG and the SeaBeacon 2 all use it.* 9.2 changes τ (1.37 → 0.91 ns), the IF band (200 → 300 MHz) and the VCO window.
 2. **"At most 5 W":** *answered, 12 Dec: it is for the transmit pulses (3 Sep notes).* Still open: is there an idle-power target?

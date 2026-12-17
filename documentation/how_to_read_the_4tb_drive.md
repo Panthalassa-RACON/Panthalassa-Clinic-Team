@@ -72,7 +72,7 @@ Microsoft's own page: https://learn.microsoft.com/en-us/windows/wsl/wsl2-mount-d
 
 **We haven't tried this drive on a Mac.** macOS has no ext4 support and will say the disk isn't readable: choose **Ignore** or **Eject**, never Initialize. Two ways that should work:
 
-- Use a Linux computer, or ask Sorin to copy what you need. This is the safer one.
+- Use a Linux computer. This is the safer one.
 - On an Apple Silicon Mac, [anylinuxfs](https://github.com/nohajc/anylinuxfs) opens ext4 disks. Install it as its page says, find the disk with `diskutil list`, then open it read-only: `sudo anylinuxfs /dev/diskNs1 -o ro`, with your own disk number in place of N.
 
 ## If it doesn't show up
@@ -88,7 +88,7 @@ Work down this list. None of these steps writes to the drive.
    ```
    The first line should answer `LABEL="sabrent4tb"` and `TYPE="ext4"`. Tested on 13 Dec on an empty disk image made with the same commands, in both sector sizes.
 4. **Mounting fails and mentions the journal**, which can happen if it was unplugged while in use: `sudo mount -o ro,noload /dev/disk/by-label/sabrent4tb /mnt/sabrent4tb`.
-5. **Any other error:** stop and ask Sorin. Don't run `fsck` with repairs on it. Sorin's laptop still has the original files, so nothing is lost and the drive can be made again.
+5. **Any other error:** stop and leave the drive as it is. Don't run `fsck` with repairs on it. Sorin's laptop still has the original files, so nothing is lost and the drive can be made again.
 
 ## Once it is open
 

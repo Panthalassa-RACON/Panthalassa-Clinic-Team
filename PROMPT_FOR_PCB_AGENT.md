@@ -95,7 +95,7 @@ python tools/find_data.py vco vt --columns
 
 This searches all 772 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
 
-About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive that Sorin has. `DATA_INDEX.md` lists what is on it and where. If you need something from it, ask Sorin. The drive is formatted for Linux (ext4), so on Windows or a Mac it looks empty, or the computer offers to format it. Never let it. [How to open it on each system, and what to do if it doesn't show up](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/documentation/how_to_read_the_4tb_drive.md).
+About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive. Everything on GitHub was made from them, and GitHub is enough to design the board, so assume you don't have the drive. If Prof. Gallicchio has it, `DATA_INDEX.md` says where each set is on it. The drive is formatted for Linux (ext4), so on Windows or a Mac it looks empty, or the computer offers to format it. Never let it. [How to open it on each system, and what to do if it doesn't show up](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/documentation/how_to_read_the_4tb_drive.md).
 
 Two recordings to test a design against, both on GitHub:
 
@@ -170,5 +170,7 @@ Seventeen rules that involve more than one part, each with its evidence: [`desig
 
 1. Design the racon that meets section 2.
 2. Write your own simulations, with our data to check your models against, and say what decided each choice.
-3. Make every decision you can, and write down why. If one needs us or the sponsor, note your best guess and carry on with it.
-4. If you need a fact we may have but didn't write down, ask Sorin or Sofia. The bench work is finished, so please assume a measurement can't be repeated.
+3. **Work on your own, from start to finished design.** Sorin, Sofia and Emmy won't be available after this hand-off: we will only order the board. Don't wait for us, and don't leave anything that needs our answer.
+4. **When something is unclear, decide it yourself.** Make a reasonable assumption, write down why and what would change it, flag it to bring up with Prof. Gallicchio later, and keep working. Keep all of these in one list. The same goes for a fact that isn't in our files: the bench work is finished, so no measurement can be repeated.
+5. **Prof. Gallicchio can step in, but keep that to a minimum.** Ask him only what absolutely must have an answer, and never stop for it: carry on with everything that doesn't depend on that answer.
+6. **Older notes in our repository** mention reviews, drafts "to review", or questions for Sorin, the team, the Prof or Panthalassa. They were written for us before this hand-off and won't be answered: treat each one under point 4. The `CLAUDE.md` files and the notes in `claude_communication/` (apart from `claude_context/`, linked in section 5) are rules and notes for our own agents, not for you.
