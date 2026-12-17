@@ -71,8 +71,7 @@ Tags: **[M]** measured on our bench, **[D]** datasheet, **[C]** calculated, **[U
 
 Full calculation, and the tests that would settle both (chains A, B and F): `design/DRAFT_pre_pcb_review_20261209.md`.
 
-**Don't use signal levels from `documentation/` for the PCB.** They assume +3 dBm from the PLL (we estimate about −16 dBm) and
-6 to 9.5 V of VCO tuning (measured: 4.8 to 7.8 V). The 12 Oct simulations were removed on 16 Dec 2026 (still in the git history).
+**Don't use** the VCO tuning of 6 to 9.5 V on the JACON drawing (measured: 4.8 to 7.8 V). Our September block diagrams, power ratings and specs table, whose levels came from our LTspice model (also removed), were removed on 16 Dec 2026 (still in the git history).
 
 ## D. Where each block's own PCB notes are
 

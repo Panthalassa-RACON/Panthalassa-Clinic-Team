@@ -126,7 +126,6 @@ RULES = [
     (RC + r"data/", "commercial racon", "Every pulse and reply element found in one recording, before the statistics", CHAIN, NOW),
     (RC + r"raw_meta", "commercial racon", "Recorder settings and lost-sample log (the antenna and distances inside are wrong: use MANIFEST.csv)", CHAIN, LOG),
     (r"racon_raw_md5", "commercial racon", "Checksums of the raw recordings", "", LOG),
-    (r"documentation/JACON_component", "whole racon", "Component list with datasheet values, October", "datasheet values", OLD),
 ]
 
 # Only on Sorin's laptop and the 4 TB drive: (place on the drive, size, part, what, setup, use, layout)

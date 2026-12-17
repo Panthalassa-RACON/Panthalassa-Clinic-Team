@@ -122,4 +122,3 @@ Full list: [ALL_RESULTS.md, section 12](https://github.com/Panthalassa-RACON/Pan
   the first board would hold at least one X-band and one S-band channel; every stage should be testable without disturbing it, perhaps with a test version of the board.
 - We have no S-band radar. The ADALM-Pluto can make test pulses at 2.9–3.1 GHz [D].
 - Whether the standard counts its 0.7 µs from the start or the end of the pulse: it does not say.
-- Signal levels in the old power tables and drawings in `documentation/` are out of date: they assume +3 dBm from the PLL, and we estimate about −16 dBm.

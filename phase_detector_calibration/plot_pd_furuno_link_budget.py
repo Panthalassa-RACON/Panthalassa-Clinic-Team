@@ -1,6 +1,6 @@
 """How far away must the Furuno be for its pulses to clear the phase detector's threshold? (Sorin, 19 Nov)
 Link: Furuno 1722C, 2.2 kW peak (63.4 dBm), 9402.6 MHz (measured 25 Oct), main beam 5.2 x 25 deg -> gain 10 log(41253 / (5.2 x 25)) - 1 dB
-(efficiency guess) = 24 dBi. Our side, from documentation/make_blockdiagram.py and specs.py: horn 10-15 dBi, limiter 0.5 dB (assumed),
+(efficiency guess) = 24 dBi. Our side, from documentation/make_blockdiagram.py and specs.py (removed 16 Dec 2026, in the git history): horn 10-15 dBi, limiter 0.5 dB (assumed),
 ZX60-5123LN+ LNA +22.0 dB, ZX05-14LH-S+ mixer -7.72 dB at 9.4 GHz. The bench's Pluto level is taken as the power into the IF
 amplifier chain, i.e. the RX mixer output, so Pluto-equivalent level = antenna-port power + 13.8 dB (6 dB less if the IF splitter
 for the envelope detector sits before the chain). Propagation over sea: free space, and flat-earth two-ray with reflection -1:
