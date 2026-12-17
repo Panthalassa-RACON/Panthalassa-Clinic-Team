@@ -47,7 +47,6 @@ Several people take data on different computers, many with their own Claude. Bef
 | `meeting_notes/` | The team's meeting notes with Panthalassa and Prof. Gallicchio and the team log, word for word, with a date index and checks against the datasheet and standards (10 Dec 2026). |
 | `datasheets/` | Datasheet PDFs for the parts, and the SeaBeacon 2 racon's. `build_site.py` copies them to `docs/datasheets/` so the website can link to them. |
 | `documentation/` | Block diagrams, component power ratings, datasheet excerpts (signal levels there come from the simulations, not measurements); the drawing `racon_draft_design01b_drawing.pdf`; the racon standards (ITU-R M.824-4, IMO A.615(15), NAVSAC 16-01, IALA R0101) in `standards/`; early reports in `reports/`; unused early site pieces in `old_site_parts/`. |
-| `simulations/` | ⚠️ **Outdated / to review.** LTspice and GNU Radio models, 12 Oct 2026. Several inputs no longer match the bench (PLL level, VCO tuning and others): see its `README.md` before using a number. |
 
 ### One part each
 

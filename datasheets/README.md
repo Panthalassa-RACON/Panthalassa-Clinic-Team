@@ -13,7 +13,7 @@ site's schematic and the parts used on the bench. Save new PDFs in this folder, 
 
 - [ ] Which Icepi Zero version we have: the schematic here is v1.3.
 - [ ] The drawing says ADCMP600 (we test the ADCMP604), calls the ADA4622-1 a dual op-amp (check the suffix), and does not show
-  the OPA2356 or the AD9280/AD9708 module. Its VCO tuning (6 to 9.5 V) is also out of date: `simulations/README.md`.
+  the OPA2356 or the AD9280/AD9708 module. Its VCO tuning (6 to 9.5 V) is also out of date: we measured 4.8 to 7.8 V.
 
 ## TODO: choose the part first
 

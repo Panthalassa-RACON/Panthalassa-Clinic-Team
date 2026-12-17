@@ -93,7 +93,7 @@ python tools/find_data.py phase detector lookup
 python tools/find_data.py vco vt --columns
 ```
 
-This searches all 772 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
+This searches all 767 data files by part, content, wiring and column name. It shows only the current ones unless you add `--all`.
 
 About 300 GB of raw recordings are too big for GitHub. They are on a 4 TB drive. Everything on GitHub was made from them, and GitHub is enough to design the board, so assume you don't have the drive. If Prof. Gallicchio has it, `DATA_INDEX.md` says where each set is on it. The drive is formatted for Linux (ext4), so on Windows or a Mac it looks empty, or the computer offers to format it. Never let it. [How to open it on each system, and what to do if it doesn't show up](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/documentation/how_to_read_the_4tb_drive.md).
 
@@ -164,7 +164,7 @@ The **second mixer** is the same part as the first, and we expect it to behave t
 
 Seventeen rules that involve more than one part, each with its evidence: [`design/cross_block_pcb_rules.md`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/blob/main/design/cross_block_pcb_rules.md). What our own agents know that is not in the write-ups: [`claude_context/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/claude_communication/claude_context). Our earlier ideas for the board, all optional: [`design/`](https://github.com/Panthalassa-RACON/Panthalassa-Clinic-Team/tree/main/design).
 
-**Out of date, don't use** [C, 12 Oct simulation]: every signal level in `simulations/`, and the levels between parts and the margins in `documentation/JACON_blockdiagram_layout.png`, `documentation/JACON_bench_delayline_flow.png`, `documentation/JACON_component_power_ratings.pdf` / `.docx` and `documentation/JACON_component_specs.xlsx`. They assume +3 dBm from the PLL; we estimate about −16 dBm. **Still right** in those same files: each part's datasheet maximum rating [D]. The JACON drawing (`documentation/racon_draft_design01b_drawing.pdf`) still shows the planned blocks, but its VCO tuning range is old: we measured 4.8 to 7.8 V, not 6 to 9.5 V [M]. `presentations/` holds slides for people, not design data.
+**Out of date, don't use** [C, 12 Oct simulation]: the levels between parts and the margins in `documentation/JACON_blockdiagram_layout.png`, `documentation/JACON_bench_delayline_flow.png`, `documentation/JACON_component_power_ratings.pdf` / `.docx` and `documentation/JACON_component_specs.xlsx`. They assume +3 dBm from the PLL; we estimate about −16 dBm. **Still right** in those same files: each part's datasheet maximum rating [D]. The JACON drawing (`documentation/racon_draft_design01b_drawing.pdf`) still shows the planned blocks, but its VCO tuning range is old: we measured 4.8 to 7.8 V, not 6 to 9.5 V [M]. `presentations/` holds slides for people, not design data.
 
 ## 6. What we ask of you
 

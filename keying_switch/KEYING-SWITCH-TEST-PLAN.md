@@ -31,7 +31,7 @@ are terminated in 50 Ω inside the chip (absorptive).
 In the JACON the switch passes the **VCO's steady tone** to the TX mixer only while the FPGA holds CTRL high, so the
 FPGA's timing on CTRL is what turns the tone into Morse `. - .` (R). The ED → comparator path does not go through the
 switch: it ends at the FPGA as a logic signal. (Drawing `documentation/racon_draft_design01b_drawing.pdf`;
-sim `simulations/claude/01_jacon_system/`, block [9]; the sim assumes 40 dB isolation, we measured 31.8 dB.)
+the 12 Oct simulation, removed 16 Dec 2026, assumed 40 dB isolation; we measured 31.8 dB.)
 
 ## Limits (read before connecting anything)
 

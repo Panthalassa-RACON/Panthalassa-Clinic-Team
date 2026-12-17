@@ -126,8 +126,6 @@ RULES = [
     (RC + r"data/", "commercial racon", "Every pulse and reply element found in one recording, before the statistics", CHAIN, NOW),
     (RC + r"raw_meta", "commercial racon", "Recorder settings and lost-sample log (the antenna and distances inside are wrong: use MANIFEST.csv)", CHAIN, LOG),
     (r"racon_raw_md5", "commercial racon", "Checksums of the raw recordings", "", LOG),
-    (r"^simulations/.*SYNTHETIC", "simulations", "Made-up numbers that show the file format", "", BAD),
-    (r"^simulations/", "simulations", "Results of the October simulations: the signal levels assumed are out of date", "", OLD),
     (r"documentation/JACON_component", "whole racon", "Component list with datasheet values, October", "datasheet values", OLD),
 ]
 

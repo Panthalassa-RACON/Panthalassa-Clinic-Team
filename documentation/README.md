@@ -21,7 +21,7 @@ Mostly made by Sorin (with Claude), Oct 2026. Datasheets are in `datasheets/`, n
 
 ⚠️ **Signal levels here are not measurements.** The parts' maximum ratings come from datasheets and still hold. The levels *between* parts,
 and so the margins, come from the 12 Oct simulation, which assumes +3 dBm from the PLL; we estimate about −16 dBm. The drawing's VCO
-tuning of 6 to 9.5 V is also out of date: we measured 4.8 to 7.8 V. Full list: `simulations/README.md`.
+tuning of 6 to 9.5 V is also out of date: we measured 4.8 to 7.8 V. The 12 Oct simulations were removed on 16 Dec 2026 (still in the git history).
 
 ## Raw data
 
